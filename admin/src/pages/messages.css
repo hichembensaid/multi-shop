@@ -1,0 +1,9 @@
+.messages-table { min-width: 760px; }
+.message-email { display: block; margin-top: 3px; color: var(--muted); overflow-wrap: anywhere; font-size: 13px; }
+.message-unread { background: var(--sage-soft); }
+.message-unread td:first-child { box-shadow: inset 3px 0 var(--forest); }
+.message-unread-pill { color: var(--forest-deep); background: var(--sage); }
+.message-detail-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.message-detail-heading h2 { margin-top: 0; }
+.message-body { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.7; }
+.message-link { overflow-wrap: anywhere; }

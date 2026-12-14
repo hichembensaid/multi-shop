@@ -1,0 +1,994 @@
+{
+  "meta": {
+    "version": "2.0",
+    "currency": "DT",
+    "lastUpdated": "2026-11-02T17:31:21.863Z"
+  },
+  "products": [
+    {
+      "id": "beach-cap",
+      "slug": "beach-cap",
+      "categoryIds": [
+        "accessories",
+        "accessories-hats"
+      ],
+      "title": "Beach Cap",
+      "description": "Protégez-vous du soleil avec style lors de vos journées à la plage. Ce chapeau de plage léger et confortable est parfait pour l'été.",
+      "metaTitle": "Beach Cap - Chapeau de plage pas cher | MaBoutique",
+      "metaDescription": "Achète ton Beach Cap pas cher. Chapeau de plage léger et confortable pour l'été.",
+      "images": [
+        "/img/product/11.png"
+      ],
+      "tags": [
+        "featured-deals"
+      ],
+      "stockStatus": "in_stock",
+      "variants": [
+        {
+          "type": "size",
+          "values": [
+            "S",
+            "M",
+            "L",
+            "XL"
+          ]
+        },
+        {
+          "type": "color",
+          "values": [
+            "blue",
+            "white",
+            "red"
+          ]
+        }
+      ],
+      "image": "/img/product/11.png",
+      "priceCents": 1300,
+      "originalPriceCents": 4200,
+      "promotion": {
+        "type": "countdown",
+        "badge": "-30%",
+        "badgeClass": "badge-warning",
+        "endsAt": "2026-11-02T10:19:00.000Z"
+      },
+      "rating": {
+        "stars": 5,
+        "average": null,
+        "count": null
+      },
+      "stock": {
+        "soldPercent": 0,
+        "progressClass": "progress-bar"
+      },
+      "createdAt": "2026-01-15T10:00:00Z",
+      "updatedAt": "2026-11-02T17:18:35.972Z"
+    },
+    {
+      "id": "wooden-sofa",
+      "slug": "wooden-sofa",
+      "categoryIds": [
+        "furniture-living-sofas",
+        "furniture-living"
+      ],
+      "title": "Wooden Sofa",
+      "description": "Canapé en bois massif de haute qualité, parfait pour votre salon. Design élégant et durable qui apporte une touche naturelle à votre intérieur.",
+      "metaTitle": "Wooden Sofa - Canapé en bois massif | MaBoutique",
+      "metaDescription": "Découvrez notre Wooden Sofa en bois massif. Design élégant et durable pour votre salon.",
+      "images": [
+        "/img/product/5.png"
+      ],
+      "tags": [
+        "featured-products"
+      ],
+      "stockStatus": "in_stock",
+      "variants": [
+        {
+          "type": "color",
+          "values": [
+            "natural",
+            "walnut",
+            "oak"
+          ]
+        }
+      ],
+      "image": "/img/product/5.png",
+      "priceCents": 7400,
+      "originalPriceCents": 9900,
+      "promotion": {
+        "type": "badge",
+        "badge": "New",
+        "badgeClass": "badge rounded-pill badge-success",
+        "endsAt": null
+      },
+      "rating": {
+        "stars": 5,
+        "average": null,
+        "count": null
+      },
+      "stock": {
+        "soldPercent": null,
+        "progressClass": null
+      },
+      "createdAt": "2026-02-20T09:00:00Z",
+      "updatedAt": "2026-10-15T11:00:00Z"
+    },
+    {
+      "id": "roof-lamp",
+      "slug": "roof-lamp",
+      "categoryIds": [
+        "lighting-indoor"
+      ],
+      "title": "Roof Lamp",
+      "description": "Lampe de plafond moderne avec un design unique. Éclairage LED économique et performant pour illuminer votre espace avec élégance.",
+      "metaTitle": "Roof Lamp - Lampe de plafond moderne | MaBoutique",
+      "metaDescription": "Roof Lamp moderne avec éclairage LED économique. Design unique pour votre intérieur.",
+      "images": [
+        "/img/product/6.png"
+      ],
+      "tags": [
+        "weekly-best-sellers"
+      ],
+      "stockStatus": "in_stock",
+      "variants": null,
+      "image": "/img/product/6.png",
+      "priceCents": 9900,
+      "originalPriceCents": 11300,
+      "promotion": {
+        "type": "countdown",
+        "badge": "Sale",
+        "badgeClass": "badge-danger",
+        "endsAt": "2026-11-03T16:28:00.000Z"
+      },
+      "rating": {
+        "stars": 5,
+        "average": null,
+        "count": null
+      },
+      "stock": null,
+      "createdAt": "2026-03-10T14:00:00Z",
+      "updatedAt": "2026-11-02T17:29:33.969Z"
+    },
+    {
+      "id": "sneaker-shoes",
+      "slug": "sneaker-shoes",
+      "categoryIds": [
+        "shoes",
+        "shoes-sneakers"
+      ],
+      "title": "Sneaker Shoes",
+      "description": "Chaussures de sport confortables et stylées. Parfaites pour le quotidien ou vos activités sportives, avec un excellent maintien du pied.",
+      "metaTitle": "Sneaker Shoes - Chaussures de sport pas cher | MaBoutique",
+      "metaDescription": "Achète des Sneaker Shoes confortables et stylées. Parfaites pour le sport et le quotidien.",
+      "images": [
+        "/img/product/9.png"
+      ],
+      "tags": [
+        "popular-products",
+        "weekly-best-sellers"
+      ],
+      "stockStatus": "in_stock",
+      "variants": [
+        {
+          "type": "size",
+          "values": [
+            "38",
+            "39",
+            "40",
+            "41",
+            "42",
+            "43",
+            "44"
+          ]
+        },
+        {
+          "type": "color",
+          "values": [
+            "black",
+            "white",
+            "red",
+            "blue"
+          ]
+        }
+      ],
+      "image": "/img/product/9.png",
+      "priceCents": 8700,
+      "originalPriceCents": 9200,
+      "promotion": null,
+      "rating": {
+        "stars": 5,
+        "average": null,
+        "count": 0
+      },
+      "stock": null,
+      "createdAt": "2026-01-05T08:00:00Z",
+      "updatedAt": "2026-11-02T17:25:22.054Z"
+    },
+    {
+      "id": "wooden-chair",
+      "slug": "wooden-chair",
+      "categoryIds": [
+        "furniture-dining",
+        "furniture-living-chairs"
+      ],
+      "title": "Wooden Chair",
+      "description": "Chaise en bois naturel de qualité supérieure. Design intemporel qui s'adapte à tous les styles d'intérieur, robuste et confortable.",
+      "metaTitle": "Wooden Chair - Chaise en bois pas cher | MaBoutique",
+      "metaDescription": "Chaise en bois naturel de qualité supérieure. Design intemporel pour votre intérieur.",
+      "images": [
+        "/img/product/8.png"
+      ],
+      "tags": [
+        "featured-products",
+        "weekly-best-sellers"
+      ],
+      "stockStatus": "in_stock",
+      "variants": [
+        {
+          "type": "color",
+          "values": [
+            "natural",
+            "walnut",
+            "white"
+          ]
+        }
+      ],
+      "image": "/img/product/8.png",
+      "priceCents": 2100,
+      "originalPriceCents": 2500,
+      "promotion": {
+        "type": "countdown",
+        "badge": "-11%",
+        "badgeClass": "badge rounded-pill badge-danger",
+        "endsAt": null
+      },
+      "rating": {
+        "stars": 5,
+        "average": null,
+        "count": null
+      },
+      "stock": {
+        "soldPercent": null,
+        "progressClass": null
+      },
+      "createdAt": "2026-02-01T12:00:00Z",
+      "updatedAt": "2026-08-15T09:00:00Z"
+    },
+    {
+      "id": "polo-shirts",
+      "slug": "polo-shirts",
+      "categoryIds": [
+        "clothing-men-shirts",
+        "clothing-men"
+      ],
+      "title": "Polo Shirts",
+      "description": "Polos de qualité en coton bio. Confortables et élégants, parfaits pour le travail ou les sorties décontractées.",
+      "metaTitle": "Polo Shirts - Polos coton bio pas cher | MaBoutique",
+      "metaDescription": "Polos en coton bio de qualité. Confortables et élégants pour toutes les occasions.",
+      "images": [
+        "/img/product/4.png"
+      ],
+      "tags": [
+        "featured-deals"
+      ],
+      "stockStatus": "in_stock",
+      "variants": [
+        {
+          "type": "size",
+          "values": [
+            "S",
+            "M",
+            "L",
+            "XL",
+            "XXL"
+          ]
+        },
+        {
+          "type": "color",
+          "values": [
+            "white",
+            "black",
+            "navy",
+            "red"
+          ]
+        }
+      ],
+      "image": "/img/product/4.png",
+      "priceCents": 3800,
+      "originalPriceCents": 4100,
+      "promotion": {
+        "type": "badge",
+        "badge": "On Sale",
+        "badgeClass": "badge rounded-pill badge-warning",
+        "endsAt": null
+      },
+      "rating": {
+        "stars": 5,
+        "average": null,
+        "count": null
+      },
+      "stock": {
+        "soldPercent": null,
+        "progressClass": null
+      },
+      "createdAt": "2026-01-20T10:00:00Z",
+      "updatedAt": "2026-10-10T14:00:00Z"
+    },
+    {
+      "id": "blue-skateboard",
+      "slug": "blue-skateboard",
+      "categoryIds": [
+        "sports-skate",
+        "sports-equipment"
+      ],
+      "title": "Blue Skateboard",
+      "description": "Planche de skate professionnelle avec roues haute performance. Idéale pour les débutants et les riders intermédiaires.",
+      "metaTitle": "Blue Skateboard - Planche de skate pro | MaBoutique",
+      "metaDescription": "Planche de skate professionnelle avec roues haute performance. Idéale pour tous niveaux.",
+      "images": [
+        "/img/product/14.png"
+      ],
+      "tags": [
+        "popular-products"
+      ],
+      "stockStatus": "in_stock",
+      "variants": null,
+      "image": "/img/product/14.png",
+      "priceCents": 3900,
+      "originalPriceCents": 8900,
+      "promotion": null,
+      "rating": {
+        "stars": null,
+        "average": null,
+        "count": null
+      },
+      "stock": {
+        "soldPercent": null,
+        "progressClass": null
+      },
+      "createdAt": "2026-04-05T11:00:00Z",
+      "updatedAt": "2026-07-20T08:00:00Z"
+    },
+    {
+      "id": "travel-bag",
+      "slug": "travel-bag",
+      "categoryIds": [
+        "bags-travel",
+        "bags"
+      ],
+      "title": "Travel Bag",
+      "description": "Sac de voyage spacieux et résistant. Compartiments multiples pour organiser vos effets personnels, parfait pour vos déplacements.",
+      "metaTitle": "Travel Bag - Sac de voyage spacieux | MaBoutique",
+      "metaDescription": "Sac de voyage spacieux et résistant avec compartiments multiples. Parfait pour vos déplacements.",
+      "images": [
+        "/img/product/15.png"
+      ],
+      "tags": [
+        "featured-products"
+      ],
+      "stockStatus": "in_stock",
+      "variants": [
+        {
+          "type": "color",
+          "values": [
+            "black",
+            "blue",
+            "gray"
+          ]
+        }
+      ],
+      "image": "/img/product/15.png",
+      "priceCents": 1470,
+      "originalPriceCents": 2100,
+      "promotion": null,
+      "rating": {
+        "stars": null,
+        "average": null,
+        "count": null
+      },
+      "stock": {
+        "soldPercent": null,
+        "progressClass": null
+      },
+      "createdAt": "2026-03-25T09:00:00Z",
+      "updatedAt": "2026-06-30T15:00:00Z"
+    },
+    {
+      "id": "cotton-t-shirts",
+      "slug": "cotton-t-shirts",
+      "categoryIds": [
+        "clothing-men-t-shirts",
+        "clothing-men"
+      ],
+      "title": "Cotton T-shirts",
+      "description": "Pack de t-shirts en coton pur. Douceur et respirabilité pour un confort optimal au quotidien.",
+      "metaTitle": "Cotton T-shirts - Pack t-shirts coton | MaBoutique",
+      "metaDescription": "Pack de t-shirts en coton pur. Douceur et respirabilité pour un confort optimal.",
+      "images": [
+        "/img/product/16.png"
+      ],
+      "tags": [
+        "weekly-best-sellers",
+        "featured-deals"
+      ],
+      "stockStatus": "in_stock",
+      "variants": [
+        {
+          "type": "size",
+          "values": [
+            "S",
+            "M",
+            "L",
+            "XL"
+          ]
+        },
+        {
+          "type": "color",
+          "values": [
+            "white",
+            "black",
+            "gray",
+            "navy"
+          ]
+        }
+      ],
+      "image": "/img/product/16.png",
+      "priceCents": 369,
+      "originalPriceCents": 500,
+      "promotion": null,
+      "rating": {
+        "stars": null,
+        "average": null,
+        "count": null
+      },
+      "stock": {
+        "soldPercent": null,
+        "progressClass": null
+      },
+      "createdAt": "2026-01-10T08:00:00Z",
+      "updatedAt": "2026-05-12T10:00:00Z"
+    },
+    {
+      "id": "ecg-rice-cooker",
+      "slug": "ecg-rice-cooker",
+      "categoryIds": [
+        "kitchen-appliances",
+        "kitchen"
+      ],
+      "title": "ECG Rice Cooker",
+      "description": "Cuiseur de riz intelligent avec multiples fonctions. Préparez riz, vapeur et plats mijotés facilement.",
+      "metaTitle": "ECG Rice Cooker - Cuiseur de riz intelligent | MaBoutique",
+      "metaDescription": "Cuiseur de riz intelligent ECG avec multiples fonctions. Préparez riz, vapeur et plats mijotés.",
+      "images": [
+        "/img/product/21.png"
+      ],
+      "tags": [
+        "popular-products"
+      ],
+      "stockStatus": "in_stock",
+      "variants": null,
+      "image": "/img/product/21.png",
+      "priceCents": 933,
+      "originalPriceCents": 1300,
+      "promotion": null,
+      "rating": {
+        "stars": null,
+        "average": null,
+        "count": null
+      },
+      "stock": {
+        "soldPercent": null,
+        "progressClass": null
+      },
+      "createdAt": "2026-02-28T14:00:00Z",
+      "updatedAt": "2026-09-05T11:00:00Z"
+    },
+    {
+      "id": "beauty-cosmetics",
+      "slug": "beauty-cosmetics",
+      "categoryIds": [
+        "cosmetics-skincare",
+        "cosmetics"
+      ],
+      "title": "Beauty Cosmetics",
+      "description": "Ensemble de produits esthétiques de qualité professionnelle. Soins complets pour une peau radieuse et saine.",
+      "metaTitle": "Beauty Cosmetics - Produits beauté pro | MaBoutique",
+      "metaDescription": "Ensemble de produits esthétiques de qualité professionnelle. Soins complets pour une peau radieuse.",
+      "images": [
+        "/img/product/20.png"
+      ],
+      "tags": [
+        "featured-products",
+        "popular-products"
+      ],
+      "stockStatus": "in_stock",
+      "variants": null,
+      "image": "/img/product/20.png",
+      "priceCents": 599,
+      "originalPriceCents": 800,
+      "promotion": null,
+      "rating": {
+        "stars": null,
+        "average": null,
+        "count": null
+      },
+      "stock": {
+        "soldPercent": null,
+        "progressClass": null
+      },
+      "createdAt": "2026-03-15T10:00:00Z",
+      "updatedAt": "2026-08-25T13:00:00Z"
+    },
+    {
+      "id": "basketball",
+      "slug": "basketball",
+      "categoryIds": [
+        "sports-ball",
+        "sports-equipment"
+      ],
+      "title": "Basketball",
+      "description": "Ballon de basketball homologué pour la compétition. Adhérence optimale et durabilité exceptionnelle.",
+      "metaTitle": "Basketball - Ballon de basket compétition | MaBoutique",
+      "metaDescription": "Ballon de basketball homologué pour la compétition. Adhérence optimale et durabilité exceptionnelle.",
+      "images": [
+        "/img/product/19.png"
+      ],
+      "tags": [
+        "weekly-best-sellers"
+      ],
+      "stockStatus": "in_stock",
+      "variants": null,
+      "image": "/img/product/19.png",
+      "priceCents": 1600,
+      "originalPriceCents": 2000,
+      "promotion": null,
+      "rating": {
+        "stars": null,
+        "average": null,
+        "count": null
+      },
+      "stock": {
+        "soldPercent": null,
+        "progressClass": null
+      },
+      "createdAt": "2026-04-20T09:00:00Z",
+      "updatedAt": "2026-07-10T14:00:00Z"
+    },
+    {
+      "id": "black-table-lamp",
+      "slug": "black-table-lamp",
+      "categoryIds": [
+        "lighting-indoor"
+      ],
+      "title": "Black Table Lamp",
+      "description": "Lampe de table design noir mat. Éclairage d'appoint idéal pour le bureau ou la chambre, avec variateur d'intensité.",
+      "metaTitle": "Black Table Lamp - Lampe de table design | MaBoutique",
+      "metaDescription": "Lampe de table design noir mat avec variateur d'intensité. Éclairage d'appoint idéal.",
+      "images": [
+        "/img/product/1.png"
+      ],
+      "tags": [
+        "featured-deals"
+      ],
+      "stockStatus": "in_stock",
+      "variants": null,
+      "image": "/img/product/1.png",
+      "priceCents": 799,
+      "originalPriceCents": 1500,
+      "promotion": null,
+      "rating": {
+        "stars": null,
+        "average": null,
+        "count": null
+      },
+      "stock": {
+        "soldPercent": 33,
+        "progressClass": "progress-bar"
+      },
+      "createdAt": "2026-01-25T11:00:00Z",
+      "updatedAt": "2026-11-02T16:06:54.032Z"
+    },
+    {
+      "id": "modern-sofa",
+      "slug": "modern-sofa",
+      "categoryIds": [
+        "furniture-living-sofas",
+        "furniture-living"
+      ],
+      "title": "Modern Sofa",
+      "description": "Canapé moderne avec lignes épurées. Confort exceptionnel et tissu résistant, idéal pour un salon contemporain.",
+      "metaTitle": "Modern Sofa - Canapé moderne pas cher | MaBoutique",
+      "metaDescription": "Canapé moderne avec lignes épurées. Confort exceptionnel et tissu résistant.",
+      "images": [
+        "/img/product/2.png"
+      ],
+      "tags": [
+        "featured-products",
+        "weekly-best-sellers"
+      ],
+      "stockStatus": "in_stock",
+      "variants": [
+        {
+          "type": "color",
+          "values": [
+            "gray",
+            "beige",
+            "black"
+          ]
+        }
+      ],
+      "image": "/img/product/2.png",
+      "priceCents": 1400,
+      "originalPriceCents": 2100,
+      "promotion": null,
+      "rating": {
+        "stars": null,
+        "average": null,
+        "count": null
+      },
+      "stock": {
+        "soldPercent": 57,
+        "progressClass": "progress-bar"
+      },
+      "createdAt": "2026-02-10T08:00:00Z",
+      "updatedAt": "2026-09-30T12:00:00Z"
+    },
+    {
+      "id": "classic-garden-chair",
+      "slug": "classic-garden-chair",
+      "categoryIds": [
+        "furniture-outdoor",
+        "furniture"
+      ],
+      "title": "Classic Garden Chair",
+      "description": "Chaise de jardin classique en bois traité. Résistante aux intempéries, parfaite pour votre terrasse ou balcon.",
+      "metaTitle": "Classic Garden Chair - Chaise de jardin | MaBoutique",
+      "metaDescription": "Chaise de jardin classique en bois traité. Résistante aux intempéries pour votre extérieur.",
+      "images": [
+        "/img/product/3.png"
+      ],
+      "tags": [
+        "popular-products"
+      ],
+      "stockStatus": "pre_order",
+      "variants": null,
+      "image": "/img/product/3.png",
+      "priceCents": 3600,
+      "originalPriceCents": 4900,
+      "promotion": null,
+      "rating": {
+        "stars": null,
+        "average": null,
+        "count": null
+      },
+      "stock": {
+        "soldPercent": 99,
+        "progressClass": "progress-bar bg-danger"
+      },
+      "createdAt": "2026-03-01T10:00:00Z",
+      "updatedAt": "2026-10-25T09:00:00Z"
+    },
+    {
+      "id": "nescafe-coffee-jar",
+      "slug": "nescafe-coffee-jar",
+      "categoryIds": [
+        "groceries-coffee",
+        "groceries-beverages"
+      ],
+      "title": "Nescafe Coffee Jar",
+      "description": "Pot de café Nescafe original de 200g. Arôme riche et intense pour vos moments de pause café.",
+      "metaTitle": "Nescafe Coffee Jar - Café original | MaBoutique",
+      "metaDescription": "Pot de café Nescafe original de 200g. Arôme riche et intense pour vos pauses café.",
+      "images": [
+        "/img/product/18.png"
+      ],
+      "tags": [
+        "weekly-best-sellers",
+        "featured-deals"
+      ],
+      "stockStatus": "in_stock",
+      "variants": null,
+      "image": "/img/product/18.png",
+      "priceCents": 6400,
+      "originalPriceCents": 8900,
+      "promotion": null,
+      "rating": {
+        "stars": null,
+        "average": 4.88,
+        "count": 39
+      },
+      "stock": {
+        "soldPercent": null,
+        "progressClass": null
+      },
+      "createdAt": "2026-01-08T07:00:00Z",
+      "updatedAt": "2026-10-15T08:00:00Z"
+    },
+    {
+      "id": "modern-office-chair",
+      "slug": "modern-office-chair",
+      "categoryIds": [
+        "furniture-office",
+        "furniture"
+      ],
+      "title": "Modern Office Chair",
+      "description": "Fauteuil de bureau ergonomique avec soutien lombaire. Réglable en hauteur et inclinaison pour un confort optimal au travail.",
+      "metaTitle": "Modern Office Chair - Fauteuil ergonomique | MaBoutique",
+      "metaDescription": "Fauteuil de bureau ergonomique avec soutien lombaire. Réglable pour un confort optimal.",
+      "images": [
+        "/img/product/7.png"
+      ],
+      "tags": [
+        "featured-products"
+      ],
+      "stockStatus": "in_stock",
+      "variants": [
+        {
+          "type": "color",
+          "values": [
+            "black",
+            "gray"
+          ]
+        }
+      ],
+      "image": "/img/product/7.png",
+      "priceCents": 9900,
+      "originalPriceCents": 15900,
+      "promotion": null,
+      "rating": {
+        "stars": null,
+        "average": 4.82,
+        "count": 125
+      },
+      "stock": {
+        "soldPercent": null,
+        "progressClass": null
+      },
+      "createdAt": "2026-02-15T09:00:00Z",
+      "updatedAt": "2026-10-01T14:00:00Z"
+    },
+    {
+      "id": "beach-sunglasses",
+      "slug": "beach-sunglasses",
+      "categoryIds": [
+        "accessories-sunglasses",
+        "accessories"
+      ],
+      "title": "Beach Sunglasses",
+      "description": "Lunettes de soleil polarisées pour la plage. Protection UV400 avec monture légère et resistente.",
+      "metaTitle": "Beach Sunglasses - Lunettes soleil UV400 | MaBoutique",
+      "metaDescription": "Lunettes de soleil polarisées avec protection UV400. Monture légère et resistente.",
+      "images": [
+        "/img/product/12.png"
+      ],
+      "tags": [
+        "featured-deals",
+        "popular-products"
+      ],
+      "stockStatus": "in_stock",
+      "variants": [
+        {
+          "type": "color",
+          "values": [
+            "black",
+            "brown",
+            "blue"
+          ]
+        }
+      ],
+      "image": "/img/product/12.png",
+      "priceCents": 2400,
+      "originalPriceCents": 3200,
+      "promotion": null,
+      "rating": {
+        "stars": null,
+        "average": 4.79,
+        "count": 63
+      },
+      "stock": {
+        "soldPercent": null,
+        "progressClass": null
+      },
+      "createdAt": "2026-03-20T11:00:00Z",
+      "updatedAt": "2026-08-30T10:00:00Z"
+    },
+    {
+      "id": "meow-mix-cat-food",
+      "slug": "meow-mix-cat-food",
+      "categoryIds": [
+        "pet-food-cat",
+        "pet-food"
+      ],
+      "title": "Meow Mix Cat Food",
+      "description": "Nourriture pour chats de haute qualité. Formule équilibrée riche en protéines pour la santé de votre félin.",
+      "metaTitle": "Meow Mix Cat Food - Nourriture chat | MaBoutique",
+      "metaDescription": "Nourriture pour chats de haute qualité. Formule équilibrée riche en protéines.",
+      "images": [
+        "/img/product/17.png"
+      ],
+      "tags": [
+        "popular-products"
+      ],
+      "stockStatus": "in_stock",
+      "variants": [
+        {
+          "type": "weight",
+          "values": [
+            "1kg",
+            "2kg",
+            "5kg"
+          ]
+        }
+      ],
+      "image": "/img/product/17.png",
+      "priceCents": 1149,
+      "originalPriceCents": 1300,
+      "promotion": null,
+      "rating": {
+        "stars": null,
+        "average": 4.78,
+        "count": 7
+      },
+      "stock": {
+        "soldPercent": null,
+        "progressClass": null
+      },
+      "createdAt": "2026-04-10T08:00:00Z",
+      "updatedAt": "2026-09-15T12:00:00Z"
+    },
+    {
+      "id": "wooden-chair-wishlist-grid",
+      "slug": "wooden-chair-wishlist-grid",
+      "categoryIds": [
+        "furniture-dining",
+        "furniture-living-chairs"
+      ],
+      "title": "Wooden Chair",
+      "description": "Chaise en bois naturel de qualité supérieure. Design intemporel qui s'adapte à tous les styles d'intérieur, robuste et confortable.",
+      "metaTitle": "Wooden Chair - Chaise en bois | MaBoutique",
+      "metaDescription": "Chaise en bois naturel de qualité supérieure. Design intemporel et robuste.",
+      "images": [
+        "/img/product/8.png"
+      ],
+      "tags": [
+        "featured-products"
+      ],
+      "stockStatus": "in_stock",
+      "variants": [
+        {
+          "type": "color",
+          "values": [
+            "natural",
+            "walnut",
+            "white"
+          ]
+        }
+      ],
+      "image": "/img/product/8.png",
+      "priceCents": 2100,
+      "originalPriceCents": 2800,
+      "promotion": {
+        "type": "countdown",
+        "badge": "-11%",
+        "badgeClass": "badge rounded-pill badge-danger",
+        "endsAt": null
+      },
+      "rating": {
+        "stars": 5,
+        "average": null,
+        "count": null
+      },
+      "stock": {
+        "soldPercent": null,
+        "progressClass": null
+      },
+      "createdAt": "2026-02-05T10:00:00Z",
+      "updatedAt": "2026-10-18T11:00:00Z"
+    },
+    {
+      "id": "polo-shirts-wishlist-grid",
+      "slug": "polo-shirts-wishlist-grid",
+      "categoryIds": [
+        "clothing-men-shirts",
+        "clothing-men"
+      ],
+      "title": "Polo Shirts",
+      "description": "Polos de qualité en coton bio. Confortables et élégants, parfaits pour le travail ou les sorties décontractées.",
+      "metaTitle": "Polo Shirts - Polos coton | MaBoutique",
+      "metaDescription": "Polos de qualité en coton bio. Confortables et élégants.",
+      "images": [
+        "/img/product/4.png"
+      ],
+      "tags": [
+        "featured-deals"
+      ],
+      "stockStatus": "in_stock",
+      "variants": [
+        {
+          "type": "size",
+          "values": [
+            "S",
+            "M",
+            "L",
+            "XL",
+            "XXL"
+          ]
+        },
+        {
+          "type": "color",
+          "values": [
+            "white",
+            "black",
+            "navy",
+            "red"
+          ]
+        }
+      ],
+      "image": "/img/product/4.png",
+      "priceCents": 3800,
+      "originalPriceCents": 4200,
+      "promotion": {
+        "type": "badge",
+        "badge": "On Sale",
+        "badgeClass": "badge rounded-pill badge-warning",
+        "endsAt": null
+      },
+      "rating": {
+        "stars": 5,
+        "average": null,
+        "count": null
+      },
+      "stock": {
+        "soldPercent": null,
+        "progressClass": null
+      },
+      "createdAt": "2026-01-22T09:00:00Z",
+      "updatedAt": "2026-10-12T15:00:00Z"
+    },
+    {
+      "id": "flower-ceramic-pots",
+      "slug": "flower-ceramic-pots",
+      "categoryIds": [
+        "decoration",
+        "decoration-vases"
+      ],
+      "title": "Flower Ceramic Pots",
+      "description": "Pots en céramique artisanale pour fleurs. Design élégant et moderne pour sublimer vos plantes d'intérieur.",
+      "metaTitle": "Flower Ceramic Pots - Pots céramique | MaBoutique",
+      "metaDescription": "Pots en céramique artisanale pour fleurs. Design élégant pour vos plantes.",
+      "images": [
+        "/img/product/11.png"
+      ],
+      "tags": [
+        "weekly-best-sellers",
+        "featured-products"
+      ],
+      "stockStatus": "in_stock",
+      "variants": [
+        {
+          "type": "size",
+          "values": [
+            "small",
+            "medium",
+            "large"
+          ]
+        },
+        {
+          "type": "color",
+          "values": [
+            "white",
+            "terracotta",
+            "gray"
+          ]
+        }
+      ],
+      "image": "/img/product/11.png",
+      "priceCents": 3800,
+      "originalPriceCents": null,
+      "promotion": null,
+      "rating": null,
+      "stock": null,
+      "createdAt": "2026-05-01T10:00:00Z",
+      "updatedAt": "2026-11-02T17:31:21.863Z"
+    }
+  ]
+}

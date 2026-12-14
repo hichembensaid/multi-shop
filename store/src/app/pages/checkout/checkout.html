@@ -1,0 +1,69 @@
+<main class="page-content-wrapper page-contact-content py-3">
+  <div class="container">
+    <div class="contact-page-heading">
+      <span class="contact-eyebrow"><i class="ti ti-truck-delivery" aria-hidden="true"></i> Paiement à la livraison</span>
+      <h1>Finaliser ma commande</h1>
+      <p>Renseignez vos coordonnées. Nous vous appellerons pour confirmer la commande et convenir de la livraison. Vous ne payez qu'à la réception.</p>
+    </div>
+    <div class="contact-page-grid">
+      <section class="card contact-form-card" aria-labelledby="orderFormTitle">
+        <div class="card-body">
+          <div class="contact-card-heading"><span class="contact-card-icon"><i class="ti ti-address-book" aria-hidden="true"></i></span><div><h2 id="orderFormTitle">Vos coordonnées</h2><p>Les champs marqués d'une <span aria-hidden="true">*</span> sont obligatoires.</p></div></div>
+          <div class="contact-form">
+            <form id="orderForm" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+              <div class="form-group mb-3"><label for="orderName">Nom et prénom <span aria-hidden="true">*</span></label><input class="form-control" id="orderName" formControlName="fullName" type="text" autocomplete="name" maxlength="100" placeholder="Ex : Mohamed Ben Ali" [class.is-invalid]="invalid('fullName')" [attr.aria-invalid]="invalid('fullName')" required></div>
+              <div class="form-group mb-3"><label for="orderPhone">Téléphone <span aria-hidden="true">*</span></label><input class="form-control" id="orderPhone" formControlName="phone" type="tel" inputmode="tel" autocomplete="tel" title="Numéro tunisien à 8 chiffres, ex : 97 603 211" placeholder="Ex : 97 603 211" [class.is-invalid]="invalid('phone')" [attr.aria-invalid]="invalid('phone')" required>
+                @if (invalid('phone')) { <div class="invalid-feedback d-block">Saisissez un numéro tunisien à 8 chiffres, ex : 97 603 211.</div> }</div>
+              <div class="form-group mb-3"><label for="orderEmail">Adresse email <span>(facultatif)</span></label><input class="form-control" id="orderEmail" formControlName="email" type="email" autocomplete="email" maxlength="120" placeholder="vous@exemple.com" [class.is-invalid]="invalid('email')"></div>
+              <div class="form-group mb-3"><label for="orderFiscalId">Matricule fiscal <span>(facultatif)</span></label><input class="form-control" id="orderFiscalId" formControlName="fiscalId" type="text" maxlength="30" autocomplete="off" placeholder="Ex : 1234567/A/M/000" [class.is-invalid]="invalid('fiscalId')" [attr.aria-invalid]="invalid('fiscalId')"></div>
+              <div class="form-group mb-3"><label for="orderCin">CIN <span>(facultatif)</span></label><input class="form-control" id="orderCin" formControlName="cin" type="text" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="8 chiffres" [class.is-invalid]="invalid('cin')" [attr.aria-invalid]="invalid('cin')" aria-describedby="orderCinHelp">
+                <small id="orderCinHelp">Vous pouvez renseigner votre matricule fiscal ou votre CIN, ou laisser les deux champs vides.</small>
+                @if (invalid('cin')) { <div class="invalid-feedback d-block">La CIN doit contenir exactement 8 chiffres.</div> }</div>
+              <div class="form-group mb-3"><label for="orderGovernorate">Gouvernorat <span aria-hidden="true">*</span></label><select class="form-select w-100" id="orderGovernorate" formControlName="governorate" autocomplete="address-level1" [class.is-invalid]="invalid('governorate')" required>
+                <option value="">Choisir un gouvernorat</option>
+                @for (governorate of governorates; track governorate) {
+                  <option [value]="governorate">{{ governorate }}</option>
+                }
+              </select></div>
+              <div class="form-group mb-3"><label for="orderCity">Ville / délégation <span aria-hidden="true">*</span></label><input class="form-control" id="orderCity" formControlName="city" type="text" autocomplete="address-level2" maxlength="80" [class.is-invalid]="invalid('city')" required></div>
+              <div class="form-group mb-3"><label for="orderAddress">Adresse de livraison <span aria-hidden="true">*</span></label><textarea class="form-control" id="orderAddress" formControlName="address" rows="3" autocomplete="street-address" maxlength="250" placeholder="Rue, numéro, immeuble, étage, point de repère…" [class.is-invalid]="invalid('address')" required></textarea></div>
+              <div class="form-group mb-3"><label for="orderNote">Remarque <span>(facultatif)</span></label><textarea class="form-control" id="orderNote" formControlName="note" rows="2" maxlength="500" placeholder="Horaires pour vous joindre, étage sans ascenseur…"></textarea></div>
+              <div class="form-check mb-3"><input class="form-check-input" id="orderTerms" formControlName="terms" type="checkbox" [class.is-invalid]="invalid('terms')" required><label class="form-check-label" for="orderTerms">J'ai lu et j'accepte les @if (pageLinks.isVisible('/cgv')) {<a routerLink="/cgv" target="_blank" rel="noopener">conditions générales de vente</a>} @else {conditions générales de vente} <span aria-hidden="true">*</span></label></div>
+              <button class="btn btn-primary btn-lg w-100" type="submit" [disabled]="!cart.items().length || cart.submitting()" [attr.aria-busy]="cart.submitting()">{{ cart.submitting() ? 'Enregistrement...' : 'Confirmer la commande' }}<i class="ti ti-check" aria-hidden="true"></i></button>
+              <p class="contact-demo-notice mt-3 mb-0" role="status" aria-live="polite">{{ status() }}</p>
+            </form>
+            <p class="contact-privacy-note"><i class="ti ti-lock" aria-hidden="true"></i> Vos informations ne servent qu'à traiter votre commande. @if (pageLinks.isVisible('/confidentialite')) {<a routerLink="/confidentialite">Politique de confidentialité</a>} @else {Politique de confidentialité}</p>
+          </div>
+        </div>
+      </section>
+      <aside class="contact-side-column">
+        <section class="card contact-details-card checkout-summary-card" aria-labelledby="orderSummaryTitle">
+          <div class="card-body">
+            <span class="contact-side-kicker">Votre panier</span>
+            <h2 id="orderSummaryTitle">Récapitulatif</h2>
+            <ul class="checkout-lines ps-0">
+              @for (item of cart.items(); track item.id) {
+                <li class="checkout-line">
+                  <img [src]="item.image" alt="">
+                  <span class="checkout-line-name">{{ item.name }}<small>{{ format(item.price) }} × {{ item.quantity }}</small></span>
+                  <strong>{{ format(item.price * item.quantity) }}</strong>
+                </li>
+              }
+            </ul>
+            @if (!cart.items().length) {
+              <p class="cart-empty-message text-center py-3 mb-0">Votre panier est vide. <a routerLink="/boutique">Parcourir la boutique</a>.</p>
+            }
+            <div class="checkout-totals">
+              <div class="d-flex justify-content-between"><span>Sous-total</span><strong>{{ format(cart.subtotal()) }}</strong></div>
+              <div class="d-flex justify-content-between"><span>Livraison</span><span>Confirmée lors de l'appel</span></div>
+              <div class="d-flex justify-content-between checkout-total-row"><span>Total</span><strong>{{ format(cart.subtotal()) }}</strong></div>
+            </div>
+            <p class="checkout-cod-note mb-0"><i class="ti ti-cash" aria-hidden="true"></i> Paiement en espèces à la livraison. Aucun paiement en ligne.</p>
+            @if (settings.data()?.shippingInfo) { <p class="checkout-cod-note">{{ settings.data()?.shippingInfo }}</p> }
+            <a class="btn btn-outline-primary w-100 mt-3" routerLink="/panier"><i class="ti ti-edit" aria-hidden="true"></i>Modifier le panier</a>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </div>
+</main>

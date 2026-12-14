@@ -1,0 +1,12 @@
+{
+  "collectionName": "components_home_banners",
+  "info": { "displayName": "Banner" },
+  "attributes": {
+    "eyebrow": { "type": "string", "required": true, "maxLength": 120, "regex": "\\S" },
+    "title": { "type": "string", "required": true, "maxLength": 200, "regex": "\\S" },
+    "description": { "type": "text", "required": true, "maxLength": 1000, "regex": "\\S" },
+    "button": { "type": "component", "component": "shared.button", "repeatable": false, "required": true },
+    "image": { "type": "media", "multiple": false, "allowedTypes": ["images"], "required": true },
+    "alt": { "type": "string", "maxLength": 250 }
+  }
+}

@@ -1,0 +1,127 @@
+/* ==========================================================================
+   L'ART DU MEUBLE — Pied de page et navigation mobile
+   Couche de personnalisation chargée après le thème suha.
+   ========================================================================== */
+
+.site-footer.site-footer {
+  --footer-text: rgb(245 238 227 / 80%);
+  --footer-heading: var(--lart-brass);
+  --footer-border: rgb(255 255 255 / 14%);
+  margin-top: 3rem;
+  border-top: 0;
+  background: linear-gradient(160deg, #3a2618, #241810);
+  color: var(--footer-text);
+}
+.site-footer-brand .brand-logo {
+  width: auto;
+  height: 2.75rem;
+}
+.site-footer-brand {
+  margin-bottom: 0.75rem;
+}
+.site-footer .site-footer-tagline {
+  margin-bottom: 0.5rem;
+  color: #fff;
+  font-family: var(--lart-font-display);
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+.site-footer h2 {
+  margin-bottom: 1rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.site-footer .site-footer-links a,
+.site-footer .site-footer-bottom a,
+.site-footer .site-footer-contact-list a {
+  display: inline-block;
+  padding-block: 0.15rem;
+  color: var(--footer-text);
+}
+.site-footer .site-footer-links a:hover,
+.site-footer .site-footer-bottom a:hover,
+.site-footer .site-footer-contact-list a:hover {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.site-footer .site-footer-discover,
+.site-footer .site-footer-support,
+.site-footer .site-footer-discover:hover,
+.site-footer .site-footer-support:hover {
+  color: var(--lart-brass);
+}
+.site-footer a:focus-visible {
+  outline-color: var(--lart-brass);
+}
+.site-footer-contact-list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+.site-footer-contact-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  color: var(--footer-text);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.site-footer-contact-list i {
+  flex: 0 0 auto;
+  margin-top: 0.15rem;
+  color: var(--lart-brass);
+  font-size: 1.1rem;
+}
+.site-footer-contact-list address {
+  margin: 0;
+  font-style: normal;
+}
+.site-footer .site-footer-contact {
+  margin-bottom: 1rem;
+  border-radius: var(--lart-radius-sm);
+  background: var(--lart-accent);
+  color: #fff;
+}
+.site-footer .site-footer-contact:hover {
+  background: var(--lart-accent-hover);
+  color: #fff;
+}
+.site-footer .site-footer-bottom p {
+  color: var(--footer-text);
+}
+/* Navigation mobile en bas d'écran */
+.footer-nav-area {
+  background: var(--lart-nav-bg);
+  border-top: 1px solid var(--lart-line);
+  box-shadow: 0 -6px 20px -10px rgb(58 38 24 / 25%);
+}
+@supports (backdrop-filter: blur(12px)) or (-webkit-backdrop-filter: blur(12px)) {
+  .footer-nav-area {
+    background: var(--lart-nav-bg);
+    border-top: 1px solid var(--lart-line);
+  }
+}
+.suha-footer-nav ul li a {
+  color: var(--lart-body);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+.suha-footer-nav ul li a:hover,
+.suha-footer-nav ul li a[aria-current="page"] {
+  color: var(--lart-accent-text);
+}
+[theme-color="dark"] .suha-footer-nav ul li a {
+  color: var(--lart-body);
+}
+[theme-color="dark"] .suha-footer-nav ul li a:hover,
+[theme-color="dark"] .suha-footer-nav ul li a[aria-current="page"] {
+  color: var(--lart-accent-text);
+}

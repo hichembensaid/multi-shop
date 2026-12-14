@@ -1,0 +1,255 @@
+/* ==========================================================================
+   L'ART DU MEUBLE — Accueil : recherche, bannière, introduction, catégories
+   Couche de personnalisation chargée après le thème suha.
+   ========================================================================== */
+
+.dropdown-menu {
+  border: 1px solid var(--lart-line);
+  border-radius: var(--lart-radius-sm);
+  box-shadow: var(--lart-shadow-hover);
+}
+.hero-slides {
+  border-radius: 1.25rem;
+  overflow: hidden;
+  box-shadow: var(--lart-shadow);
+}
+.home-page .hero-slides .single-hero-slide {
+  height: auto;
+  min-height: 15.5rem;
+  border-radius: 0;
+  background-image: none;
+}
+.hero-tone-sand {
+  background: linear-gradient(115deg, #f6eee1 0%, #ead9c3 100%);
+}
+.hero-tone-clay {
+  background: linear-gradient(115deg, #f5e6d8 0%, #e5cbb1 100%);
+}
+.hero-tone-stone {
+  background: linear-gradient(115deg, #f1ece3 0%, #dcd3c3 100%);
+}
+[theme-color="dark"] .hero-tone-sand {
+  background: linear-gradient(115deg, #3a2f26 0%, #2b231d 100%);
+}
+[theme-color="dark"] .hero-tone-clay {
+  background: linear-gradient(115deg, #40302a 0%, #2d231e 100%);
+}
+[theme-color="dark"] .hero-tone-stone {
+  background: linear-gradient(115deg, #36322d 0%, #272420 100%);
+}
+.home-page .hero-slides .single-hero-slide .slide-content {
+  position: relative;
+  inset: auto;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: 0.5rem;
+  height: 100%;
+  padding: 1.5rem 0.75rem 2.75rem 1.25rem;
+}
+.home-page .hero-slides .single-hero-slide .slide-text {
+  max-width: none;
+  padding: 0;
+}
+.home-page .hero-slides .single-hero-slide .hero-title {
+  margin: 0 0 0.5rem;
+  color: var(--lart-ink);
+  font-family: var(--lart-font-display);
+  font-size: clamp(2rem, 1.4rem + 3vw, 3.25rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 0.98;
+}
+.home-page .hero-slides .single-hero-slide .slide-text p {
+  max-width: 34ch;
+  margin-bottom: 1.1rem;
+  color: var(--lart-body);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.hero-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-self: end;
+}
+.hero-visual::before {
+  content: "";
+  position: absolute;
+  inset: 12% 0 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 255 255 / 70%), rgb(255 255 255 / 0%));
+}
+[theme-color="dark"] .hero-visual::before {
+  background: radial-gradient(closest-side, rgb(255 255 255 / 12%), rgb(255 255 255 / 0%));
+}
+.hero-visual img {
+  position: relative;
+  width: 100%;
+  max-height: 11rem;
+  object-fit: contain;
+  filter: drop-shadow(0 16px 14px rgb(58 38 24 / 22%));
+}
+.hero-slides .swiper-pagination {
+  bottom: 0.9rem;
+  justify-content: flex-start;
+  padding-inline-start: 1.25rem;
+}
+.hero-slides .swiper-pagination .swiper-pagination-bullet {
+  flex: 0 0 0.5rem;
+  max-width: 0.5rem;
+  margin: 0 0.25rem 0 0;
+  background-color: rgb(90 62 43 / 30%);
+  transition: all 0.3s var(--lart-ease);
+}
+.hero-slides .swiper-pagination .swiper-pagination-bullet.swiper-pagination-bullet-active {
+  flex-basis: 1.5rem;
+  width: 1.5rem;
+  max-width: 1.5rem;
+  border-radius: 1rem;
+  background-color: var(--lart-accent);
+}
+.hero-slides .swiper-pagination .swiper-pagination-bullet.swiper-pagination-bullet-active::after {
+  display: none;
+}
+[theme-color="dark"] .hero-slides .swiper-pagination .swiper-pagination-bullet {
+  background-color: rgb(255 255 255 / 30%);
+}
+@media (min-width: 768px) {
+  .hero-visual img {
+    max-height: 14rem;
+  }
+}
+@media (min-width: 992px) {
+  .home-page .hero-slides .single-hero-slide {
+    height: auto;
+    min-height: 24rem;
+  }
+
+  .home-page .hero-slides .single-hero-slide .slide-content {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2rem;
+    padding: 3rem 3.5rem 4rem;
+  }
+
+  .home-page .hero-slides .single-hero-slide .slide-text {
+    max-width: none;
+    padding: 0;
+  }
+
+  .home-page .hero-slides .single-hero-slide .hero-title {
+    font-size: clamp(3.5rem, 2.4rem + 2vw, 4.75rem);
+  }
+
+  .home-page .hero-slides .single-hero-slide .slide-text p {
+    font-size: 1.125rem;
+  }
+
+  .hero-visual img {
+    max-height: 19rem;
+  }
+
+  .hero-slides .swiper-pagination {
+    bottom: 1.5rem;
+    padding-inline-start: 3.5rem;
+  }
+}
+/* Introduction */
+.home-intro {
+  display: grid;
+  gap: 1.25rem;
+  padding-block: 2.25rem 0.75rem;
+}
+.home-intro h1 {
+  max-width: 20ch;
+  margin-bottom: 0.75rem;
+  font-family: var(--lart-font-display);
+  font-size: clamp(2.1rem, 1.5rem + 2.8vw, 3.5rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1;
+}
+.home-intro p {
+  max-width: 58ch;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+.home-intro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+@media (min-width: 992px) {
+  .home-intro {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 3rem;
+    padding-block: 3.5rem 1rem;
+  }
+}
+/* Catégories */
+.product-catagories-wrapper .catagory-card {
+  border-radius: var(--lart-radius);
+  background-color: var(--lart-surface);
+  box-shadow: 0 0 0 1px var(--lart-line);
+  transition: transform 0.25s var(--lart-ease), box-shadow 0.25s var(--lart-ease), background-color 0.25s var(--lart-ease);
+}
+.product-catagories-wrapper .catagory-card .card-body {
+  padding: 0.85rem 0.25rem 0.75rem;
+}
+.catagory-card a {
+  display: flex;
+  min-height: 4.75rem;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+.catagory-card i {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: 0;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--lart-tile);
+  color: var(--lart-accent-text);
+  font-size: 1.4rem;
+  transition: background-color 0.25s var(--lart-ease), color 0.25s var(--lart-ease);
+}
+.catagory-card span {
+  color: var(--lart-ink);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.product-catagories-wrapper .catagory-card:hover,
+.product-catagories-wrapper .catagory-card:focus-within {
+  transform: translateY(-2px);
+  background-color: var(--lart-surface);
+  box-shadow: 0 0 0 1px var(--lart-accent), var(--lart-shadow-hover);
+}
+.product-catagories-wrapper .catagory-card.active {
+  background-color: var(--lart-accent-soft);
+  box-shadow: 0 0 0 1px var(--lart-accent);
+}
+.catagory-card:hover i,
+.catagory-card:focus-within i,
+.catagory-card.active i {
+  background: var(--lart-accent);
+  color: #fff;
+}
+.catagory-card.active span,
+.catagory-card:hover span {
+  color: var(--lart-ink);
+}
+@media (min-width: 992px) {
+  .home-page .catagory-card .card-body {
+    padding-block: 1.25rem;
+  }
+
+  .home-page .catagory-card span {
+    font-size: 0.875rem;
+  }
+}

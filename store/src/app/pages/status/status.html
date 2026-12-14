@@ -1,0 +1,24 @@
+<main class="page-content-wrapper page-contact-content py-3">
+  <div class="container">
+    <div class="contact-page-heading not-found-heading">
+      @if (offline) {
+        <span class="contact-eyebrow"><i class="ti ti-wifi-off" aria-hidden="true"></i> Hors ligne</span>
+        <h1>Vous n'êtes pas connecté</h1>
+        <p>Impossible de charger cette page sans connexion internet. Vérifiez votre réseau puis réessayez. Votre panier est conservé sur cet appareil.</p>
+        <div class="d-flex flex-wrap justify-content-center gap-2 mt-3">
+          <button class="btn btn-primary" type="button" (click)="reload()"><i class="ti ti-refresh" aria-hidden="true"></i>Réessayer</button>
+          @if (site.phoneLink()) { <a class="btn btn-outline-primary" [href]="site.phoneLink()"><i class="ti ti-phone" aria-hidden="true"></i>Nous appeler</a> }
+        </div>
+      } @else {
+        <span class="contact-eyebrow"><i class="ti ti-error-404" aria-hidden="true"></i> Erreur 404</span>
+        <h1>Cette page est introuvable</h1>
+        <p>Le lien est peut-être incorrect, ou la page a été déplacée. Retrouvez nos meubles depuis la boutique.</p>
+        <div class="d-flex flex-wrap justify-content-center gap-2 mt-3">
+          <a class="btn btn-primary" routerLink="/"><i class="ti ti-home" aria-hidden="true"></i>Retour à l'accueil</a>
+          <a class="btn btn-outline-primary" routerLink="/boutique"><i class="ti ti-shopping-bag" aria-hidden="true"></i>Voir la boutique</a>
+          <a class="btn btn-outline-primary" routerLink="/contact"><i class="ti ti-phone" aria-hidden="true"></i>Nous contacter</a>
+        </div>
+      }
+    </div>
+  </div>
+</main>

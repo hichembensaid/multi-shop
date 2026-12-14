@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_home_hero_slides",
+  "info": { "displayName": "Hero slide" },
+  "attributes": {
+    "tone": { "type": "enumeration", "enum": ["sand", "clay", "stone"], "required": true, "default": "sand" },
+    "eyebrow": { "type": "string", "required": true, "maxLength": 120, "regex": "\\S" },
+    "title": { "type": "string", "required": true, "maxLength": 200, "regex": "\\S" },
+    "text": { "type": "text", "required": true, "maxLength": 1000, "regex": "\\S" },
+    "button": { "type": "component", "component": "shared.button", "repeatable": false, "required": true },
+    "image": { "type": "media", "multiple": false, "allowedTypes": ["images"], "required": true },
+    "alt": { "type": "string", "required": true, "maxLength": 250, "regex": "\\S" },
+    "width": { "type": "integer", "required": true, "min": 1 },
+    "height": { "type": "integer", "required": true, "min": 1 },
+    "priority": { "type": "boolean", "required": true, "default": false }
+  }
+}

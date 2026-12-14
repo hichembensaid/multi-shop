@@ -1,0 +1,13 @@
+<div class="blog-post-column" [class]="layout() === 'list' ? 'col-12 col-md-6' : 'col-12 col-sm-6 col-md-4 col-lg-3'">
+  <div class="card blog-card" [class.list-card]="layout() === 'list'">
+    @if (post().image) {
+      <div class="post-img"><a [routerLink]="link()"><img [src]="post().image" [alt]="post().title" loading="lazy"></a></div>
+    }
+    <div class="post-content">
+      <p class="post-catagory d-block">{{ post().category }}</p>
+      <h2 class="h6 post-title"><a [routerLink]="link()">{{ post().title }}</a></h2>
+      <div class="post-meta d-flex align-items-center justify-content-between flex-wrap mb-2"><span><i class="ti ti-user"></i>{{ post().author }}</span><span><i class="ti ti-clock"></i>{{ post().minutes }} min</span></div>
+      <a class="btn btn-primary btn-sm read-more-btn" [routerLink]="link()">Lire la suite</a>
+    </div>
+  </div>
+</div>

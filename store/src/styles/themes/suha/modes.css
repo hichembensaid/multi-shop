@@ -1,0 +1,138 @@
+/* ==========================================================================
+   Règles communes : mode sombre, responsive et pages d'information
+   ========================================================================== */
+
+/* ---------- Mode sombre ---------- */
+[theme-color=dark] {
+  background-color: var(--color-background-dark);
+}
+[theme-color=dark] body,
+[theme-color=dark] #preloader {
+  background-color: var(--color-background-dark);
+}
+[theme-color=dark] body,
+[theme-color=dark] .card-body {
+  color: var(--color-text);
+}
+[theme-color=dark] a,
+[theme-color=dark] a:hover,
+[theme-color=dark] a:focus,
+[theme-color=dark] h1,
+[theme-color=dark] h2,
+[theme-color=dark] h3,
+[theme-color=dark] h4,
+[theme-color=dark] h5,
+[theme-color=dark] h6 {
+  color: var(--color-white);
+}
+[theme-color=dark] .card {
+  border-color: var(--color-surface-dark);
+  background-color: var(--color-surface-dark);
+}
+[theme-color=dark] .border,
+[theme-color=dark] .list-group-item {
+  border-color: var(--color-white-10) !important;
+}
+[theme-color=dark] .dropdown-menu {
+  background-color: var(--color-surface-dark-raised);
+}
+[theme-color=dark] .dropdown-menu .dropdown-item:hover,
+[theme-color=dark] .dropdown-menu .dropdown-item:focus {
+  color: var(--color-white) !important;
+}
+[theme-color=dark] .bg-white {
+  background-color: var(--color-surface-dark-raised) !important;
+}
+[theme-color=dark] .btn-close {
+  -webkit-filter: invert(1) grayscale(100%) brightness(200%);
+          filter: invert(1) grayscale(100%) brightness(200%);
+}
+[theme-color=dark] .form-control::-webkit-input-placeholder {
+  color: var(--color-white);
+  opacity: 0.6;
+}
+[theme-color=dark] .form-control::-moz-placeholder {
+  color: var(--color-white);
+  opacity: 0.6;
+}
+[theme-color=dark] .form-control:-ms-input-placeholder {
+  color: var(--color-white);
+  opacity: 0.6;
+}
+[theme-color=dark] .form-control::-ms-input-placeholder {
+  color: var(--color-white);
+  opacity: 0.6;
+}
+[theme-color=dark] .form-control::placeholder {
+  color: var(--color-white);
+  opacity: 0.6;
+}
+[theme-color=dark] .btn-light {
+  background-color: var(--color-surface-dark);
+}
+[theme-color=dark] .btn-light:hover {
+  background-color: var(--color-surface-dark-raised);
+}
+[theme-color=dark] .form-check-input {
+  background-color: var(--color-background-dark);
+  border: 0.063rem solid var(--color-shadow-strong);
+}
+[theme-color=dark] .form-control {
+  border-color: var(--color-white-10);
+  background-color: var(--color-surface-dark);
+  color: var(--color-white);
+}
+[theme-color=dark] .nice-select {
+  background-color: var(--color-surface-dark-raised);
+  border-color: var(--color-white-10);
+}
+[theme-color=dark] .nice-select .list {
+  background-color: var(--color-surface-dark-raised);
+}
+[theme-color=dark] .nice-select .list .option:hover,
+[theme-color=dark] .nice-select .list .option.focus,
+[theme-color=dark] .nice-select .list .option.selected.focus {
+  background-color: var(--color-white-20);
+  color: var(--color-white);
+}
+[theme-color=dark] .progress {
+  background-color: var(--color-white-15);
+}
+[theme-color=dark] .list-group-item {
+  background-color: var(--color-surface-dark);
+  color: var(--color-white);
+}
+[theme-color=dark] .table > :not(caption) > * > * {
+  background-color: transparent;
+}
+
+/* ---------- Responsive ---------- */
+/* --- Tablette (768px - 991px) --- */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .container {
+    max-width: 720px;
+  }
+}
+/* --- Desktop (>= 992px) : en-tete, footer, catalogue, accueil --- */
+@media (min-width: 992px) {
+
+  .container {
+    max-width: var(--desktop-content-width);
+  }
+}
+@media (min-width: 992px) {
+
+  .page-information .page-content-wrapper {
+    max-width: 880px;
+    margin-inline: auto;
+  }
+
+  .page-information .card-body {
+    padding: 2rem;
+  }
+
+  .page-information .contact-btn-wrap {
+    max-width: 440px;
+    margin-inline: auto;
+  }
+}

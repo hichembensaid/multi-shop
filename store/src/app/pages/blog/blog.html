@@ -1,0 +1,81 @@
+<main class="page-content-wrapper">
+  <div class="blog-wrapper py-3">
+    <div class="container">
+      <div class="section-heading d-flex align-items-center justify-content-between mb-3">
+        <h1 class="h6 mb-0">{{ pageTitle() }}</h1>
+      </div>
+      @if (state(); as state) {
+        @if (state.status === 'loading') {
+          <p role="status">Chargement du blog...</p>
+        } @else if (state.status === 'error') {
+          <p role="alert">{{ state.error.message }}</p>
+          <button type="button" class="btn btn-primary btn-sm" (click)="retry()">Réessayer</button>
+        } @else {
+          <div class="row g-2 blog-posts">
+            @for (post of state.page.items; track post.slug) {
+              <app-blog-card [post]="post" />
+            } @empty {
+              <p class="col-12 py-3" role="status">
+                Aucun article disponible pour le moment{{
+                  state.category ? ' dans cette catégorie' : ''
+                }}.
+              </p>
+            }
+          </div>
+          @if (state.page.pagination.pageCount > 1) {
+            <nav class="d-flex gap-3 align-items-center mt-3" aria-label="Pagination du blog">
+              @if (state.page.pagination.page > 1) {
+                <a
+                  [routerLink]="state.category ? ['/blog', state.category] : ['/blog']"
+                  [queryParams]="{
+                    page: state.page.pagination.page - 1,
+                  }"
+                  >Précédent</a
+                >
+              }
+              <span
+                >Page {{ state.page.pagination.page }} / {{ state.page.pagination.pageCount }}</span
+              >
+              @if (state.page.pagination.page < state.page.pagination.pageCount) {
+                <a
+                  [routerLink]="state.category ? ['/blog', state.category] : ['/blog']"
+                  [queryParams]="{
+                    page: state.page.pagination.page + 1,
+                  }"
+                  >Suivant</a
+                >
+              }
+            </nav>
+          }
+          @if (state.categories.length) {
+            <div class="section-heading pt-3">
+              <h6>Lire par catégorie</h6>
+            </div>
+            <a
+              routerLink="/blog"
+              class="d-inline-block mb-2"
+              [attr.aria-current]="!state.category ? 'page' : null"
+              >Tous les articles</a
+            >
+            <div class="row g-2">
+              @for (category of state.categories; track category.slug) {
+                <div class="col-6 col-md-4">
+                  <div class="card blog-catagory-card">
+                    <div class="card-body">
+                      <a
+                        [routerLink]="['/blog', category.slug]"
+                        [attr.aria-current]="state.category === category.slug ? 'page' : null"
+                        ><i class="ti ti-news"></i
+                        ><span class="d-block">{{ category.label }}</span></a
+                      >
+                    </div>
+                  </div>
+                </div>
+              }
+            </div>
+          }
+        }
+      }
+    </div>
+  </div>
+</main>

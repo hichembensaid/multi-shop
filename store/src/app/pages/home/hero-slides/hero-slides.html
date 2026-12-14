@@ -1,0 +1,24 @@
+<div class="hero-wrapper pt-3">
+  <div class="hero-slides swiper" [appSwiper]="options()" (swiperReady)="onReady($event)" role="region" aria-roledescription="carrousel" aria-label="Sélection du moment">
+    <div class="swiper-wrapper">
+      @for (slide of slides(); track $index) {
+        <div class="swiper-slide single-hero-slide" [class]="'hero-tone-' + slide.tone">
+          <div class="slide-content">
+            <div class="slide-text">
+              <span class="lart-eyebrow" data-animation="fadeInUp" style="animation-delay: 100ms; animation-duration: 1000ms">{{ slide.eyebrow }}</span>
+              <h2 class="hero-title" data-animation="fadeInUp" style="animation-delay: 200ms; animation-duration: 1000ms">{{ slide.title }}</h2>
+              <p data-animation="fadeInUp" style="animation-delay: 400ms; animation-duration: 1000ms">{{ slide.text }}</p>
+              @if (slide.ctaLink.startsWith('/')) {
+                <a class="btn btn-primary" [routerLink]="router.parseUrl(slide.ctaLink)" data-animation="fadeInUp" style="animation-delay: 600ms; animation-duration: 1000ms">{{ slide.cta }}<i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+              } @else {
+                <a class="btn btn-primary" [href]="slide.ctaLink" data-animation="fadeInUp" style="animation-delay: 600ms; animation-duration: 1000ms">{{ slide.cta }}<i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+              }
+            </div>
+            <div class="hero-visual"><img [src]="slide.image" [alt]="slide.alt" [attr.width]="slide.width" [attr.height]="slide.height" [attr.fetchpriority]="$first ? 'high' : null" [attr.loading]="$first ? 'eager' : 'lazy'" decoding="async"></div>
+          </div>
+        </div>
+      }
+    </div>
+    <div class="swiper-pagination"></div>
+  </div>
+</div>

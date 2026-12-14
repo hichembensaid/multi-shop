@@ -1,0 +1,23 @@
+<div class="card featured-product-card" [class.is-lead]="lead()">
+  <div class="card-body">
+    <span class="badge badge-warning custom-badge"><i class="ti ti-star-filled" aria-hidden="true"></i></span>
+    @if (discount(); as pct) {
+      <span class="featured-discount">-{{ pct }}%</span>
+    }
+    <div class="product-thumbnail-side">
+      <a class="product-thumbnail d-block" [routerLink]="product().url ?? '/produit'"><img [src]="product().image" [alt]="product().title" loading="lazy" decoding="async"></a>
+      @if (!lead()) {
+        <button class="btn btn-primary featured-add" type="button" (click)="addToCart()" [disabled]="product().available === false || product().priceCents === null" [attr.aria-label]="'Ajouter ' + product().title + ' au panier'"><i class="ti ti-plus" aria-hidden="true"></i></button>
+      }
+    </div>
+    <div class="product-description">
+      <a class="product-title d-block" [routerLink]="product().url ?? '/produit'">{{ product().title }}</a>
+      <div class="featured-footer">
+        <app-price [price]="product().price" [originalPrice]="product().originalPrice" />
+        @if (lead()) {
+          <button class="btn btn-primary featured-add-lead" type="button" (click)="addToCart()" [disabled]="product().available === false || product().priceCents === null" [attr.aria-label]="'Ajouter ' + product().title + ' au panier'"><i class="ti ti-shopping-cart-plus" aria-hidden="true"></i><span>Ajouter au panier</span></button>
+        }
+      </div>
+    </div>
+  </div>
+</div>

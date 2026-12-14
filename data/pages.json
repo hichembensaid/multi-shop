@@ -1,0 +1,26 @@
+[
+  {
+    "id": "page-a-propos",
+    "slug": "a-propos",
+    "title": "À propos",
+    "content": "# À propos de MaBoutique\n\nMaBoutique est une boutique en ligne qui propose une sélection d'accessoires, de décoration et d'articles du quotidien.\n\n## Notre histoire\n\nNée de l'envie de rendre les belles choses accessibles, notre boutique choisit chaque produit avec soin.\n\n## Nos engagements\n\n- Des produits sélectionnés avec exigence\n- Un service client à l'écoute\n- Une livraison rapide et suivie\n\nPour toute question, rendez-vous sur la page **Contact**.\n",
+    "metaTitle": "À propos - MaBoutique",
+    "metaDescription": "Découvrez l'histoire et les engagements de MaBoutique."
+  },
+  {
+    "id": "page-politique-de-confidentialite",
+    "slug": "politique-de-confidentialite",
+    "title": "Politique de confidentialité",
+    "content": "# Politique de confidentialité\n\nCette page explique comment MaBoutique collecte et utilise vos données personnelles.\n\n## Données collectées\n\nNous collectons uniquement les informations nécessaires au traitement de vos commandes : nom, adresse, e-mail et téléphone.\n\n## Utilisation des données\n\n- Préparation et livraison de vos commandes\n- Suivi de votre commande et service après-vente\n- Informations commerciales, uniquement avec votre accord\n\n## Vos droits\n\nVous pouvez demander l'accès, la rectification ou la suppression de vos données en nous contactant.\n",
+    "metaTitle": "Politique de confidentialité - MaBoutique",
+    "metaDescription": "Comment MaBoutique protège et utilise vos données personnelles."
+  },
+  {
+    "id": "page-livraison-et-retours",
+    "slug": "livraison-et-retours",
+    "title": "Livraison et retours",
+    "content": "# Livraison et retours\n\n## Livraison\n\nLes commandes sont préparées sous **24 à 48 heures** et livrées en **2 à 5 jours ouvrés**.\n\n## Retours\n\nVous disposez de **14 jours** après réception pour retourner un article non utilisé, dans son emballage d'origine.\n\n1. Contactez-nous pour obtenir votre numéro de retour\n2. Emballez soigneusement l'article\n3. Expédiez-le à l'adresse indiquée\n\nLe remboursement est effectué après contrôle du produit retourné.\n",
+    "metaTitle": "Livraison et retours - MaBoutique",
+    "metaDescription": "Délais de livraison et conditions de retour."
+  }
+]

@@ -1,0 +1,64 @@
+<div class="offcanvas-lg offcanvas-start suha-filter-offcanvas-wrap" [class.show]="open()" tabindex="-1" id="suhaFilterOffcanvas" aria-label="Filtres">
+  <button class="btn-close text-reset" type="button" aria-label="Fermer les filtres" (click)="closed.emit()"></button>
+  <div class="offcanvas-body">
+    <form class="catalog-filters" (submit)="submit($event)">
+      <div class="catalog-filters-head">
+        <h2><i class="ti ti-adjustments-horizontal" aria-hidden="true"></i>Filtres@if (activeCount()) {<span class="catalog-filters-badge">{{ activeCount() }}</span>}</h2>
+        @if (activeCount()) {
+          <a class="catalog-filters-reset" [routerLink]="basePath()" [queryParams]="{ q: query().q || null, sort: query().sort || null }" (click)="closed.emit()"><i class="ti ti-refresh" aria-hidden="true"></i>Effacer</a>
+        }
+      </div>
+
+      <details class="filter-group" open>
+        <summary>Catégories</summary>
+        <div class="filter-group-body">
+          <ul class="filter-category-list">
+            <li>
+              <label class="filter-category"><input type="radio" name="cat" value="" [checked]="draft().cat === ''" (change)="selectCategory('')"><i class="ti ti-layout-grid" aria-hidden="true"></i><span>Toutes les catégories</span></label>
+            </li>
+            @for (category of categories(); track category.slug) {
+              <li>
+                <label class="filter-category"><input type="radio" name="cat" [value]="category.slug" [checked]="draft().cat === category.slug" (change)="selectCategory(category.slug)"><i class="ti" [class]="category.icon" aria-hidden="true"></i><span>{{ category.label }}</span></label>
+                <div class="filter-subs" [hidden]="draft().cat !== category.slug">
+                  <div class="filter-chips">
+                    @for (sub of category.subs; track sub.slug) {
+                      <label class="filter-chip"><input type="checkbox" name="sub" [value]="sub.slug" [checked]="draft().sub.includes(sub.slug)" (change)="toggleSub(sub.slug)"><span>{{ sub.label }}</span></label>
+                    }
+                  </div>
+                </div>
+              </li>
+            }
+          </ul>
+        </div>
+      </details>
+
+      <details class="filter-group" open>
+        <summary>Prix</summary>
+        <div class="filter-group-body">
+          <div class="filter-price">
+            <div class="filter-price-field">
+              <label for="filter-price-min">Min</label>
+              <div class="filter-price-input"><input class="form-control" id="filter-price-min" name="min" type="number" min="0" step="1" inputmode="numeric" placeholder="0" [value]="draft().min ?? ''" (change)="setPrice('min', $any($event.target).value)"><span aria-hidden="true">{{ currency() }}</span></div>
+            </div>
+            <span class="filter-price-sep" aria-hidden="true">–</span>
+            <div class="filter-price-field">
+              <label for="filter-price-max">Max</label>
+              <div class="filter-price-input"><input class="form-control" id="filter-price-max" name="max" type="number" min="0" step="1" inputmode="numeric" placeholder="∞" [value]="draft().max ?? ''" (change)="setPrice('max', $any($event.target).value)"><span aria-hidden="true">{{ currency() }}</span></div>
+            </div>
+          </div>
+          <div class="filter-chips" role="group" aria-label="Tranches de prix">
+            @for (preset of presets(); track preset.max) {
+              <button class="filter-chip filter-chip-button" type="button" [class.is-active]="isPreset(preset)" (click)="togglePreset(preset)">{{ preset.label }}</button>
+            }
+          </div>
+        </div>
+      </details>
+
+      <div class="catalog-filters-foot">
+        <p class="catalog-filters-count" role="status">{{ total() }} produit{{ total() > 1 ? 's' : '' }}</p>
+        <p class="small text-danger mb-2" role="status" aria-live="polite">{{ error() }}</p>
+        <button class="btn btn-primary w-100" type="submit">Voir les produits</button>
+      </div>
+    </form>
+  </div>
+</div>

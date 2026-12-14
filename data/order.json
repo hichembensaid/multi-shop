@@ -1,0 +1,438 @@
+{
+  "steps": [
+    {
+      "icon": "basket",
+      "label": "Order placed",
+      "date": "2 Feb 2026 - 12:38 PM",
+      "done": true
+    },
+    {
+      "icon": "box",
+      "label": "Product packaging",
+      "date": "3 Feb 2026",
+      "done": true
+    },
+    {
+      "icon": "trolley",
+      "label": "Ready for shipment",
+      "date": "3 Feb 2026",
+      "done": true
+    },
+    {
+      "icon": "truck-delivery",
+      "label": "On the way",
+      "date": "Estimate: 4 Feb 2026",
+      "done": false
+    },
+    {
+      "icon": "shopping-bag",
+      "label": "Dropped in the delivery station",
+      "date": "Estimate: 6 Feb 2026",
+      "done": false
+    },
+    {
+      "icon": "heart-check",
+      "label": "Delivered",
+      "date": "Estimate: 7 Feb 2026",
+      "done": false
+    }
+  ],
+  "orders": [
+    {
+      "id": "order-1793273787891",
+      "createdAt": "2026-10-29T11:36:27.891Z",
+      "customer": {
+        "fullName": "Test User",
+        "email": "test@example.com",
+        "phone": "123456789",
+        "shippingAddress": "123 Main St",
+        "comment": ""
+      },
+      "shipping": {
+        "method": "Standard",
+        "amountCents": 100
+      },
+      "items": [
+        {
+          "id": "beach-cap",
+          "name": "Beach Cap",
+          "quantity": 1,
+          "priceCents": 1300,
+          "image": "",
+          "url": "/product/beach-cap"
+        }
+      ],
+      "subtotalCents": 1300,
+      "totalCents": 1400,
+      "paymentMethod": "Cash On Delivery",
+      "status": "confirmed"
+    },
+    {
+      "id": "order-1793277549543",
+      "createdAt": "2026-10-29T12:39:09.543Z",
+      "customer": {
+        "fullName": "Test User",
+        "email": "test@example.com",
+        "phone": "123456789",
+        "shippingAddress": "123 Main St",
+        "comment": ""
+      },
+      "shipping": {
+        "method": "Standard",
+        "amountCents": 100
+      },
+      "items": [
+        {
+          "id": "beach-cap",
+          "name": "Beach Cap",
+          "quantity": 1,
+          "priceCents": 1300,
+          "image": "",
+          "url": "/product/beach-cap"
+        }
+      ],
+      "subtotalCents": 1300,
+      "totalCents": 1400,
+      "paymentMethod": "Cash On Delivery",
+      "status": "confirmed"
+    },
+    {
+      "id": "order-1793278540078",
+      "createdAt": "2026-10-29T12:55:40.078Z",
+      "customer": {
+        "fullName": "Test",
+        "email": "a@b.com",
+        "phone": "123",
+        "shippingAddress": "addr",
+        "comment": ""
+      },
+      "shipping": {
+        "method": "Standard",
+        "amountCents": 0
+      },
+      "items": [
+        {
+          "id": "a",
+          "name": "x",
+          "quantity": 1,
+          "priceCents": 100,
+          "image": "",
+          "url": "/shop-grid"
+        }
+      ],
+      "subtotalCents": 100,
+      "totalCents": 100,
+      "paymentMethod": "Cash On Delivery",
+      "status": "confirmed"
+    },
+    {
+      "id": "order-1793278596633",
+      "createdAt": "2026-10-29T12:56:36.633Z",
+      "customer": {
+        "fullName": "Test",
+        "email": "a@b.com",
+        "phone": "123",
+        "shippingAddress": "addr",
+        "comment": ""
+      },
+      "shipping": {
+        "method": "Standard",
+        "amountCents": 0
+      },
+      "items": [
+        {
+          "id": "a",
+          "name": "x",
+          "quantity": 1,
+          "priceCents": 100,
+          "image": "",
+          "url": "/shop-grid"
+        }
+      ],
+      "subtotalCents": 100,
+      "totalCents": 100,
+      "paymentMethod": "Cash On Delivery",
+      "status": "confirmed"
+    },
+    {
+      "id": "order-1793278827319",
+      "createdAt": "2026-10-29T13:00:27.319Z",
+      "customer": {
+        "fullName": "Test",
+        "email": "a@b.com",
+        "phone": "123",
+        "shippingAddress": "addr",
+        "comment": ""
+      },
+      "shipping": {
+        "method": "Standard",
+        "amountCents": 0
+      },
+      "items": [
+        {
+          "id": "a",
+          "name": "x",
+          "quantity": 1,
+          "priceCents": 100,
+          "image": "",
+          "url": "/shop-grid"
+        }
+      ],
+      "subtotalCents": 100,
+      "totalCents": 100,
+      "paymentMethod": "Cash On Delivery",
+      "status": "confirmed"
+    },
+    {
+      "id": "order-1793278838454",
+      "createdAt": "2026-10-29T13:00:38.454Z",
+      "customer": {
+        "fullName": "Test",
+        "email": "a@b.com",
+        "phone": "123",
+        "shippingAddress": "addr",
+        "comment": ""
+      },
+      "shipping": {
+        "method": "Standard",
+        "amountCents": 0
+      },
+      "items": [
+        {
+          "id": "a",
+          "name": "x",
+          "quantity": 1,
+          "priceCents": 100,
+          "image": "",
+          "url": "/shop-grid"
+        }
+      ],
+      "subtotalCents": 100,
+      "totalCents": 100,
+      "paymentMethod": "Cash On Delivery",
+      "status": "confirmed"
+    },
+    {
+      "id": "order-1793278897915",
+      "createdAt": "2026-10-29T13:01:37.915Z",
+      "customer": {
+        "fullName": "Test",
+        "email": "a@b.com",
+        "phone": "123",
+        "shippingAddress": "addr",
+        "comment": ""
+      },
+      "shipping": {
+        "method": "Standard",
+        "amountCents": 0
+      },
+      "items": [
+        {
+          "id": "a",
+          "name": "x",
+          "quantity": 1,
+          "priceCents": 100,
+          "image": "",
+          "url": "/shop-grid"
+        }
+      ],
+      "subtotalCents": 100,
+      "totalCents": 100,
+      "paymentMethod": "Cash On Delivery",
+      "status": "confirmed"
+    },
+    {
+      "id": "order-1793278935266",
+      "createdAt": "2026-10-29T13:02:15.266Z",
+      "customer": {
+        "fullName": "SUHA JANNAT22",
+        "email": "care22@example.com",
+        "phone": "+880 000 111 222",
+        "shippingAddress": "28/C Green Road, BD",
+        "comment": ""
+      },
+      "shipping": {
+        "method": "Shipping",
+        "amountCents": 0
+      },
+      "items": [
+        {
+          "id": "beach-cap",
+          "name": "Beach Cap",
+          "quantity": 1,
+          "priceCents": 1300,
+          "image": "/sites/model01/img/product/11.png",
+          "url": "/product/beach-cap"
+        },
+        {
+          "id": "wooden-sofa-natural",
+          "name": "Wooden Sofa — natural",
+          "quantity": 2,
+          "priceCents": 7400,
+          "image": "/sites/model01/img/product/5.png",
+          "url": "/product/wooden-sofa"
+        }
+      ],
+      "subtotalCents": 16100,
+      "totalCents": 16100,
+      "paymentMethod": "Cash On Delivery",
+      "status": "confirmed"
+    },
+    {
+      "id": "order-1793287048173",
+      "createdAt": "2026-10-29T15:17:28.173Z",
+      "customer": {
+        "fullName": "SUHA JANNAT",
+        "email": "care@example.com",
+        "phone": "+880 000 111 222",
+        "shippingAddress": "28/C Green Road, BD",
+        "comment": ""
+      },
+      "shipping": {
+        "method": "Shipping",
+        "amountCents": 0
+      },
+      "items": [
+        {
+          "id": "beach-cap",
+          "name": "Beach Cap",
+          "quantity": 1,
+          "priceCents": 1300,
+          "image": "/sites/model01/img/product/11.png",
+          "url": "/product/beach-cap"
+        }
+      ],
+      "subtotalCents": 1300,
+      "totalCents": 1300,
+      "paymentMethod": "Cash On Delivery",
+      "status": "confirmed"
+    },
+    {
+      "id": "order-1793287465126",
+      "createdAt": "2026-10-29T15:24:25.126Z",
+      "customer": {
+        "fullName": "SUHA JANNAT",
+        "email": "care@example.com",
+        "phone": "+880 000 111 222",
+        "shippingAddress": "28/C Green Road, BD",
+        "comment": ""
+      },
+      "shipping": {
+        "method": "Shipping",
+        "amountCents": 0
+      },
+      "items": [
+        {
+          "id": "beach-cap",
+          "name": "Beach Cap",
+          "quantity": 1,
+          "priceCents": 1300,
+          "image": "/sites/model01/img/product/11.png",
+          "url": "/product/beach-cap"
+        }
+      ],
+      "subtotalCents": 1300,
+      "totalCents": 1300,
+      "paymentMethod": "Cash On Delivery",
+      "status": "confirmed"
+    },
+    {
+      "id": "order-1793287825552",
+      "createdAt": "2026-10-29T15:30:25.552Z",
+      "customer": {
+        "fullName": "SUHA JANNAT",
+        "email": "care@example.com",
+        "phone": "+880 000 111 222",
+        "shippingAddress": "28/C Green Road, BD",
+        "comment": ""
+      },
+      "shipping": {
+        "method": "Shipping",
+        "amountCents": 0
+      },
+      "items": [
+        {
+          "id": "beach-cap",
+          "name": "Beach Cap",
+          "quantity": 2,
+          "priceCents": 1300,
+          "image": "/sites/model01/img/product/11.png",
+          "url": "/product/beach-cap"
+        },
+        {
+          "id": "wooden-sofa",
+          "name": "Wooden Sofa",
+          "quantity": 1,
+          "priceCents": 7400,
+          "image": "/sites/model01/img/product/5.png",
+          "url": "/product/wooden-sofa"
+        }
+      ],
+      "subtotalCents": 10000,
+      "totalCents": 10000,
+      "paymentMethod": "Cash On Delivery",
+      "status": "pending",
+      "updatedAt": "2026-10-29T21:44:26.858Z",
+      "statusHistory": [
+        {
+          "from": "confirmed",
+          "status": "cancelled",
+          "at": "2026-10-29T21:41:13.807Z",
+          "by": "model01@suha.local"
+        },
+        {
+          "from": "cancelled",
+          "status": "pending",
+          "at": "2026-10-29T21:44:26.858Z",
+          "by": "model01@suha.local"
+        }
+      ]
+    },
+    {
+      "id": "order-1793387985923",
+      "createdAt": "2026-10-30T19:19:45.923Z",
+      "customer": {
+        "fullName": "hichem ben said",
+        "email": "hbsma@yahoo.fr",
+        "phone": "20598505",
+        "shippingAddress": "Rue du Lac Biwa, Tunis, Tunisie",
+        "comment": "fait attention"
+      },
+      "shipping": {
+        "method": "Shipping",
+        "amountCents": 0
+      },
+      "items": [
+        {
+          "id": "beach-cap-blue-size-s",
+          "name": "Beach Cap — blue, Size S",
+          "quantity": 1,
+          "priceCents": 1300,
+          "image": "/sites/model01/img/product/11.png",
+          "url": "/product/beach-cap"
+        },
+        {
+          "id": "cotton-t-shirts",
+          "name": "Cotton T-shirts",
+          "quantity": 1,
+          "priceCents": 369,
+          "image": "/sites/model01/img/product/16.png",
+          "url": "/product/cotton-t-shirts"
+        }
+      ],
+      "subtotalCents": 1669,
+      "totalCents": 1669,
+      "paymentMethod": "Cash On Delivery",
+      "status": "delivered",
+      "updatedAt": "2026-10-30T19:20:50.627Z",
+      "statusHistory": [
+        {
+          "from": "confirmed",
+          "status": "delivered",
+          "at": "2026-10-30T19:20:50.627Z",
+          "by": "model01@suha.local"
+        }
+      ]
+    }
+  ]
+}

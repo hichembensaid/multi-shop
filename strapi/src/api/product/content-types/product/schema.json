@@ -1,0 +1,102 @@
+{
+  "kind": "collectionType",
+  "collectionName": "products",
+  "info": {
+    "singularName": "product",
+    "pluralName": "products",
+    "displayName": "Product",
+    "description": "Product catalog items"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "externalId": {
+      "type": "string",
+      "unique": true
+    },
+    "slug": {
+      "type": "string",
+      "unique": true
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "blocks"
+    },
+    "metaTitle": {
+      "type": "string"
+    },
+    "metaDescription": {
+      "type": "text"
+    },
+    "image": {
+      "type": "string"
+    },
+    "images": {
+      "type": "json"
+    },
+    "tags": {
+      "type": "json"
+    },
+    "stockStatus": {
+      "type": "enumeration",
+      "enum": ["in_stock", "out_of_stock", "pre_order"]
+    },
+    "stockQuantity": {
+      "type": "integer",
+      "min": 0
+    },
+    "isActive": {
+      "type": "boolean",
+      "default": true
+    },
+    "variants": {
+      "type": "json"
+    },
+    "priceCents": {
+      "type": "integer"
+    },
+    "originalPriceCents": {
+      "type": "integer"
+    },
+    "discountPercent": {
+      "type": "integer",
+      "min": 0,
+      "max": 100,
+      "default": 0
+    },
+    "discountEndDate": {
+      "type": "datetime"
+    },
+    "promotion": {
+      "type": "json"
+    },
+    "rating": {
+      "type": "json"
+    },
+    "stock": {
+      "type": "json"
+    },
+    "categories": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::category.category"
+    },
+    "relatedProducts": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::product.product",
+      "inversedBy": "relatedBy"
+    },
+    "relatedBy": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::product.product",
+      "mappedBy": "relatedProducts"
+    }
+  }
+}

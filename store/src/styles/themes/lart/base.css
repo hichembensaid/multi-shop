@@ -1,0 +1,190 @@
+/* ==========================================================================
+   L'ART DU MEUBLE — Base : conteneurs, focus, boutons, formulaires, badges
+   Couche de personnalisation chargée après le thème suha.
+   ========================================================================== */
+
+body {
+  line-height: 1.55;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+::selection {
+  background: var(--lart-accent);
+  color: #fff;
+}
+/* Conteneurs : plus de largeur utile sur grands mobiles et tablettes portrait */
+@media (max-width: 767.98px) {
+  .container {
+    max-width: min(100%, 640px);
+  }
+}
+/* Focus clavier visible et homogène */
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible,
+.btn:focus-visible,
+summary:focus-visible,
+.form-check-input:focus-visible,
+.swiper-pagination-bullet:focus-visible {
+  outline: 2px solid var(--lart-focus);
+  outline-offset: 3px;
+}
+.form-control:focus-visible,
+.form-select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--lart-focus);
+  outline-offset: 1px;
+  border-color: var(--lart-focus);
+}
+.suha-offcanvas-wrap a:focus-visible,
+.suha-offcanvas-wrap button:focus-visible {
+  outline-color: #fff;
+}
+/* Boutons */
+.btn {
+  min-height: 2.75rem;
+  padding: 0.65rem 1.25rem;
+  border-radius: var(--lart-radius-sm);
+  font-size: 0.875rem;
+  letter-spacing: 0.01em;
+  transition: background-color 0.2s var(--lart-ease), color 0.2s var(--lart-ease), transform 0.2s var(--lart-ease);
+}
+.btn-sm {
+  min-height: 2.25rem;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.8125rem;
+}
+.btn-lg {
+  min-height: 3rem;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.9375rem;
+}
+.btn-primary {
+  --bs-btn-bg: var(--color-primary);
+  --bs-btn-hover-bg: var(--color-primary-hover);
+  --bs-btn-active-bg: var(--color-primary-hover);
+  --bs-btn-color: #fff;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-active-color: #fff;
+}
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active {
+  background-color: var(--color-primary-hover);
+  color: #fff;
+}
+.btn-primary:hover {
+  transform: translateY(-1px);
+}
+.btn.btn-outline-primary {
+  border: 1px solid var(--color-primary);
+  background: transparent;
+  color: var(--color-primary);
+}
+.btn.btn-outline-primary:hover,
+.btn.btn-outline-primary:focus {
+  border: 1px solid var(--color-primary);
+  background: var(--color-primary);
+  color: #fff;
+}
+[theme-color="dark"] .btn.btn-outline-primary {
+  border-color: var(--lart-accent-text);
+  color: var(--lart-accent-text);
+}
+[theme-color="dark"] .btn.btn-outline-primary:hover {
+  border-color: var(--color-primary);
+  color: #fff;
+}
+.btn-light {
+  background-color: var(--lart-surface);
+  border: 1px solid var(--lart-line);
+  color: var(--lart-ink);
+}
+.btn-light:hover,
+.btn-light:focus {
+  border: 1px solid var(--lart-line);
+  background-color: var(--lart-accent-soft);
+  color: var(--lart-ink);
+}
+/* Formulaires */
+.form-control {
+  height: 3rem;
+  border: 1px solid var(--lart-line);
+  border-radius: var(--lart-radius-sm);
+  background-color: var(--lart-surface);
+  color: var(--lart-ink);
+  font-size: 0.9375rem;
+  transition: border-color 0.2s var(--lart-ease);
+}
+textarea.form-control {
+  height: auto;
+}
+/* Badges : lisibles sur tous les fonds */
+.badge {
+  padding: 0.35em 0.75em;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.badge-success,
+.badge-danger {
+  color: #fff;
+}
+/* Titres de section */
+.section-heading {
+  margin-bottom: 1.1rem;
+  gap: 1rem;
+}
+.lart-section-title {
+  margin: 0;
+  font-family: var(--lart-font-display);
+  font-size: clamp(1.6rem, 1.25rem + 1.3vw, 2.25rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+  color: var(--lart-ink);
+}
+.section-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 2.25rem;
+  color: var(--lart-accent-text);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.section-link i {
+  transition: transform 0.2s var(--lart-ease);
+}
+.section-link:hover {
+  color: var(--lart-accent-hover);
+}
+.section-link:hover i {
+  transform: translateX(3px);
+}
+[theme-color="dark"] .section-link,
+[theme-color="dark"] .section-link:hover {
+  color: var(--lart-accent-text);
+}
+.lart-eyebrow {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  color: var(--lart-accent-text);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.home-section {
+  padding-block: 1.75rem;
+}
+.home-band {
+  background: var(--lart-band);
+  border-block: 1px solid var(--lart-line);
+}
+@media (min-width: 992px) {
+  .home-section {
+    padding-block: 2.75rem;
+  }
+}

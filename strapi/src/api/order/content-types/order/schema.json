@@ -1,0 +1,59 @@
+{
+  "kind": "collectionType",
+  "collectionName": "orders",
+  "info": {
+    "singularName": "order",
+    "pluralName": "orders",
+    "displayName": "Order",
+    "description": "Customer orders"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "externalId": {
+      "type": "string",
+      "unique": true
+    },
+    "checkoutRequestHash": {
+      "type": "string",
+      "private": true
+    },
+    "customer": {
+      "type": "json"
+    },
+    "fiscalId": {
+      "type": "string",
+      "maxLength": 30
+    },
+    "cin": {
+      "type": "string",
+      "regex": "^[0-9]{8}$",
+      "maxLength": 8
+    },
+    "shipping": {
+      "type": "json"
+    },
+    "items": {
+      "type": "json"
+    },
+    "subtotalCents": {
+      "type": "integer"
+    },
+    "totalCents": {
+      "type": "integer"
+    },
+    "paymentMethod": {
+      "type": "string"
+    },
+    "orderStatus": {
+      "type": "enumeration",
+      "enum": ["pending", "confirmed", "processing", "shipped", "delivered", "cancelled"],
+      "columnName": "status"
+    },
+    "statusHistory": {
+      "type": "json"
+    }
+  }
+}

@@ -1,0 +1,84 @@
+/* ==========================================================================
+   Commande (paiement à la livraison) et confirmation
+   ========================================================================== */
+
+/* ---------- Commande (paiement à la livraison) ---------- */
+.page-checkout .checkout-lines {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1rem 0;
+  list-style: none;
+}
+.page-checkout .checkout-line,
+.page-checkout .checkout-order-items li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  justify-content: space-between;
+}
+.page-checkout .checkout-line img {
+  width: 56px;
+  height: 56px;
+  flex: 0 0 auto;
+  object-fit: contain;
+  border-radius: 0.5rem;
+  background: var(--color-primary-soft);
+}
+.page-checkout .checkout-line-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-weight: 600;
+  color: var(--color-heading);
+}
+.page-checkout .checkout-line-name small {
+  display: block;
+  font-weight: 400;
+  color: var(--color-text);
+}
+.page-checkout .checkout-totals {
+  display: grid;
+  gap: 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid #eeedf5;
+}
+.page-checkout .checkout-total-row {
+  font-size: 1.1rem;
+  color: var(--color-heading);
+}
+.page-checkout .checkout-cod-note {
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  color: var(--color-text);
+}
+.page-checkout .checkout-cod-note i {
+  margin-right: 0.35rem;
+  color: var(--color-primary);
+}
+.page-checkout .order-info-list dt {
+  margin-top: 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text);
+}
+.page-checkout .order-info-list dd {
+  margin: 0.15rem 0 0;
+  overflow-wrap: anywhere;
+  color: var(--color-heading);
+}
+.page-contact .not-found-heading {
+  text-align: center;
+  padding-block: 2rem;
+}
+.page-search .search-status h1 {
+  color: var(--color-heading);
+}
+[theme-color=dark] .page-checkout .checkout-totals {
+  border-top-color: rgba(255, 255, 255, 0.12);
+}
+[theme-color=dark] .page-checkout .checkout-line-name,
+[theme-color=dark] .page-checkout .checkout-total-row,
+[theme-color=dark] .page-checkout .order-info-list dd {
+  color: #fff;
+}

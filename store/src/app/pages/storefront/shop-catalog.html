@@ -1,0 +1,83 @@
+@let data = content();
+<div class="catalog-layout">
+<app-catalog-filters
+  [categories]="categories()" [query]="query()" [total]="data.pagination.total"
+  [open]="filterPanel.open()" [basePath]="basePath"
+  (apply)="applyFilters($event)" (closed)="filterPanel.open.set(false)"
+/>
+<main class="page-content-wrapper">
+  <div class="container pt-3">
+    <section class="category-hero category-hero--no-image" aria-labelledby="shop-title">
+      <div class="category-hero-media category-hero-placeholder" aria-hidden="true"><i class="ti ti-shopping-bag"></i></div>
+      <div class="category-hero-body">
+        <p class="category-hero-eyebrow">{{ promotions ? 'Promotions' : 'Catalogue' }}</p>
+        <h1 class="category-hero-title" id="shop-title">{{ promotions ? 'Ventes flash' : 'Toutes les catégories' }}</h1>
+        <p class="category-hero-text">{{ promotions ? 'Découvrez les remises en cours sur nos meubles, disponibles jusqu’à leur date de fin.' : 'Découvrez nos univers et les derniers meubles ajoutés à notre boutique.' }}</p>
+        <span class="category-hero-count">{{ data.pagination.total }} produit{{ data.pagination.total > 1 ? 's' : '' }}</span>
+      </div>
+    </section>
+  </div>
+  <section class="category-subs py-3" aria-labelledby="shop-categories-title">
+    <div class="container">
+      <div class="section-heading"><h2 class="h6" id="shop-categories-title">Explorer les catégories</h2></div>
+      @if (data.categories.length) {
+        <ul class="category-subs-grid list-unstyled mb-0">
+          @for (category of data.categories; track category.documentId) {
+            <li><a class="category-sub-card" [routerLink]="promotions ? basePath : categoryPath(category.slug)" [queryParams]="promotions ? { cat: category.slug } : null">
+              <span class="category-sub-icon" aria-hidden="true"><i class="ti" [class]="category.icon || 'ti-layout-grid'"></i></span>
+              <span class="category-sub-name">{{ category.name }}</span>
+            </a></li>
+          }
+        </ul>
+      } @else {
+        <p role="status">Aucune catégorie disponible pour le moment.</p>
+      }
+    </div>
+  </section>
+  <section class="top-products-area py-3" aria-labelledby="shop-products-title">
+    <div class="container">
+      <div class="section-heading catalog-toolbar">
+        <h2 class="h6" id="shop-products-title">{{ promotions ? 'Produits en promotion' : filtered() || query().sort ? 'Produits' : 'Nouveaux produits' }}</h2>
+        <label class="catalog-sort"><span class="visually-hidden">Trier par</span>
+          <select class="form-select form-select-sm" [value]="query().sort" (change)="changeSort($any($event.target).value)">
+            @for (sort of sorts; track sort.value) {
+              <option [value]="sort.value" [selected]="query().sort === sort.value">{{ sort.label }}</option>
+            }
+          </select>
+        </label>
+      </div>
+      <form class="d-flex gap-2 mb-3" role="search" (submit)="search($event, searchInput.value)">
+        <label class="visually-hidden" for="shop-search">Rechercher dans les produits</label>
+        <input #searchInput class="form-control" id="shop-search" name="q" type="search" maxlength="100" placeholder="Rechercher un produit" [value]="query().q">
+        <button class="btn btn-primary" type="submit">Rechercher</button>
+      </form>
+      @if (!query().sort) { <p>Les derniers produits ajoutés, du plus récent au plus ancien.</p> }
+      @if (data.products.length) {
+        <p class="catalog-summary" role="status">Produits {{ from() }}–{{ to() }} sur {{ data.pagination.total }}</p>
+        <div class="row g-2 product-grid">
+          @for (product of data.products; track product.id) {
+            <div class="col-6 col-md-4 col-lg-3 product-grid-item"><app-product-card-grid [product]="product" /></div>
+          }
+        </div>
+      } @else if (data.pagination.total) {
+        <p role="status">Cette page de produits est vide.</p>
+        <a class="btn btn-primary" [routerLink]="basePath">Revenir aux derniers produits</a>
+      } @else {
+        @if (filtered()) {
+          <div class="catalog-empty text-center py-5" role="status">
+            <h2 class="h6">Aucun produit ne correspond à votre sélection</h2>
+            <p>Essayez de modifier ou d'effacer certains filtres.</p>
+            <a class="btn btn-primary" [routerLink]="basePath">Effacer les filtres</a>
+          </div>
+        } @else {
+          <p role="status">{{ promotions ? 'Aucune promotion en cours pour le moment.' : 'Aucun produit disponible pour le moment.' }}</p>
+        }
+      }
+      <app-pagination [current]="data.pagination.page" [last]="data.pagination.pageCount" />
+    </div>
+  </section>
+</main>
+</div>
+@if (filterPanel.open()) {
+  <div class="offcanvas-backdrop fade show d-lg-none" (click)="filterPanel.open.set(false)"></div>
+}

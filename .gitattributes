@@ -1,0 +1,8 @@
+*.tar.gz binary
+*.gz binary
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.webp binary
+*.avif binary
+

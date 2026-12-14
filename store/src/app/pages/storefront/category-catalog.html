@@ -1,0 +1,72 @@
+@let data = content();
+<div class="catalog-layout">
+  <app-catalog-filters
+    [categories]="categories()" [query]="query()" [total]="total()"
+    [open]="filterPanel.open()" [basePath]="basePath()"
+    (apply)="applyFilters($event)" (closed)="filterPanel.open.set(false)"
+  />
+  <main class="page-content-wrapper">
+    <div class="container pt-3">
+      <section class="category-hero category-hero--no-image" aria-labelledby="category-title">
+        <div class="category-hero-media category-hero-placeholder" aria-hidden="true">
+          <i class="ti" [class]="data.category.icon || 'ti-layout-grid'"></i>
+        </div>
+        <div class="category-hero-body">
+          <p class="category-hero-eyebrow">{{ isChild() ? data.parent.name : 'Catégorie' }}</p>
+          <h1 class="category-hero-title" id="category-title">{{ data.category.name }}</h1>
+          @if (categoryDescription()) {
+            <div class="category-hero-text" [visiblePageHtml]="categoryDescription()"></div>
+          }
+          <span class="category-hero-count">{{ total() }} produit{{ total() > 1 ? 's' : '' }}</span>
+        </div>
+      </section>
+    </div>
+    @if (data.subcategories.length) {
+      <section class="category-subs py-3" aria-labelledby="subs-title">
+        <div class="container">
+          <div class="section-heading"><h2 class="h6" id="subs-title">Sous-catégories</h2></div>
+          <ul class="category-subs-grid list-unstyled mb-0">
+            @for (child of data.subcategories; track child.documentId) {
+              <li><a class="category-sub-card" [routerLink]="categoryPath(data.parent.slug, child.slug)">
+                <span class="category-sub-icon" aria-hidden="true"><i class="ti" [class]="child.icon || data.parent.icon || 'ti-layout-grid'"></i></span>
+                <span class="category-sub-name">{{ child.name }}</span>
+              </a></li>
+            }
+          </ul>
+        </div>
+      </section>
+    }
+    <section class="top-products-area py-3" aria-labelledby="category-products-title">
+      <div class="container">
+        <div class="section-heading catalog-toolbar">
+          <h2 class="h6" id="category-products-title">Produits</h2>
+          <label class="catalog-sort"><span class="visually-hidden">Trier par</span>
+            <select class="form-select form-select-sm" [value]="query().sort" (change)="changeSort($any($event.target).value)">
+              @for (sort of sorts; track sort.value) {
+                <option [value]="sort.value" [selected]="query().sort === sort.value">{{ sort.label }}</option>
+              }
+            </select>
+          </label>
+        </div>
+        @if (data.products.length) {
+          <p class="catalog-summary" role="status">Produits {{ from() }}–{{ to() }} sur {{ total() }}</p>
+          <div class="row g-2 product-grid">
+            @for (product of data.products; track product.id) {
+              <div class="col-6 col-md-4 product-grid-item"><app-product-card-grid [product]="product" /></div>
+            }
+          </div>
+          <app-pagination [current]="data.pagination.page" [last]="data.pagination.pageCount" />
+        } @else {
+          <div class="catalog-empty text-center py-5" role="status">
+            <h2 class="h6">Aucun produit ne correspond à votre sélection</h2>
+            <p>Essayez de modifier ou d'effacer certains filtres.</p>
+            <a class="btn btn-primary" [routerLink]="basePath()">Effacer les filtres</a>
+          </div>
+        }
+      </div>
+    </section>
+  </main>
+</div>
+@if (filterPanel.open()) {
+  <div class="offcanvas-backdrop fade show d-lg-none" (click)="filterPanel.open.set(false)"></div>
+}

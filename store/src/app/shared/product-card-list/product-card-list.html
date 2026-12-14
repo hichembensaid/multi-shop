@@ -1,0 +1,17 @@
+<div class="card horizontal-product-card">
+  <div class="d-flex align-items-center">
+    <div class="product-thumbnail-side">
+      <a class="product-thumbnail d-block" [routerLink]="product().url ?? '/produit'"><img [src]="product().image" [alt]="product().title" loading="lazy" decoding="async"></a>
+      @if (removable()) {
+        <a class="delete-btn" href="#" (click)="toggleWishlist($event)" [attr.aria-label]="'Retirer ' + product().title + ' de la liste'"><i class="ti ti-trash" aria-hidden="true"></i></a>
+      } @else {
+        <a class="wishlist-btn" href="#" (click)="toggleWishlist($event)" [attr.aria-label]="wishlist.has(product().id) ? 'Retirer ' + product().title + ' des favoris' : 'Ajouter ' + product().title + ' aux favoris'"><i class="ti" [class.ti-heart]="!wishlist.has(product().id)" [class.ti-heart-filled]="wishlist.has(product().id)" aria-hidden="true"></i></a>
+      }
+    </div>
+    <div class="product-description">
+      <a class="product-title d-block" [routerLink]="product().url ?? '/produit'">{{ product().title }}</a>
+      <app-price [price]="product().price" [originalPrice]="product().originalPrice" />
+      <app-product-highlight />
+    </div>
+  </div>
+</div>

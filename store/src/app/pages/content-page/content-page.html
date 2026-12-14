@@ -1,0 +1,31 @@
+@if (state(); as state) {
+  @if (state.status === 'error' && state.error.kind === 'not-found') {
+    <app-status />
+  } @else {
+    <main class="page-content-wrapper">
+      <div class="container">
+        <article class="privacy-policy-wrapper legal-wrapper py-3" [attr.aria-busy]="state.status === 'loading'">
+          @if (state.status === 'loading') {
+            <p role="status">Chargement du contenu…</p>
+          } @else if (state.status === 'error') {
+            <h1 class="h5">Chargement impossible</h1>
+            <p role="alert">{{ state.error.message }}</p>
+            <button class="btn btn-primary" type="button" (click)="retry()">Réessayer</button>
+          } @else {
+            @if (!hasHeading()) {<h1 class="h5">{{ state.page.title }}</h1>}
+            @for (part of parts(); track $index) {
+              @if (part.answer; as answer) {
+                <details class="cms-question" [attr.name]="'faq-group-' + part.group">
+                  <summary><app-strapi-blocks [nodes]="part.node.children ?? []" /></summary>
+                  <div class="cms-answer"><app-strapi-blocks [nodes]="answer" /></div>
+                </details>
+              } @else {
+                <app-strapi-blocks [nodes]="[part.node]" />
+              }
+            }
+          }
+        </article>
+      </div>
+    </main>
+  }
+}

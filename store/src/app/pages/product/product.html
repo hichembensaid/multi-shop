@@ -1,0 +1,102 @@
+<main class="page-content-wrapper commerce-product-page">
+  <div class="commerce-product-layout">
+    <section class="product-slide-wrapper commerce-product-gallery" [attr.aria-label]="'Images du produit ' + product.name">
+      <div class="commerce-product-stage">
+        <div class="product-slides swiper" [appSwiper]="galleryOptions" (swiperReady)="onGalleryReady($event)">
+          <div class="swiper-wrapper">
+            @for (image of product.gallery; track image; let i = $index) {
+              <div class="swiper-slide single-product-slide">
+                <img [src]="image" [alt]="product.name + ', image ' + (i + 1) + ' sur ' + product.gallery.length" width="1920" height="600" decoding="async" [attr.fetchpriority]="i === 0 ? 'high' : null" [attr.loading]="i === 0 ? null : 'lazy'">
+              </div>
+            }
+          </div>
+          <button class="product-slide-prev" type="button" aria-label="Image précédente"><i class="ti ti-chevron-left" aria-hidden="true"></i></button>
+          <button class="product-slide-next" type="button" aria-label="Image suivante"><i class="ti ti-chevron-right" aria-hidden="true"></i></button>
+        </div>
+        @if (product.video) {
+          <a class="video-btn" [href]="product.video" target="_blank" rel="noopener" aria-label="Voir la vidéo du produit"><i class="ti ti-player-play-filled" aria-hidden="true"></i><span>Vidéo</span></a>
+        }
+        <p class="commerce-product-counter" aria-hidden="true">{{ current() }} / {{ product.gallery.length }}</p>
+      </div>
+      <ul class="commerce-product-thumbs" aria-label="Choisir une image">
+        @for (image of product.gallery; track image; let i = $index) {
+          <li>
+            <button type="button" [attr.aria-label]="'Afficher l\'image ' + (i + 1) + ' sur ' + product.gallery.length" [attr.aria-current]="current() === i + 1 ? 'true' : null" (click)="goTo(i)">
+              <img [src]="image" alt="" width="1920" height="600" loading="lazy" decoding="async">
+            </button>
+          </li>
+        }
+      </ul>
+    </section>
+
+    <section class="commerce-product-purchase" aria-labelledby="product-title">
+      <div class="commerce-product-topline">
+        <span class="lart-eyebrow">{{ entry()?.categoryLabel ?? 'Article de démonstration' }}</span>
+        <a class="commerce-product-wishlist" routerLink="/favoris" (click)="addToWishlist()" [attr.aria-label]="'Ajouter ' + product.name + ' et voir mes favoris'"><i class="ti" [class.ti-heart]="!wishlist.has(product.id)" [class.ti-heart-filled]="wishlist.has(product.id)" aria-hidden="true"></i></a>
+      </div>
+      <h1 class="commerce-product-title" id="product-title">{{ product.name }}</h1>
+      <app-product-highlight />
+      <p class="commerce-product-price"><span class="visually-hidden">Prix :</span> {{ priceLabel }}</p>
+      @if (entry()) {
+        <p>{{ entry()?.stockStatus === 'pre_order' ? 'Sur commande' : available ? 'En stock' : 'Indisponible' }}</p>
+      }
+      <div class="cart-form-wrapper">
+        <form class="cart-form" (submit)="addToCart($event)">
+          <div class="order-plus-minus" role="group" aria-label="Quantité">
+            <button class="quantity-button-handler minus" type="button" aria-label="Diminuer la quantité" (click)="step(-1)"><i class="ti ti-minus" aria-hidden="true"></i></button>
+            <label class="visually-hidden" for="product-quantity">Quantité</label>
+            <input class="form-control cart-quantity-input" id="product-quantity" type="number" min="1" [max]="maxQuantity" step="1" name="quantity" inputmode="numeric" [value]="quantity()" (change)="setQuantity($any($event.target).valueAsNumber); $any($event.target).value = quantity()">
+            <button class="quantity-button-handler plus" type="button" aria-label="Augmenter la quantité" (click)="step(1)"><i class="ti ti-plus" aria-hidden="true"></i></button>
+          </div>
+          <button class="btn btn-primary btn-lg" type="submit" [disabled]="!available"><i class="ti ti-basket-plus" aria-hidden="true"></i>Ajouter au panier · {{ priceLabel }}</button>
+        </form>
+        <p class="commerce-product-status" role="status" aria-live="polite">{{ status() }}</p>
+      </div>
+      <ul class="commerce-product-assurances product-delivery-info">
+        <li><i class="ti ti-truck" aria-hidden="true"></i><span>Les options et les frais de livraison sont indiqués lors de la commande.</span></li>
+        <li><i class="ti ti-info-circle" aria-hidden="true"></i><span>Consultez les conditions de @if (pageLinks.isVisible('/livraison-retours')) {<a routerLink="/livraison-retours">livraison et de retour</a>} @else {livraison et de retour} du vendeur avant de passer commande.</span></li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="commerce-product-details">
+    <section class="p-specification commerce-product-section commerce-product-about" aria-labelledby="product-about-title">
+      <h2 class="lart-section-title" id="product-about-title">{{ entry() ? 'Description du produit' : 'À propos de ces pots en céramique' }}</h2>
+      <div class="commerce-product-about-body">
+        @if (entry(); as detail) {
+          @if (detail.description) {
+            <div class="commerce-product-lead" [visiblePageHtml]="detail.description"></div>
+          } @else {
+            <p>Contactez-nous pour plus d'informations sur ce produit.</p>
+          }
+        } @else {
+        <p class="commerce-product-lead">Pots décoratifs en céramique pour mettre en valeur vos fleurs dans toute la maison. Consultez les conditions de livraison, de retour et de garantie du vendeur avant de commander.</p>
+        }
+        <ul class="commerce-product-facts">
+          <li><i class="ti ti-truck" aria-hidden="true"></i><span>Les frais de livraison sont calculés lors de la commande.</span></li>
+          <li><i class="ti ti-arrow-back-up" aria-hidden="true"></i><span>Consultez la @if (pageLinks.isVisible('/livraison-retours')) {<a routerLink="/livraison-retours">politique de retour</a>} @else {politique de retour} du vendeur avant de commander.</span></li>
+          <li><i class="ti ti-shield-check" aria-hidden="true"></i><span>Contactez le vendeur pour toute information sur la @if (pageLinks.isVisible('/garantie')) {<a routerLink="/garantie">garantie</a>} @else {garantie}.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    @if (related.length) {
+    <section class="related-product-wrapper commerce-product-section" aria-labelledby="product-related-title">
+      <div class="section-heading d-flex align-items-center justify-content-between">
+        <h2 class="lart-section-title" id="product-related-title">Produits similaires</h2><a class="section-link" routerLink="/boutique">Voir tout<i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+      </div>
+      <div class="related-product-slide swiper" [appSwiper]="relatedOptions">
+        <div class="swiper-wrapper">
+          @for (item of related; track $index) {
+            <div class="swiper-slide">
+              <app-product-card-grid [product]="item" cardClass="card product-card bg-gray shadow-none" />
+            </div>
+          }
+        </div>
+      </div>
+    </section>
+    }
+
+
+  </div>
+</main>

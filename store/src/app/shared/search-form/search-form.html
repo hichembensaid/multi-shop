@@ -1,0 +1,22 @@
+<div class="store-search">
+  <form class="store-search-form" role="search"   (submit)="onSubmit($event, q.value)">
+    <label class="visually-hidden" for="store-search">Rechercher des produits</label>
+    <i class="ti ti-search store-search-icon" aria-hidden="true"></i>
+      <input #q class="store-search-input" id="store-search" name="q" type="search" [value]="value()" placeholder="Rechercher un canapé, une table, un bureau…" autocomplete="off" maxlength="100">
+    <button class="store-search-submit" type="submit" aria-label="Rechercher"><span>Rechercher</span><i class="ti ti-arrow-right" aria-hidden="true"></i></button>
+  </form>
+  @if (showSuggestions() && suggestions().length) {
+    <ul class="store-search-tags" aria-label="Recherches populaires">
+      <li class="store-search-tags-label">Populaire :</li>
+      @for (item of suggestions(); track $index) {
+        <li>
+          @if (item.link.startsWith('/')) {
+            <a [routerLink]="router.parseUrl(item.link)">{{ item.label }}</a>
+          } @else {
+            <a [href]="item.link">{{ item.label }}</a>
+          }
+        </li>
+      }
+    </ul>
+  }
+</div>

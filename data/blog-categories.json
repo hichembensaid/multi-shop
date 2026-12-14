@@ -1,0 +1,24 @@
+[
+  {
+    "id": "blog-amenagement-bureau",
+    "slug": "amenagement-bureau",
+    "name": "Aménagement du bureau",
+    "description": "Des conseils concrets de L'Art du Meuble Office pour choisir un bureau, organiser son espace et travailler confortablement.",
+    "image": "/uploads/product/bureau_amina_avec_retour_5932_0a9a66e7c3.jpg",
+    "sortOrder": 1,
+    "isActive": true,
+    "metaTitle": "Aménagement du bureau | L'Art du Meuble Office",
+    "metaDescription": "Bureau, siège et circulation : préparez un espace de travail pratique grâce aux conseils de L'Art du Meuble Office."
+  },
+  {
+    "id": "blog-rangement-entretien",
+    "slug": "rangement-entretien",
+    "name": "Rangement et entretien",
+    "description": "Bibliothèques, armoires et gestes d'entretien : des idées pour garder un intérieur organisé et préserver votre mobilier.",
+    "image": "/uploads/product/bibliotheque_astro_2156_87f1a67788.jpg",
+    "sortOrder": 2,
+    "isActive": true,
+    "metaTitle": "Rangement et entretien | L'Art du Meuble Office",
+    "metaDescription": "Organisez vos documents et prenez soin de vos meubles avec les conseils pratiques de L'Art du Meuble Office."
+  }
+]

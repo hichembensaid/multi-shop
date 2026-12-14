@@ -1,0 +1,94 @@
+<div class="catalog-layout">
+  <app-catalog-filters
+    [categories]="categories"
+    [query]="query()"
+    [total]="total()"
+    [open]="filterPanel.open()"
+    [basePath]="basePath"
+    (apply)="applyFilters($event)"
+    (closed)="filterPanel.open.set(false)"
+  />
+  <div class="page-content-wrapper">
+    @if (!flash) {
+    <div class="pt-3">
+      <div class="container">
+        <section class="category-hero" [class.category-hero--no-image]="!hero().image" aria-labelledby="category-title">
+          @if (hero().image) {
+            <div class="category-hero-media"><img [src]="hero().image" [alt]="hero().title" loading="lazy"></div>
+          } @else {
+            <div class="category-hero-media category-hero-placeholder" aria-hidden="true"><i class="ti" [class]="hero().icon"></i></div>
+          }
+          <div class="category-hero-body">
+            <p class="category-hero-eyebrow">{{ hero().eyebrow }}</p>
+            <h1 class="category-hero-title" id="category-title">{{ hero().title }}</h1>
+            <p class="category-hero-text">{{ hero().description }}</p>
+            <span class="category-hero-count"><i class="ti ti-package" aria-hidden="true"></i>{{ plural(total()) }}</span>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <section class="category-subs py-3" aria-labelledby="subs-title">
+      <div class="container">
+        <div class="section-heading">
+          <h2 class="h6" id="subs-title">{{ query().cat ? 'Sous-catégories' : 'Explorer les catégories' }}</h2>
+        </div>
+        <ul class="category-subs-grid list-unstyled mb-0">
+          @for (tile of tiles(); track tile.label) {
+            <li>
+              <a class="category-sub-card" [class.is-active]="tile.active" routerLink="/boutique" [queryParams]="tile.params" [attr.aria-current]="tile.active ? 'true' : null">
+                <span class="category-sub-icon" aria-hidden="true"><i class="ti" [class]="tile.icon"></i></span>
+                <span class="category-sub-name">{{ tile.label }}</span>
+                @if (tile.description) {
+                  <span class="category-sub-desc">{{ tile.description }}</span>
+                }
+                <span class="category-sub-count">{{ plural(tile.count) }}</span>
+              </a>
+            </li>
+          }
+        </ul>
+      </div>
+    </section>
+    }
+
+    <div class="top-products-area py-3">
+      <div class="container">
+        <div class="section-heading catalog-toolbar">
+          <h2 class="h6">{{ flash ? 'Ventes flash' : 'Produits' }}</h2>
+          <label class="catalog-sort"><span class="visually-hidden">Trier par</span>
+            <select class="form-select form-select-sm" [value]="query().sort" (change)="changeSort($any($event.target).value)">
+              @for (sort of sorts; track sort.value) {
+                <option [value]="sort.value" [selected]="query().sort === sort.value">{{ sort.label }}</option>
+              }
+            </select>
+          </label>
+        </div>
+        @if (total()) {
+          <p class="catalog-summary" role="status">Produits {{ from() }}–{{ to() }} sur {{ total() }}</p>
+          <div class="row g-2 product-grid">
+            @for (product of items(); track product.id) {
+              <div class="col-6 col-md-4 product-grid-item">
+                @if (flash) {
+                  <app-product-card-flash [product]="product" />
+                } @else {
+                  <app-product-card-grid [product]="product" />
+                }
+              </div>
+            }
+          </div>
+          <app-pagination [current]="page()" [last]="lastPage()" />
+        } @else {
+          <div class="catalog-empty text-center py-5" role="status">
+            <i class="ti ti-mood-empty" aria-hidden="true"></i>
+            <h2 class="h6">Aucun produit ne correspond à votre sélection</h2>
+            <p>Essayez de modifier ou d'effacer certains filtres.</p>
+            <a class="btn btn-primary" [routerLink]="basePath"><i class="ti ti-refresh" aria-hidden="true"></i>Effacer les filtres</a>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</div>
+@if (filterPanel.open()) {
+  <div class="offcanvas-backdrop fade show d-lg-none" (click)="filterPanel.open.set(false)"></div>
+}

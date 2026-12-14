@@ -1,0 +1,66 @@
+<ng-container *ngTemplateOutlet="render; context: { $implicit: nodes() }" />
+
+<ng-template #render let-nodes>
+  @for (node of nodes; track $index) {
+    @switch (node.type) {
+      @case ('text') {
+        <span class="block-text" [class.block-bold]="node.bold" [class.block-italic]="node.italic"
+          [class.block-underline]="node.underline" [class.block-strike]="node.strikethrough">
+          @if (node.code) {<code>{{ node.text }}</code>} @else {<ng-container>{{ node.text }}</ng-container>}
+        </span>
+      }
+      @case ('paragraph') {
+        <p><ng-container *ngTemplateOutlet="render; context: { $implicit: node.children }" /></p>
+      }
+      @case ('heading') {
+        @switch (node.level) {
+          @case (1) {<h1><ng-container *ngTemplateOutlet="render; context: { $implicit: node.children }" /></h1>}
+          @case (2) {<h2><ng-container *ngTemplateOutlet="render; context: { $implicit: node.children }" /></h2>}
+          @case (3) {<h3><ng-container *ngTemplateOutlet="render; context: { $implicit: node.children }" /></h3>}
+          @case (4) {<h4><ng-container *ngTemplateOutlet="render; context: { $implicit: node.children }" /></h4>}
+          @case (5) {<h5><ng-container *ngTemplateOutlet="render; context: { $implicit: node.children }" /></h5>}
+          @default {<h6><ng-container *ngTemplateOutlet="render; context: { $implicit: node.children }" /></h6>}
+        }
+      }
+      @case ('list') {
+        @if (node.format === 'ordered') {
+          <ol><ng-container *ngTemplateOutlet="render; context: { $implicit: node.children }" /></ol>
+        } @else {
+          <ul><ng-container *ngTemplateOutlet="render; context: { $implicit: node.children }" /></ul>
+        }
+      }
+      @case ('list-item') {
+        <li><ng-container *ngTemplateOutlet="render; context: { $implicit: node.children }" /></li>
+      }
+      @case ('quote') {
+        <blockquote><ng-container *ngTemplateOutlet="render; context: { $implicit: node.children }" /></blockquote>
+      }
+      @case ('code') {
+        <pre><code><ng-container *ngTemplateOutlet="render; context: { $implicit: node.children }" /></code></pre>
+      }
+      @case ('link') {
+        @if (!pageLinks.isVisible(node.url ?? '')) {
+          <ng-container *ngTemplateOutlet="render; context: { $implicit: node.children }" />
+        } @else if (internalLink(node.url); as url) {
+          <a [routerLink]="url"><ng-container *ngTemplateOutlet="render; context: { $implicit: node.children }" /></a>
+        } @else if (externalLink(node.url); as url) {
+          <a [href]="url"><ng-container *ngTemplateOutlet="render; context: { $implicit: node.children }" /></a>
+        } @else {
+          <ng-container *ngTemplateOutlet="render; context: { $implicit: node.children }" />
+        }
+      }
+      @case ('image') {
+        @if (imageUrl(node); as url) {
+          <figure>
+            <img [src]="url" [alt]="node.image?.alternativeText ?? ''" loading="lazy"
+              [attr.width]="node.image?.width" [attr.height]="node.image?.height" />
+            @if (node.image?.caption) {<figcaption>{{ node.image.caption }}</figcaption>}
+          </figure>
+        }
+      }
+      @default {
+        <ng-container *ngTemplateOutlet="render; context: { $implicit: node.children }" />
+      }
+    }
+  }
+</ng-template>

@@ -1,0 +1,668 @@
+{
+  "categories": [
+    {
+      "slug": "salon",
+      "name": "Salon",
+      "icon": "ti-armchair",
+      "description": "Aménagez un salon chaleureux et élégant : canapés confortables, fauteuils, tables basses, meubles TV et bibliothèques au design moderne ou classique, livrés partout en Tunisie.",
+      "sortOrder": 1,
+      "parentSlug": null
+    },
+    {
+      "slug": "canapes",
+      "name": "Canapés",
+      "icon": null,
+      "description": "Canapés d'angle, 2 ou 3 places, en tissu ou en cuir : choisissez l'assise qui allie confort, durabilité et style pour votre salon.",
+      "sortOrder": 1,
+      "parentSlug": "salon"
+    },
+    {
+      "slug": "fauteuils",
+      "name": "Fauteuils",
+      "icon": null,
+      "description": "Fauteuils club, relax ou design pour compléter votre salon ou votre coin lecture avec confort et élégance.",
+      "sortOrder": 2,
+      "parentSlug": "salon"
+    },
+    {
+      "slug": "tables-basses",
+      "name": "Tables basses",
+      "icon": null,
+      "description": "Tables basses en bois, métal ou verre, de toutes tailles, pour structurer votre espace de vie avec style.",
+      "sortOrder": 3,
+      "parentSlug": "salon"
+    },
+    {
+      "slug": "meubles-tv",
+      "name": "Meubles TV",
+      "icon": null,
+      "description": "Meubles TV bas, colonnes et ensembles muraux pour ranger vos appareils et mettre en valeur votre salon.",
+      "sortOrder": 4,
+      "parentSlug": "salon"
+    },
+    {
+      "slug": "bibliotheques",
+      "name": "Bibliothèques",
+      "icon": null,
+      "description": "Bibliothèques et étagères de salon pour organiser livres, objets et décoration avec harmonie.",
+      "sortOrder": 5,
+      "parentSlug": "salon"
+    },
+    {
+      "slug": "chambre",
+      "name": "Chambre",
+      "icon": "ti-bed",
+      "description": "Créez une chambre apaisante avec nos lits, armoires, tables de nuit et commodes : des meubles robustes et soignés pour un sommeil réparateur.",
+      "sortOrder": 2,
+      "parentSlug": null
+    },
+    {
+      "slug": "lits",
+      "name": "Lits",
+      "icon": null,
+      "description": "Lits simples, doubles ou king size, avec ou sans tête de lit, pour des nuits confortables et une chambre harmonieuse.",
+      "sortOrder": 1,
+      "parentSlug": "chambre"
+    },
+    {
+      "slug": "armoires",
+      "name": "Armoires",
+      "icon": null,
+      "description": "Armoires et dressings spacieux, à portes battantes ou coulissantes, pour un rangement optimal de vos vêtements.",
+      "sortOrder": 2,
+      "parentSlug": "chambre"
+    },
+    {
+      "slug": "tables-de-nuit",
+      "name": "Tables de nuit",
+      "icon": null,
+      "description": "Tables de nuit pratiques et élégantes, avec tiroirs ou niches, pour garder l'essentiel à portée de main.",
+      "sortOrder": 3,
+      "parentSlug": "chambre"
+    },
+    {
+      "slug": "commodes",
+      "name": "Commodes",
+      "icon": null,
+      "description": "Commodes et chiffonniers aux lignes soignées pour ranger le linge tout en décorant votre chambre.",
+      "sortOrder": 4,
+      "parentSlug": "chambre"
+    },
+    {
+      "slug": "salle-a-manger",
+      "name": "Salle à manger",
+      "icon": "ti-tools",
+      "description": "Tables, chaises, buffets et bahuts pour une salle à manger conviviale : des meubles solides et raffinés pour vos repas en famille ou entre amis.",
+      "sortOrder": 3,
+      "parentSlug": null
+    },
+    {
+      "slug": "tables",
+      "name": "Tables",
+      "icon": null,
+      "description": "Tables de salle à manger rectangulaires, rondes ou extensibles, en bois massif ou en verre, pour tous les espaces.",
+      "sortOrder": 1,
+      "parentSlug": "salle-a-manger"
+    },
+    {
+      "slug": "chaises",
+      "name": "Chaises",
+      "icon": null,
+      "description": "Chaises de salle à manger confortables et durables, en bois, tissu ou métal, pour accompagner votre table.",
+      "sortOrder": 2,
+      "parentSlug": "salle-a-manger"
+    },
+    {
+      "slug": "buffets",
+      "name": "Buffets",
+      "icon": null,
+      "description": "Buffets et enfilades spacieux pour ranger vaisselle et linge de table tout en habillant votre salle à manger.",
+      "sortOrder": 3,
+      "parentSlug": "salle-a-manger"
+    },
+    {
+      "slug": "bahuts",
+      "name": "Bahuts",
+      "icon": null,
+      "description": "Bahuts traditionnels et contemporains, alliant rangement généreux et caractère authentique.",
+      "sortOrder": 4,
+      "parentSlug": "salle-a-manger"
+    },
+    {
+      "slug": "bureau",
+      "name": "Bureau",
+      "icon": "ti-device-laptop",
+      "description": "Équipez votre espace de travail avec des bureaux, chaises ergonomiques, caissons et étagères pensés pour la productivité, à la maison comme au bureau.",
+      "sortOrder": 4,
+      "parentSlug": null
+    },
+    {
+      "slug": "bureaux",
+      "name": "Bureaux",
+      "icon": null,
+      "description": "Bureaux droits, d'angle ou compacts, pour un poste de travail fonctionnel et confortable.",
+      "sortOrder": 1,
+      "parentSlug": "bureau"
+    },
+    {
+      "slug": "chaises-de-bureau",
+      "name": "Chaises de bureau",
+      "icon": null,
+      "description": "Chaises de bureau ergonomiques avec soutien lombaire et réglages, pour travailler longtemps sans fatigue.",
+      "sortOrder": 2,
+      "parentSlug": "bureau"
+    },
+    {
+      "slug": "caissons",
+      "name": "Caissons",
+      "icon": null,
+      "description": "Caissons à tiroirs, fixes ou sur roulettes, pour organiser vos documents et fournitures.",
+      "sortOrder": 3,
+      "parentSlug": "bureau"
+    },
+    {
+      "slug": "etageres",
+      "name": "Étagères",
+      "icon": null,
+      "description": "Étagères de bureau et bibliothèques ouvertes pour optimiser le rangement et gagner de la place.",
+      "sortOrder": 4,
+      "parentSlug": "bureau"
+    },
+    {
+      "slug": "salle-de-bain",
+      "name": "Salle de bain",
+      "icon": "ti-bath",
+      "description": "Meubles vasques, armoires de toilette et étagères résistants à l'humidité pour une salle de bain pratique, moderne et bien rangée.",
+      "sortOrder": 5,
+      "parentSlug": null
+    },
+    {
+      "slug": "meubles-vasques",
+      "name": "Meubles vasques",
+      "icon": null,
+      "description": "Meubles sous vasque avec rangements intégrés, résistants à l'humidité, pour une salle de bain moderne.",
+      "sortOrder": 1,
+      "parentSlug": "salle-de-bain"
+    },
+    {
+      "slug": "armoires-de-toilette",
+      "name": "Armoires de toilette",
+      "icon": null,
+      "description": "Armoires de toilette avec miroir et étagères pour ranger vos produits au-dessus du lavabo.",
+      "sortOrder": 2,
+      "parentSlug": "salle-de-bain"
+    },
+    {
+      "slug": "etageres-sdb",
+      "name": "Étagères",
+      "icon": null,
+      "description": "Étagères et colonnes de salle de bain pour gagner de la place et organiser serviettes et accessoires.",
+      "sortOrder": 3,
+      "parentSlug": "salle-de-bain"
+    },
+    {
+      "slug": "entree",
+      "name": "Entrée",
+      "icon": "ti-door-enter",
+      "description": "Soignez la première impression de votre maison avec des meubles d'entrée, portemanteaux et consoles à la fois pratiques et décoratifs.",
+      "sortOrder": 6,
+      "parentSlug": null
+    },
+    {
+      "slug": "meubles-d-entree",
+      "name": "Meubles d'entrée",
+      "icon": null,
+      "description": "Meubles d'entrée avec banc, tiroirs ou range-chaussures pour un hall organisé et accueillant.",
+      "sortOrder": 1,
+      "parentSlug": "entree"
+    },
+    {
+      "slug": "portemanteaux",
+      "name": "Portemanteaux",
+      "icon": null,
+      "description": "Portemanteaux muraux ou sur pied pour suspendre manteaux, sacs et accessoires avec style.",
+      "sortOrder": 2,
+      "parentSlug": "entree"
+    },
+    {
+      "slug": "consoles",
+      "name": "Consoles",
+      "icon": null,
+      "description": "Consoles élégantes et compactes pour décorer votre entrée et poser clés et courrier.",
+      "sortOrder": 3,
+      "parentSlug": "entree"
+    },
+    {
+      "slug": "exterieur",
+      "name": "Extérieur",
+      "icon": "ti-sun",
+      "description": "Salons, tables et chaises de jardin résistants aux intempéries pour profiter de votre terrasse, balcon ou jardin en toute saison.",
+      "sortOrder": 7,
+      "parentSlug": null
+    },
+    {
+      "slug": "salons-de-jardin",
+      "name": "Salons de jardin",
+      "icon": null,
+      "description": "Salons de jardin complets, résistants aux intempéries, pour recevoir sur votre terrasse ou votre balcon.",
+      "sortOrder": 1,
+      "parentSlug": "exterieur"
+    },
+    {
+      "slug": "tables-de-jardin",
+      "name": "Tables de jardin",
+      "icon": null,
+      "description": "Tables de jardin solides, fixes ou pliantes, pour vos repas et moments conviviaux en plein air.",
+      "sortOrder": 2,
+      "parentSlug": "exterieur"
+    },
+    {
+      "slug": "chaises-de-jardin",
+      "name": "Chaises de jardin",
+      "icon": null,
+      "description": "Chaises de jardin confortables et durables, empilables ou pliantes, pour tous vos espaces extérieurs.",
+      "sortOrder": 3,
+      "parentSlug": "exterieur"
+    },
+    {
+      "slug": "decoration",
+      "name": "Décoration",
+      "icon": "ti-star",
+      "description": "Miroirs, vases, poufs, coussins et luminaires : les touches déco qui donnent du caractère et de la chaleur à chaque pièce de votre intérieur.",
+      "sortOrder": 8,
+      "parentSlug": null
+    },
+    {
+      "slug": "miroirs",
+      "name": "Miroirs",
+      "icon": null,
+      "description": "Miroirs muraux ou sur pied, ronds ou rectangulaires, pour agrandir l'espace et sublimer votre décoration.",
+      "sortOrder": 1,
+      "parentSlug": "decoration"
+    },
+    {
+      "slug": "vases",
+      "name": "Vases",
+      "icon": null,
+      "description": "Vases en céramique, verre ou métal pour mettre en valeur vos fleurs et habiller vos intérieurs.",
+      "sortOrder": 2,
+      "parentSlug": "decoration"
+    },
+    {
+      "slug": "poufs-et-tabourets",
+      "name": "Pouf et tabourets",
+      "icon": null,
+      "description": "Poufs et tabourets polyvalents, assise d'appoint ou repose-pieds, pour une touche déco et confortable.",
+      "sortOrder": 3,
+      "parentSlug": "decoration"
+    },
+    {
+      "slug": "coussins",
+      "name": "Coussins",
+      "icon": null,
+      "description": "Coussins décoratifs aux matières et couleurs variées pour personnaliser canapé, lit et fauteuils.",
+      "sortOrder": 4,
+      "parentSlug": "decoration"
+    },
+    {
+      "slug": "luminaires",
+      "name": "Luminaires",
+      "icon": null,
+      "description": "Suspensions, lampes de table et lampadaires pour créer une ambiance lumineuse chaleureuse dans chaque pièce.",
+      "sortOrder": 5,
+      "parentSlug": "decoration"
+    }
+  ],
+  "products": [
+    {
+      "slug": "beach-cap",
+      "title": "Beach Cap",
+      "image": "/assets/img/product/11.png",
+      "priceCents": 1300,
+      "originalPriceCents": 4200,
+      "discountPercent": 69,
+      "discountEndDate": "2026-12-31T23:59:59.000Z",
+      "promotion": {
+        "badge": "Promo",
+        "badgeClass": "badge rounded-pill badge-warning"
+      },
+      "rating": {
+        "stars": 5,
+        "average": null,
+        "count": null
+      },
+      "stock": null,
+      "categorySlug": null
+    },
+    {
+      "slug": "wooden-sofa",
+      "title": "Wooden Sofa",
+      "image": "/assets/img/product/5.png",
+      "priceCents": 7400,
+      "originalPriceCents": 9900,
+      "discountPercent": 0,
+      "discountEndDate": null,
+      "promotion": {
+        "badge": "Nouveau",
+        "badgeClass": "badge rounded-pill badge-success"
+      },
+      "rating": {
+        "stars": 5,
+        "average": null,
+        "count": null
+      },
+      "stock": null,
+      "categorySlug": "canapes"
+    },
+    {
+      "slug": "roof-lamp",
+      "title": "Roof Lamp",
+      "image": "/assets/img/product/6.png",
+      "priceCents": 9900,
+      "originalPriceCents": 11300,
+      "discountPercent": 0,
+      "discountEndDate": null,
+      "promotion": {
+        "badge": "Promo",
+        "badgeClass": "badge rounded-pill badge-success"
+      },
+      "rating": {
+        "stars": 5,
+        "average": null,
+        "count": null
+      },
+      "stock": null,
+      "categorySlug": "luminaires"
+    },
+    {
+      "slug": "sneaker-shoes",
+      "title": "Sneaker Shoes",
+      "image": "/assets/img/product/9.png",
+      "priceCents": 8700,
+      "originalPriceCents": 9200,
+      "discountPercent": 5,
+      "discountEndDate": "2027-11-23T00:21:29.000Z",
+      "promotion": {
+        "badge": "-18%",
+        "badgeClass": "badge rounded-pill badge-danger"
+      },
+      "rating": {
+        "stars": 5,
+        "average": null,
+        "count": null
+      },
+      "stock": null,
+      "categorySlug": null
+    },
+    {
+      "slug": "wooden-chair",
+      "title": "Wooden Chair",
+      "image": "/assets/img/product/8.png",
+      "priceCents": 2100,
+      "originalPriceCents": 2500,
+      "discountPercent": 0,
+      "discountEndDate": null,
+      "promotion": {
+        "badge": "-11%",
+        "badgeClass": "badge rounded-pill badge-danger"
+      },
+      "rating": {
+        "stars": 5,
+        "average": null,
+        "count": null
+      },
+      "stock": null,
+      "categorySlug": "chaises"
+    },
+    {
+      "slug": "polo-shirts",
+      "title": "Polo Shirts",
+      "image": "/assets/img/product/4.png",
+      "priceCents": 3800,
+      "originalPriceCents": 4100,
+      "discountPercent": 0,
+      "discountEndDate": null,
+      "promotion": {
+        "badge": "Promo",
+        "badgeClass": "badge rounded-pill badge-warning"
+      },
+      "rating": {
+        "stars": 5,
+        "average": null,
+        "count": null
+      },
+      "stock": null,
+      "categorySlug": null
+    },
+    {
+      "slug": "blue-skateboard",
+      "title": "Blue Skateboard",
+      "image": "/assets/img/product/14.png",
+      "priceCents": 3900,
+      "originalPriceCents": 8900,
+      "discountPercent": 0,
+      "discountEndDate": null,
+      "promotion": null,
+      "rating": {
+        "stars": null,
+        "average": null,
+        "count": null
+      },
+      "stock": null,
+      "categorySlug": null
+    },
+    {
+      "slug": "travel-bag",
+      "title": "Travel Bag",
+      "image": "/assets/img/product/15.png",
+      "priceCents": 1470,
+      "originalPriceCents": 2100,
+      "discountPercent": 0,
+      "discountEndDate": null,
+      "promotion": null,
+      "rating": {
+        "stars": null,
+        "average": null,
+        "count": null
+      },
+      "stock": null,
+      "categorySlug": null
+    },
+    {
+      "slug": "cotton-t-shirts",
+      "title": "Cotton T-shirts",
+      "image": "/assets/img/product/16.png",
+      "priceCents": 369,
+      "originalPriceCents": 500,
+      "discountPercent": 0,
+      "discountEndDate": null,
+      "promotion": null,
+      "rating": {
+        "stars": null,
+        "average": null,
+        "count": null
+      },
+      "stock": null,
+      "categorySlug": null
+    },
+    {
+      "slug": "ecg-rice-cooker",
+      "title": "ECG Rice Cooker",
+      "image": "/assets/img/product/21.png",
+      "priceCents": 933,
+      "originalPriceCents": 1300,
+      "discountPercent": 0,
+      "discountEndDate": null,
+      "promotion": null,
+      "rating": {
+        "stars": null,
+        "average": null,
+        "count": null
+      },
+      "stock": null,
+      "categorySlug": null
+    },
+    {
+      "slug": "beauty-cosmetics",
+      "title": "Beauty Cosmetics",
+      "image": "/assets/img/product/20.png",
+      "priceCents": 599,
+      "originalPriceCents": 800,
+      "discountPercent": 0,
+      "discountEndDate": null,
+      "promotion": null,
+      "rating": {
+        "stars": null,
+        "average": null,
+        "count": null
+      },
+      "stock": null,
+      "categorySlug": null
+    },
+    {
+      "slug": "basketball",
+      "title": "Basketball",
+      "image": "/assets/img/product/19.png",
+      "priceCents": 1600,
+      "originalPriceCents": 2000,
+      "discountPercent": 0,
+      "discountEndDate": null,
+      "promotion": null,
+      "rating": {
+        "stars": null,
+        "average": null,
+        "count": null
+      },
+      "stock": null,
+      "categorySlug": null
+    },
+    {
+      "slug": "black-table-lamp",
+      "title": "Black Table Lamp",
+      "image": "/assets/img/product/1.png",
+      "priceCents": 799,
+      "originalPriceCents": 1500,
+      "discountPercent": 0,
+      "discountEndDate": null,
+      "promotion": null,
+      "rating": {
+        "stars": null,
+        "average": null,
+        "count": null
+      },
+      "stock": {
+        "soldPercent": 33,
+        "progressClass": "progress-bar"
+      },
+      "categorySlug": "luminaires"
+    },
+    {
+      "slug": "modern-sofa",
+      "title": "Modern Sofa",
+      "image": "/assets/img/product/2.png",
+      "priceCents": 1400,
+      "originalPriceCents": 2100,
+      "discountPercent": 0,
+      "discountEndDate": null,
+      "promotion": null,
+      "rating": {
+        "stars": null,
+        "average": null,
+        "count": null
+      },
+      "stock": {
+        "soldPercent": 57,
+        "progressClass": "progress-bar"
+      },
+      "categorySlug": "canapes"
+    },
+    {
+      "slug": "classic-garden-chair",
+      "title": "Classic Garden Chair",
+      "image": "/assets/img/product/3.png",
+      "priceCents": 3600,
+      "originalPriceCents": 4900,
+      "discountPercent": 0,
+      "discountEndDate": null,
+      "promotion": null,
+      "rating": {
+        "stars": null,
+        "average": null,
+        "count": null
+      },
+      "stock": {
+        "soldPercent": 100,
+        "progressClass": "progress-bar bg-danger"
+      },
+      "categorySlug": "chaises-de-jardin"
+    },
+    {
+      "slug": "nescafe-coffee-jar",
+      "title": "Nescafe Coffee Jar",
+      "image": "/assets/img/product/18.png",
+      "priceCents": 6400,
+      "originalPriceCents": 8900,
+      "discountPercent": 0,
+      "discountEndDate": null,
+      "promotion": null,
+      "rating": {
+        "stars": null,
+        "average": 4.88,
+        "count": 39
+      },
+      "stock": null,
+      "categorySlug": null
+    },
+    {
+      "slug": "modern-office-chair",
+      "title": "Modern Office Chair",
+      "image": "/assets/img/product/7.png",
+      "priceCents": 9900,
+      "originalPriceCents": 15900,
+      "discountPercent": 0,
+      "discountEndDate": null,
+      "promotion": null,
+      "rating": {
+        "stars": null,
+        "average": 4.82,
+        "count": 125
+      },
+      "stock": null,
+      "categorySlug": "chaises-de-bureau"
+    },
+    {
+      "slug": "beach-sunglasses",
+      "title": "Beach Sunglasses",
+      "image": "/assets/img/product/12.png",
+      "priceCents": 2400,
+      "originalPriceCents": 3200,
+      "discountPercent": 0,
+      "discountEndDate": null,
+      "promotion": null,
+      "rating": {
+        "stars": null,
+        "average": 4.79,
+        "count": 63
+      },
+      "stock": null,
+      "categorySlug": null
+    },
+    {
+      "slug": "meow-mix-cat-food",
+      "title": "Meow Mix Cat Food",
+      "image": "/assets/img/product/17.png",
+      "priceCents": 1149,
+      "originalPriceCents": 1300,
+      "discountPercent": 0,
+      "discountEndDate": null,
+      "promotion": null,
+      "rating": {
+        "stars": null,
+        "average": 4.78,
+        "count": 7
+      },
+      "stock": null,
+      "categorySlug": null
+    }
+  ]
+}

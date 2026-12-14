@@ -1,0 +1,30 @@
+.home-editor { max-width: 1160px; }
+.home-publication { color: var(--muted); font-size: 13px; white-space: nowrap; }
+.home-savebar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; }
+.home-savebar small { display: block; margin-top: 3px; color: var(--muted); }
+.home-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.home-editor-fields { padding: 0; margin: 0; border: 0; min-width: 0; }
+.home-editor-section { margin-bottom: 16px; }
+.home-editor-section > summary { padding: 20px 24px; cursor: pointer; font-size: 18px; font-weight: 600; }
+.home-section-body { padding: 0 24px 24px; }
+.home-section-body > .form-section { margin-top: 20px; }
+.home-help { max-width: 75ch; color: var(--muted); font-size: 13px; }
+.home-repeatable { margin-bottom: 20px; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.home-repeatable > .form-section { margin-top: 20px; }
+.home-item-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+.home-item-heading h3 { margin: 0; font-size: 16px; overflow-wrap: anywhere; }
+.home-media-preview { display: flex; align-items: flex-start; gap: 12px; margin: 12px 0; }
+.home-media-preview img { display: block; max-width: 260px; width: 100%; height: 150px; object-fit: contain; background: var(--surface-alt); border-radius: var(--radius-sm); }
+.home-media { margin-top: 8px; }
+.home-category-selection, .home-category-results { list-style: none; padding: 0; margin: 16px 0; }
+.home-category-selection li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.home-category-selection li > span { min-width: 0; overflow-wrap: anywhere; }
+.home-category-selection .home-actions { flex-shrink: 0; }
+.home-category-results label { display: flex; align-items: center; gap: 12px; padding: 10px 0; cursor: pointer; }
+.home-category-results input { width: 18px; height: 18px; flex-shrink: 0; accent-color: var(--forest); }
+@media (max-width: 700px) {
+  .home-editor .page-heading, .home-savebar { align-items: flex-start; flex-direction: column; }
+  .home-section-body { padding: 0 16px 16px; }
+  .home-editor-section > summary { padding: 16px; }
+  .home-repeatable { padding: 12px; }
+}

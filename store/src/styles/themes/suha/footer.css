@@ -1,0 +1,154 @@
+/* ==========================================================================
+   Pied de page du site
+   ========================================================================== */
+
+/* ---------- Responsive ---------- */
+/* --- Footer du site (mobile + desktop) --- */
+.site-footer {
+  margin-top: 2rem;
+  padding: 2.5rem 0 calc(80px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--footer-border);
+  background: linear-gradient(135deg, var(--color-primary-soft), var(--color-background-soft) 65%, var(--color-background-cream));
+  color: var(--footer-text);
+}
+.site-footer-main {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 1rem;
+  padding-bottom: 2rem;
+}
+.site-footer-intro,
+.site-footer-help {
+  grid-column: 1 / -1;
+}
+.site-footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 1rem;
+  color: var(--color-primary);
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+.site-footer-brand img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+.site-footer p {
+  margin: 0 0 1rem;
+  color: var(--footer-text);
+  font-size: 0.9375rem;
+  line-height: 1.8;
+}
+.site-footer h2 {
+  margin-bottom: 1rem;
+  color: var(--footer-heading);
+  font-size: 1rem;
+  font-weight: 700;
+}
+.site-footer-links ul {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.site-footer a:not(.site-footer-brand) {
+  font-size: 0.875rem;
+}
+.site-footer-links a,
+.site-footer-bottom a {
+  color: var(--footer-text);
+}
+.site-footer-discover,
+.site-footer-support {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-primary);
+  font-weight: 600;
+}
+.site-footer-contact {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: fit-content;
+  margin-bottom: 1rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.75rem;
+  background: var(--color-primary);
+  color: var(--color-white);
+  font-weight: 600;
+}
+.site-footer-contact i {
+  font-size: 1.25rem;
+}
+.site-footer a:hover {
+  color: var(--color-primary-hover);
+}
+.site-footer .site-footer-contact:hover {
+  background: var(--color-primary-hover);
+  color: var(--color-white);
+}
+.site-footer a:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+}
+.site-footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--footer-border);
+}
+.site-footer-bottom p {
+  margin: 0;
+  font-size: 0.8125rem;
+}
+.site-footer-bottom nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+}
+/* --- Footer : mode sombre --- */
+[theme-color="dark"] .site-footer {
+  --footer-text: var(--color-text-dark-muted);
+  --footer-heading: var(--color-white);
+  --footer-border: #38304f;
+  background: linear-gradient(135deg, var(--color-surface-dark-neutral), var(--color-input-dark) 65%, var(--color-surface-inverse));
+}
+[theme-color="dark"] .site-footer-brand,
+[theme-color="dark"] .site-footer-discover,
+[theme-color="dark"] .site-footer-support,
+[theme-color="dark"] .site-footer a:hover {
+  color: var(--color-primary-light);
+}
+[theme-color="dark"] .site-footer .site-footer-contact:hover {
+  color: var(--color-white);
+}
+/* --- Desktop (>= 992px) : en-tete, footer, catalogue, accueil --- */
+@media (min-width: 992px) {
+
+  .site-footer {
+    padding: 3.5rem 0 1.5rem;
+  }
+
+  .site-footer-main {
+    grid-template-columns: minmax(0, 1.5fr) repeat(2, minmax(0, 1fr)) minmax(0, 1.25fr);
+    gap: 2rem;
+    padding-bottom: 3rem;
+  }
+
+  .site-footer-intro,
+  .site-footer-help {
+    grid-column: auto;
+  }
+
+  .site-footer-intro p {
+    max-width: 290px;
+  }
+}

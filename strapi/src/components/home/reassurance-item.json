@@ -1,0 +1,9 @@
+{
+  "collectionName": "components_home_reassurance_items",
+  "info": { "displayName": "Reassurance item" },
+  "attributes": {
+    "icon": { "type": "string", "required": true, "maxLength": 80, "regex": "^ti-[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "title": { "type": "string", "required": true, "maxLength": 120, "regex": "\\S" },
+    "text": { "type": "text", "required": true, "maxLength": 500, "regex": "\\S" }
+  }
+}

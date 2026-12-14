@@ -1,0 +1,188 @@
+/* ==========================================================================
+   Panier
+   ========================================================================== */
+
+/* ---------- Cart ---------- */
+.cart-table {
+  position: relative;
+  z-index: 1;
+}
+.cart-table table {
+  max-width: 100%;
+}
+.cart-table table tbody tr {
+  background-color: var(--color-white);
+  border-bottom: 0.125rem dashed #f1f1f2;
+}
+.cart-table table tbody tr:last-child {
+  border-bottom: 0;
+}
+.cart-table table a {
+  color: var(--color-heading);
+}
+.cart-table table .remove-product {
+  border: 0;
+  padding: 0;
+  appearance: none;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--color-white);
+  width: 1.5rem;
+  height: 1.5rem;
+  background-color: var(--color-danger);
+  display: inline-block;
+  text-align: center;
+  line-height: 1.563rem;
+  border-radius: 50%;
+  font-size: 0.75rem;
+}
+.cart-table table .remove-product:hover,
+.cart-table table .remove-product:focus-visible {
+  color: var(--color-white);
+  background-color: var(--color-heading);
+}
+.cart-form .quantity-button-handler {
+  appearance: none;
+  padding: 0;
+  border-radius: 50%;
+  line-height: 1;
+}
+.cart-table [data-cart-empty] a {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+.filter-option:focus-visible,
+.suha-navbar-toggler:focus-visible,
+.cart-table .remove-product:focus-visible,
+.cart-form .quantity-button-handler:focus-visible {
+  outline: 0.1875rem solid var(--color-primary);
+  outline-offset: 0.1875rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+/* Dernier override mobile : le plugin nice-select remplace le select natif. */
+@media (max-width: 991.98px) {
+  .page-contact .contact-form .nice-select {
+    min-height: 48px;
+    height: 48px;
+    padding-block: 0;
+    line-height: 46px;
+    font-size: 16px;
+  }
+
+  .home-page .product-catagories-wrapper .row > .col-3,
+  .page-content-wrapper .product-catagory-wrap .row > .col-3 {
+    width: 33.333333%;
+  }
+}
+
+/* ---------- Panier (compléments) ---------- */
+.cart-table table a.product-title {
+  font-size: 0.75rem;
+  line-height: 1.2rem;
+  margin-bottom: 0;
+  display: block;
+}
+.cart-table table a span {
+  display: block;
+  color: var(--color-text);
+}
+.cart-table table a:hover {
+  color: var(--color-primary);
+}
+.cart-table .table td,
+.cart-table .table th {
+  vertical-align: middle;
+  color: var(--color-text);
+  font-size: 0.875rem;
+  padding: 1rem 0.5rem;
+  border: 0;
+}
+.cart-table img {
+  max-width: 2.5rem;
+  border: 0.063rem solid #f1f1f2;
+}
+.cart-table .qty-text {
+  width: 3.5rem;
+  text-align: center;
+  height: 2rem;
+  border-radius: 5rem;
+  -webkit-transition-duration: 300ms;
+          transition-duration: 300ms;
+  border: 0 !important;
+  background-color: var(--color-info-soft);
+  padding: 0 0.4rem;
+  font-weight: 600;
+}
+.cart-table .qty-text:focus {
+  border: 0;
+  outline: none;
+  -webkit-box-shadow: none;
+          box-shadow: none;
+}
+.coupon-card .card-body {
+  padding: 1.25rem;
+}
+.cart-amount-area .card-body {
+  padding: 0.75rem 1.25rem;
+}
+.apply-coupon {
+  position: relative;
+  z-index: 1;
+}
+.apply-coupon p {
+  font-size: 0.75rem;
+}
+
+/* ---------- Mode sombre ---------- */
+[theme-color=dark] .cart-form .quantity-button-handler {
+  background-color: var(--color-surface-dark);
+  border-color: var(--color-white-10);
+  color: var(--color-white);
+}
+[theme-color=dark] .cart-table table tbody tr {
+  background-color: transparent;
+  border-bottom-color: var(--color-white-10);
+}
+[theme-color=dark] .cart-table table a {
+  color: var(--color-white);
+}
+[theme-color=dark] .cart-table table a:hover {
+  color: var(--color-warning);
+}
+[theme-color=dark] .cart-table img {
+  border-color: var(--color-white-10);
+}
+
+/* ---------- Responsive ---------- */
+@media (min-width: 992px) {
+
+  .commerce-cart-page > .container {
+    max-width: 1320px;
+  }
+
+  .commerce-cart-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) minmax(18rem, 1fr);
+    align-items: start;
+    gap: 1.5rem;
+  }
+
+  .commerce-cart-layout > .cart-table,
+  .commerce-cart-sidebar > .card {
+    margin-bottom: 0 !important;
+  }
+
+  .commerce-cart-sidebar {
+    display: grid;
+    gap: 1rem;
+  }
+}

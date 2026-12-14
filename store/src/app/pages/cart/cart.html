@@ -1,0 +1,50 @@
+<div class="container">
+  <div class="cart-wrapper-area commerce-cart-layout py-3">
+    <div class="cart-table card mb-3">
+      <div class="table-responsive card-body">
+        @if (cart.items().length) {
+          <table class="table mb-0">
+            <thead class="visually-hidden"><tr><th scope="col">Supprimer</th><th scope="col">Produit</th><th scope="col">Nom et prix</th><th scope="col">Quantité</th></tr></thead>
+            <tbody>
+              @for (item of cart.items(); track item.id) {
+                <tr>
+                  <th scope="row"><button class="remove-product" type="button" [attr.aria-label]="'Retirer ' + item.name" (click)="cart.remove(item.id)"><i class="ti ti-x" aria-hidden="true"></i></button></th>
+                  <td><img class="rounded" [src]="item.image" [alt]="item.name"></td>
+                  <td><a class="product-title" [routerLink]="item.url ?? '/produit'">{{ item.name }}<span class="mt-1">{{ format(item.price) }} × {{ item.quantity }}</span></a></td>
+                  <td>
+                    <div class="quantity">
+                      <label class="visually-hidden" [for]="'cart-quantity-' + item.id">Quantité : {{ item.name }}</label>
+                      <input class="qty-text" [id]="'cart-quantity-' + item.id" type="number" min="1" max="99" [value]="item.quantity" (change)="setQuantity(item.id, $event)">
+                    </div>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        } @else {
+          <p class="cart-empty-message text-center mb-0 py-4">Votre panier est vide. <a routerLink="/boutique">Parcourir la boutique</a>.</p>
+        }
+      </div>
+    </div>
+    <div class="commerce-cart-sidebar">
+      <div class="card coupon-card mb-3">
+        <div class="card-body">
+          <div class="apply-coupon">
+            <h6 class="mb-0">Promotions</h6>
+            <p class="mb-0">Les remises des produits sont déjà incluses dans les prix affichés.</p>
+          </div>
+        </div>
+      </div>
+      <div class="card cart-amount-area">
+        <div class="card-body">
+          <div class="d-flex align-items-center justify-content-between mb-2"><span>Sous-total</span><strong>{{ format(cart.subtotal()) }}</strong></div>
+          <div class="d-flex align-items-center justify-content-between mb-3"><span>Livraison</span><span>Confirmée lors de l'appel</span></div>
+          <div class="d-flex align-items-center justify-content-between">
+            <h5 class="total-price mb-0">Total <span>{{ format(cart.subtotal()) }}</span></h5>
+            <a class="btn btn-primary" [class.disabled]="!cart.items().length" [attr.aria-disabled]="!cart.items().length" [routerLink]="cart.items().length ? '/commande' : '/panier'">Commander<i class="ti ti-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

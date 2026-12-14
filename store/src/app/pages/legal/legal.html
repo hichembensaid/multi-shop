@@ -1,0 +1,24 @@
+<main class="page-content-wrapper">
+  <div class="container">
+    <article class="privacy-policy-wrapper legal-wrapper py-3">
+      <h1 class="h5 text-uppercase">{{ document().title }}</h1>
+      <p class="legal-updated">Dernière mise à jour : {{ document().updated }}</p>
+      @if (document().intro; as intro) {
+        <p><app-rich-text [text]="intro" /></p>
+      }
+      @for (section of document().sections; track section.h) {
+        <h2 class="h6">{{ section.h }}</h2>
+        @for (paragraph of section.p ?? []; track $index) {
+          <p><app-rich-text [text]="paragraph" /></p>
+        }
+        @if (section.ul?.length) {
+          <ul>
+            @for (item of section.ul; track $index) {
+              <li><app-rich-text [text]="item" /></li>
+            }
+          </ul>
+        }
+      }
+    </article>
+  </div>
+</main>

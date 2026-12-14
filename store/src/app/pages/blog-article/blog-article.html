@@ -1,0 +1,116 @@
+<main class="page-content-wrapper">
+  @if (state(); as state) {
+    @if (state.status === 'loading') {
+      <p class="container py-5" role="status">Chargement de l'article...</p>
+    } @else if (state.status === 'error') {
+      <div class="container py-5">
+        <p role="alert">
+          {{
+            state.error.kind === 'not-found'
+              ? 'Article introuvable ou non publié.'
+              : state.error.message
+          }}
+        </p>
+        <a class="btn btn-primary btn-sm" routerLink="/blog">Retour au blog</a>
+        @if (state.error.kind !== 'not-found') {
+          <button class="btn btn-outline-primary btn-sm ms-2" type="button" (click)="retry()">
+            Réessayer
+          </button>
+        }
+      </div>
+    }
+  }
+  @if (article(); as article) {
+    <article class="blog-article" itemscope itemtype="https://schema.org/Article">
+      <header class="blog-article-header">
+        <div class="container">
+          <a
+            class="blog-article-category"
+            [routerLink]="['/blog', article.categorySlug]"
+            itemprop="articleSection"
+            >{{ article.category }}</a
+          >
+          <h1 class="blog-article-title" itemprop="headline">{{ article.title }}</h1>
+          <p class="blog-article-excerpt" itemprop="description">{{ article.excerpt }}</p>
+          <ul class="blog-article-meta">
+            <li>
+              <i class="ti ti-user" aria-hidden="true"></i
+              ><span class="visually-hidden">Auteur : </span
+              ><span itemprop="author">{{ article.author }}</span>
+            </li>
+            <li>
+              <i class="ti ti-calendar" aria-hidden="true"></i
+              ><span class="visually-hidden">Publié le </span
+              ><time [attr.datetime]="article.publishedIso" itemprop="datePublished">{{
+                article.publishedLabel
+              }}</time>
+            </li>
+            <li>
+              <i class="ti ti-clock" aria-hidden="true"></i>{{ article.minutes }} min de lecture
+            </li>
+          </ul>
+        </div>
+      </header>
+      @if (article.image) {
+        <div class="container">
+          <figure class="blog-article-hero">
+            <img
+              [src]="article.image"
+              [alt]="article.title"
+              itemprop="image"
+              fetchpriority="high"
+            />
+            <a
+              class="blog-article-bookmark"
+              href="#"
+              aria-label="Enregistrer l'article"
+              (click)="noop($event)"
+              ><i class="ti ti-bookmark" aria-hidden="true"></i
+            ></a>
+          </figure>
+        </div>
+      }
+      <div class="container">
+        <div class="blog-article-body" itemprop="articleBody">
+          <app-strapi-blocks [nodes]="article.blocks" />
+        </div>
+        <footer class="blog-article-footer">
+          <ul class="blog-article-tags" aria-label="Tags">
+            @for (tag of article.tags; track tag) {
+              <li itemprop="keywords">{{ tag }}</li>
+            }
+          </ul>
+          <a
+            class="btn btn-primary btn-sm"
+            [routerLink]="['/blog', article.categorySlug]"
+            >Retour aux articles {{ article.category }}</a
+          >
+        </footer>
+      </div>
+    </article>
+    @if (related(); as related) {
+      @if (related.status === 'error') {
+        <p class="container py-3" role="alert">Articles associés : {{ related.error.message }}</p>
+      } @else if (related.status === 'success' && related.posts.length) {
+        <section class="blog-related" aria-labelledby="related-reading">
+          <div class="container">
+            <h2 id="related-reading">Articles associés</h2>
+            <ul class="blog-related-list">
+              @for (post of related.posts; track post.slug) {
+                <li>
+                  <a [routerLink]="['/blog', post.categorySlug, post.slug]">
+                    @if (post.image) {
+                      <img [src]="post.image" alt="" loading="lazy" />
+                    }
+                    <span class="blog-related-title">{{ post.title }}</span>
+                    <span class="blog-related-meta">{{ post.minutes }} min de lecture</span>
+                  </a>
+                </li>
+              }
+            </ul>
+          </div>
+        </section>
+      }
+    }
+  }
+</main>

@@ -1,0 +1,53 @@
+<main class="page-content-wrapper page-contact-content py-3">
+  <div class="container">
+    @if (order(); as order) {
+      <div class="contact-page-heading">
+        <span class="contact-eyebrow"><i class="ti ti-circle-check" aria-hidden="true"></i> Commande enregistrée</span>
+        <h1>Merci pour votre commande !</h1>
+        <p>Nous vous appellerons très prochainement au <strong>{{ order.customer.phone }}</strong> pour confirmer votre commande et convenir de la livraison. Le paiement se fait en espèces à la réception.</p>
+      </div>
+      <div class="contact-page-grid">
+        <section class="card contact-form-card" aria-labelledby="orderRecapTitle">
+          <div class="card-body">
+            <div class="contact-card-heading"><span class="contact-card-icon"><i class="ti ti-receipt" aria-hidden="true"></i></span><div><h2 id="orderRecapTitle">Commande {{ order.id }}</h2><p>{{ formatDate(order.createdAt) }}</p></div></div>
+            <ul class="checkout-lines checkout-order-items ps-0">
+              @for (item of order.items; track item.id) {
+                <li><span>{{ item.name }} × {{ item.quantity }}</span><strong>{{ format(item.price * item.quantity) }}</strong></li>
+              }
+            </ul>
+            <div class="checkout-totals">
+              <div class="d-flex justify-content-between"><span>Livraison</span><span>Confirmée lors de l'appel</span></div>
+              <div class="d-flex justify-content-between checkout-total-row"><span>Total</span><strong>{{ format(order.total) }}</strong></div>
+            </div>
+            <p class="checkout-cod-note mb-0"><i class="ti ti-cash" aria-hidden="true"></i> À payer en espèces à la livraison.</p>
+          </div>
+        </section>
+        <aside class="contact-side-column">
+          <section class="card contact-details-card" aria-labelledby="orderDeliveryTitle">
+            <div class="card-body">
+              <span class="contact-side-kicker">Livraison</span>
+              <h2 id="orderDeliveryTitle">Vos informations</h2>
+              <dl class="order-info-list mb-0">
+                <dt>Nom</dt><dd>{{ order.customer.fullName }}</dd>
+                @if (order.fiscalId) { <dt>Matricule fiscal</dt><dd>{{ order.fiscalId }}</dd> }
+                @if (order.cin) { <dt>CIN</dt><dd>{{ order.cin }}</dd> }
+                <dt>Téléphone</dt><dd>{{ order.customer.phone }}</dd>
+                <dt>Adresse</dt><dd>{{ order.shipping.address }}, {{ order.shipping.city }}, {{ order.shipping.governorate }}</dd>
+                <dt>Remarque</dt><dd>{{ order.shipping.note || '—' }}</dd>
+              </dl>
+              @if (settings.phoneLink()) { <p class="checkout-cod-note mt-3 mb-0">Une erreur ? Appelez-nous au <a [href]="settings.phoneLink()">{{ settings.data()?.phone }}</a> en indiquant votre numéro de commande.</p> }
+              <a class="btn btn-primary w-100 mt-3" routerLink="/boutique"><i class="ti ti-shopping-bag" aria-hidden="true"></i>Continuer mes achats</a>
+            </div>
+          </section>
+        </aside>
+      </div>
+    } @else {
+      <div class="contact-page-heading">
+        <span class="contact-eyebrow"><i class="ti ti-info-circle" aria-hidden="true"></i> Aucune commande</span>
+        <h1>Aucune commande récente</h1>
+        <p>Nous n'avons pas trouvé de commande à afficher sur cet appareil. Si vous venez de commander, nous vous appellerons pour la confirmer.</p>
+        <a class="btn btn-primary mt-2" routerLink="/boutique"><i class="ti ti-shopping-bag" aria-hidden="true"></i>Parcourir la boutique</a>
+      </div>
+    }
+  </div>
+</main>

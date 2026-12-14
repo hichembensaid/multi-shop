@@ -1,0 +1,23 @@
+{
+  "kind": "singleType",
+  "collectionName": "homes",
+  "info": {
+    "singularName": "home",
+    "pluralName": "homes",
+    "displayName": "Home",
+    "description": "Homepage editorial content and curated product selections"
+  },
+  "options": { "draftAndPublish": true },
+  "attributes": {
+    "popularTerms": { "type": "component", "component": "shared.button", "repeatable": true },
+    "homeIntro": { "type": "component", "component": "home.intro", "repeatable": false, "required": true },
+    "heroSlides": { "type": "component", "component": "home.hero-slide", "repeatable": true, "required": true, "min": 1 },
+    "reassuranceItems": { "type": "component", "component": "home.reassurance-item", "repeatable": true },
+    "banner": { "type": "component", "component": "home.banner", "repeatable": false, "required": true },
+    "categories": { "type": "relation", "relation": "manyToMany", "target": "api::category.category" },
+    "flashProducts": { "type": "relation", "relation": "manyToMany", "target": "api::product.product" },
+    "popularProducts": { "type": "relation", "relation": "manyToMany", "target": "api::product.product" },
+    "bestSellers": { "type": "relation", "relation": "manyToMany", "target": "api::product.product" },
+    "featuredProducts": { "type": "relation", "relation": "manyToMany", "target": "api::product.product" }
+  }
+}

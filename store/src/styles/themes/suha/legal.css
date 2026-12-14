@@ -1,0 +1,42 @@
+/* ==========================================================================
+   Pages légales
+   ========================================================================== */
+
+/* ---------- Pages légales ---------- */
+.page-legal .legal-wrapper h1 {
+  margin-bottom: 0.25rem;
+  color: var(--color-heading);
+}
+.page-legal .legal-wrapper h2 {
+  margin-top: 1.5rem;
+  color: var(--color-heading);
+}
+.page-legal .legal-wrapper ul {
+  padding-inline-start: 1.25rem;
+  margin-bottom: 1rem;
+  list-style: disc;
+}
+.page-legal .legal-wrapper li {
+  margin-bottom: 0.4rem;
+  line-height: 1.7;
+}
+.page-legal .legal-updated {
+  font-size: 0.82rem;
+  opacity: 0.75;
+}
+.legal-todo {
+  padding: 0.05rem 0.3rem;
+  border-radius: 0.25rem;
+  background: #fff3cd;
+  color: #664d03;
+}
+@media (min-width: 768px) {
+  .page-legal .legal-wrapper {
+    max-width: 800px;
+    margin-inline: auto;
+  }
+
+  .page-legal .legal-wrapper li {
+    font-size: 1rem;
+  }
+}

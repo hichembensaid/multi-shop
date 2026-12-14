@@ -1,0 +1,80 @@
+/* ==========================================================================
+   Site vitrine
+   ========================================================================== */
+
+/* ---------- Site vitrine ---------- */
+.showcase-eyebrow { display: inline-flex; align-items: center; gap: .6rem; margin-bottom: 1.2rem; color: var(--color-text-strong); font-size: .74rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.showcase-eyebrow > span { width: .45rem; height: .45rem; border-radius: 50%; background: var(--color-accent-gold); box-shadow: 0 0 0 4px var(--color-accent-gold-translucent); }
+.showcase-section-kicker { display: block; margin-bottom: .5rem; color: var(--color-primary); font-size: .7rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.page-showcase .page-content-wrapper { max-width: 1180px; margin-inline: auto; padding-inline: 1rem; }
+.page-showcase .page-content-wrapper > .container { max-width: 100%; }
+.page-showcase .page-content-wrapper .card { box-shadow: 0 12px 36px var(--color-shadow-tinted-soft); }
+.page-showcase .showcase-hero { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(280px,.9fr); min-height: 450px; overflow: hidden; border-radius: 1rem; background: linear-gradient(120deg,var(--color-white) 20%,var(--color-primary-soft) 100%); }
+.page-showcase .showcase-hero-copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: clamp(1.5rem,5vw,4rem); }
+.page-showcase .showcase-hero h1 { margin-bottom: 1rem; color: var(--color-heading); font-size: clamp(2.4rem,5vw,4.35rem); font-weight: 500; letter-spacing: -.055em; line-height: .99; }
+.page-showcase .showcase-hero h1 em { color: var(--color-primary); font-family: Georgia,'Times New Roman',serif; font-weight: 400; }
+.page-showcase .showcase-hero-copy > p { max-width: 490px; margin-bottom: 1.5rem; color: var(--color-text); font-size: 1rem; line-height: 1.75; }
+.page-showcase .showcase-text-link { display: inline-flex; align-items: center; gap: .5rem; padding: .75rem .5rem; color: var(--color-surface-inverse); font-size: .82rem; font-weight: 600; }
+.page-showcase .showcase-proof { display: flex; gap: clamp(1rem,3vw,2.5rem); margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--color-shadow-tinted); }
+.page-showcase .showcase-proof div { display: grid; gap: .15rem; }
+.page-showcase .showcase-proof strong { color: var(--color-heading); font-size: 1.15rem; }
+.page-showcase .showcase-proof span { color: var(--color-text); font-size: .72rem; }
+.page-showcase .showcase-hero-visual { position: relative; min-height: 340px; overflow: hidden; background: var(--color-surface-beige); }
+.page-showcase .showcase-hero-visual > img { width: 100%; height: 100%; min-height: inherit; object-fit: cover; }
+.page-showcase .showcase-visual-caption { position: absolute; inset-inline-start: 1rem; inset-block-end: 1rem; display: flex; align-items: center; gap: .6rem; padding: .75rem 1rem; border-radius: .55rem; color: var(--color-heading); background: var(--color-white-93); font-size: .8rem; font-weight: 600; }
+.page-showcase #services > .card-body, .page-showcase .showcase-quote { padding: clamp(1.25rem,3vw,2rem); }
+.page-showcase #services .section-heading h2 { margin: 0; font-size: 1.55rem; }
+.page-showcase .showcase-service { position: relative; height: 100%; padding: 1.4rem; border: 1px solid #eeedf3; border-radius: .75rem; background: linear-gradient(155deg,var(--color-white) 55%,var(--color-background-soft)); transition: transform 180ms ease,box-shadow 180ms ease; }
+.page-showcase .showcase-service:hover { transform: translateY(-4px); box-shadow: 0 14px 30px var(--color-shadow-tinted-soft); }
+.page-showcase .showcase-service-number { position: absolute; inset-block-start: 1rem; inset-inline-end: 1rem; color: var(--color-text-subtle); font-size: .7rem; }
+.page-showcase .showcase-service > i { display: inline-grid; width: 2.8rem; height: 2.8rem; place-items: center; border-radius: .8rem; color: var(--color-primary); background: var(--color-primary-soft); font-size: 1.35rem; }
+.page-showcase .showcase-service h3 { font-weight: 600; }
+.page-showcase .showcase-about img { width: 132px; height: 132px; flex: 0 0 132px; border-radius: .75rem; object-fit: cover; }
+.page-showcase .showcase-price-list li, .page-showcase .showcase-hours li { display: flex; justify-content: space-between; gap: 1rem; padding-block: .7rem; border-bottom: 1px solid #f1f1f2; }
+.page-showcase .showcase-price-list li:last-child, .page-showcase .showcase-hours li:last-child { border-bottom: 0; }
+.page-showcase .showcase-price-list strong { color: var(--color-heading); text-align: end; }
+.page-showcase .showcase-quote { border-radius: .9rem; color: var(--color-white); background: var(--color-surface-inverse); text-align: center; }
+.page-showcase .showcase-quote-stars { margin-bottom: .9rem; color: var(--color-rating-gold); letter-spacing: .2em; }
+.page-showcase .showcase-quote blockquote { max-width: 740px; margin: 0 auto 1.5rem; color: var(--color-white); font: clamp(1.2rem,2.4vw,1.8rem)/1.45 Georgia,'Times New Roman',serif; }
+.page-showcase .showcase-quote-author { display: inline-flex; align-items: center; gap: .7rem; text-align: start; }
+.page-showcase .showcase-avatar { display: grid; width: 2.7rem; height: 2.7rem; place-items: center; border-radius: 50%; color: var(--color-white); background: var(--color-primary); font-size: .75rem; font-weight: 700; }
+.page-showcase .showcase-quote-author strong, .page-showcase .showcase-quote-author small { display: block; color: var(--color-white); }
+.page-showcase .showcase-quote-author small { color: var(--color-text-dark-muted); font-size: .72rem; }
+.page-showcase .showcase-final-cta { position: relative; overflow: hidden; padding: clamp(2rem,6vw,4rem) 1.5rem; border-radius: 1rem; background: var(--color-primary-soft); text-align: center; }
+.page-showcase .showcase-final-cta h2 { margin-bottom: 1.25rem; font-size: clamp(1.8rem,4vw,2.8rem); letter-spacing: -.04em; line-height: 1.1; }
+
+/* ---------- Mode sombre ---------- */
+[theme-color=dark] .page-showcase .showcase-hero { background: var(--color-surface-dark-neutral); }
+[theme-color=dark] .showcase-eyebrow, [theme-color=dark] .page-showcase .showcase-proof strong, [theme-color=dark] .page-showcase .showcase-text-link { color: var(--color-text-dark); }
+[theme-color=dark] .page-showcase .showcase-service { border-color: var(--color-white-10); background: var(--color-surface-dark-neutral); }
+[theme-color=dark] .page-showcase .showcase-price-list li, [theme-color=dark] .page-showcase .showcase-hours li { border-color: var(--color-white-10); }
+[theme-color=dark] .page-showcase .showcase-price-list strong, [theme-color=dark] .page-showcase .showcase-service h3 { color: var(--color-white); }
+[theme-color=dark] .page-showcase .showcase-final-cta { background: var(--color-primary-soft-dark); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 767.98px) {
+  .page-showcase .showcase-hero { grid-template-columns: 1fr; }
+  .page-showcase .showcase-hero-visual { min-height: 250px; max-height: 340px; }
+  .page-showcase .showcase-hero-visual > img { min-height: 250px; max-height: 340px; }
+}
+@media (max-width: 575.98px) {
+  .page-showcase .showcase-hero-copy { padding: 1.5rem 1.25rem; }
+  .page-showcase .showcase-proof { width: 100%; justify-content: space-between; gap: .5rem; }
+  .page-showcase .showcase-about { align-items: flex-start !important; }
+  .page-showcase .showcase-about img { width: 76px; height: 76px; flex-basis: 76px; }
+  .page-showcase .showcase-price-list li, .page-showcase .showcase-hours li { gap: .5rem; font-size: .875rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-showcase .showcase-service { transition: none; }
+}
+/* Ajouter page-content-wide au body pour partager la largeur desktop du theme. */
+@media (min-width: 992px) {
+  .page-content-wide .page-content-wrapper {
+    max-width: var(--desktop-content-width);
+    margin-inline: auto;
+  }
+
+  .page-content-wide .page-content-wrapper > .container {
+    max-width: 100%;
+  }
+}

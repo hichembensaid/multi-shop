@@ -1,0 +1,26 @@
+<div class="py-3">
+  <div class="container">
+    <div class="section-heading d-flex align-items-center justify-content-between">
+      <h6>Mes favoris</h6>
+    </div>
+    @if (products().length) {
+      <div class="row g-2 product-grid">
+        @for (product of products(); track product.id) {
+          <div class="col-12 product-list-item">
+            <app-product-card-list [product]="product" [removable]="true" />
+          </div>
+        }
+        <div class="col-12">
+          <div class="select-all-products-btn mt-2"><button class="btn btn-primary btn-lg w-100" type="button" (click)="addAllToCart()" [disabled]="!purchasable().length">Ajouter les produits disponibles au panier<i class="ti ti-circle-check"></i></button></div>
+        </div>
+      </div>
+    } @else {
+      <div class="catalog-empty text-center py-5" role="status">
+        <i class="ti ti-heart-off" aria-hidden="true"></i>
+        <h2 class="h6">Vous n'avez aucun favori</h2>
+        <p>Ajoutez des produits avec le coeur pour les retrouver ici.</p>
+        <a class="btn btn-primary" routerLink="/boutique"><i class="ti ti-shopping-bag" aria-hidden="true"></i>Parcourir la boutique</a>
+      </div>
+    }
+  </div>
+</div>

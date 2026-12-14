@@ -1,0 +1,175 @@
+/* ==========================================================================
+   Accueil : bannière, sélection du moment, appels à l'action
+   ========================================================================== */
+
+/* ---------- Hero ---------- */
+.hero-slides {
+  position: relative;
+  z-index: 1;
+}
+.hero-slides .swiper-pagination {
+  position: absolute;
+  width: 100%;
+  bottom: 0.938rem;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+}
+.hero-slides .swiper-pagination .swiper-pagination-bullet {
+  -webkit-transition-duration: 500ms;
+          transition-duration: 500ms;
+  position: relative;
+  z-index: 1;
+  margin: 0 0.313rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  -webkit-box-flex: 0;
+      -ms-flex: 0 0 0.5rem;
+          flex: 0 0 0.5rem;
+  max-width: 0.5rem;
+  background-color: #f1f1f2;
+  border-radius: 50%;
+  opacity: 1;
+}
+.hero-slides .swiper-pagination .swiper-pagination-bullet.swiper-pagination-bullet-active {
+  background-color: var(--color-primary);
+}
+.hero-slides .swiper-pagination .swiper-pagination-bullet.swiper-pagination-bullet-active::after {
+  position: absolute;
+  width: calc(100% + 0.5rem);
+  height: calc(100% + 0.5rem);
+  z-index: 1;
+  content: "";
+  border: 0.125rem solid var(--color-primary);
+  left: -0.25rem;
+  top: -0.25rem;
+  border-radius: 50%;
+}
+.single-hero-slide {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 160px;
+  background-position: center center;
+  background-size: cover;
+  border-radius: 0.5rem;
+}
+@media only screen and (min-width:480px) and (max-width:767px) {
+  .single-hero-slide {
+    height: 170px;
+  }
+}
+@media only screen and (min-width:576px) and (max-width:767px) {
+  .single-hero-slide {
+    height: 170px;
+  }
+}
+@media only screen and (min-width:768px) and (max-width:991px) {
+  .single-hero-slide {
+    height: 200px;
+  }
+}
+@media only screen and (min-width:992px) and (max-width:1199px) {
+  .single-hero-slide {
+    height: 210px;
+  }
+}
+@media only screen and (min-width:1200px) {
+  .single-hero-slide {
+    height: 230px;
+  }
+}
+.single-hero-slide .slide-content {
+  position: absolute;
+  width: 100%;
+  top: 0;
+  left: 0;
+  z-index: 10;
+}
+.single-hero-slide .slide-content .slide-text {
+  padding-left: 2rem;
+  padding-right: 1rem;
+}
+.single-hero-slide .slide-content h4 {
+  font-weight: 600;
+  margin-bottom: 0.25rem !important;
+}
+@media only screen and (min-width:768px) and (max-width:991px) {
+  .single-hero-slide .slide-content h4 {
+    font-size: 2rem;
+  }
+}
+@media only screen and (min-width:992px) and (max-width:1199px) {
+  .single-hero-slide .slide-content h4 {
+    font-size: 2rem;
+  }
+}
+@media only screen and (min-width:1200px) {
+  .single-hero-slide .slide-content h4 {
+    font-size: 2.5rem;
+  }
+}
+@media only screen and (min-width:768px) and (max-width:991px) {
+  .single-hero-slide .slide-content p {
+    font-size: 1.125rem;
+  }
+}
+@media only screen and (min-width:992px) and (max-width:1199px) {
+  .single-hero-slide .slide-content p {
+    font-size: 1.125rem;
+  }
+}
+@media only screen and (min-width:1200px) {
+  .single-hero-slide .slide-content p {
+    font-size: 1.25rem;
+  }
+}
+
+/* ---------- CTA ---------- */
+.discount-coupon-card {
+  border-radius: 0.5rem;
+  background: var(--color-primary);
+  background: -webkit-gradient(linear, right top, left top, from(var(--color-primary)), to(var(--color-primary-gradient-end)));
+  background: linear-gradient(to left, var(--color-primary), var(--color-primary-gradient-end));
+}
+.discount-coupon-card .discountIcon {
+  -ms-flex-negative: 0;
+      flex-shrink: 0;
+}
+
+/* ---------- Responsive ---------- */
+/* --- Desktop (>= 992px) : en-tete, footer, catalogue, accueil --- */
+@media (min-width: 992px) {
+
+  .home-page .single-hero-slide {
+    height: 360px;
+  }
+
+  .home-page .flash-sale-slide,
+  .home-page .collection-slide {
+    width: 100%;
+  }
+
+  .home-page .single-hero-slide .slide-text {
+    padding-inline: 3rem;
+    max-width: 70%;
+  }
+
+  .home-page .product-catagories-wrapper .row > .col-3 {
+    width: 12.5%;
+  }
+
+  .home-page .catagory-card .card-body {
+    padding-block: 1.25rem;
+  }
+
+  .home-page .catagory-card span {
+    font-size: 0.8125rem;
+  }
+}

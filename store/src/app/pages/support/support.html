@@ -1,0 +1,37 @@
+<main class="page-content-wrapper">
+  <div class="container">
+    <div class="support-wrapper py-3">
+      <div class="card">
+        <div class="card-body">
+          <h1 class="faq-heading h4 text-center fw-bold mb-0">Comment pouvons-nous vous aider ?</h1>
+        </div>
+      </div>
+      @for (group of groups; track group.title; let g = $index) {
+        <div class="accordian-area-wrapper mt-3">
+          <div class="card accordian-card">
+            <div class="card-body">
+              <h2 class="accordian-title h5">{{ group.title }}</h2>
+              <div class="accordion">
+                @for (item of group.items; track item.question; let i = $index) {
+                  <div class="accordian-header" [id]="'faq-' + g + '-' + i + '-heading'">
+                    <button class="d-flex align-items-center justify-content-between w-100 btn" type="button" [class.collapsed]="opened()[g] !== i" [attr.aria-expanded]="opened()[g] === i" [attr.aria-controls]="'faq-' + g + '-' + i" (click)="toggle(g, i)"><span><i class="ti" [class]="item.icon" aria-hidden="true"></i>{{ item.question }}</span><i class="ti ti-arrow-down" aria-hidden="true"></i></button>
+                  </div>
+                  <div class="collapse" [class.show]="opened()[g] === i" [id]="'faq-' + g + '-' + i" [attr.aria-labelledby]="'faq-' + g + '-' + i + '-heading'">
+                    <p>{{ item.answer }}</p>
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+      <div class="card mt-3">
+        <div class="card-body text-center">
+          <h2 class="h6">Vous ne trouvez pas votre réponse ?</h2>
+          <p class="mb-3">Appelez-nous au <a href="tel:+21697603211">+216 97 603 211</a> (lun–sam, 9h00–18h00) ou écrivez-nous.</p>
+          <a class="btn btn-primary" routerLink="/contact"><i class="ti ti-message-circle" aria-hidden="true"></i>Nous contacter</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>

@@ -1,0 +1,527 @@
+[
+  {
+    "id": "accessories",
+    "slug": "accessories",
+    "name": "Accessoires",
+    "description": "Divers accessoires de mode",
+    "parentId": null,
+    "image": null,
+    "icon": "ti-id-badge",
+    "sortOrder": 1,
+    "isActive": true,
+    "metaTitle": "Accessories - Fashion Accessories Online",
+    "metaDescription": "Discover our collection of fashion accessories. Sunglasses, hats, jewelry and more."
+  },
+  {
+    "id": "accessories-sunglasses",
+    "slug": "accessories-sunglasses",
+    "name": "Lunettes de soleil",
+    "description": "Lunettes de soleil et articles de vue",
+    "parentId": "accessories",
+    "sortOrder": 1,
+    "isActive": true
+  },
+  {
+    "id": "accessories-hats",
+    "slug": "accessories-hats",
+    "name": "Chapeaux et casquettes",
+    "description": "Chapeaux, casquettes et articles de tête",
+    "parentId": "accessories",
+    "sortOrder": 2,
+    "isActive": true
+  },
+  {
+    "id": "accessories-jewelry",
+    "slug": "accessories-jewelry",
+    "name": "Bijoux",
+    "description": "Bijoux et montres",
+    "parentId": "accessories",
+    "sortOrder": 3,
+    "isActive": true
+  },
+  {
+    "id": "bags",
+    "slug": "bags",
+    "name": "Sacs",
+    "description": "Sacs et bagages",
+    "parentId": null,
+    "image": "/img/category/bags.jpg",
+    "icon": "ti-bag",
+    "sortOrder": 2,
+    "isActive": true,
+    "metaTitle": "Bags - Luggage & Travel Bags",
+    "metaDescription": "Shop our selection of bags, luggage and travel accessories."
+  },
+  {
+    "id": "bags-travel",
+    "slug": "bags-travel",
+    "name": "Sacs de voyage",
+    "description": "Sacs de voyage et valises",
+    "parentId": "bags",
+    "sortOrder": 1,
+    "isActive": true
+  },
+  {
+    "id": "bags-backpacks",
+    "slug": "bags-backpacks",
+    "name": "Sacs à dos",
+    "description": "Sacs à dos et sacs scolaires",
+    "parentId": "bags",
+    "sortOrder": 2,
+    "isActive": true
+  },
+  {
+    "id": "bags-handbags",
+    "slug": "bags-handbags",
+    "name": "Sacs à main",
+    "description": "Sacs à main et pochettes",
+    "parentId": "bags",
+    "sortOrder": 3,
+    "isActive": true
+  },
+  {
+    "id": "clothing",
+    "slug": "clothing",
+    "name": "Vêtements",
+    "description": "Vêtements et habillement",
+    "parentId": null,
+    "image": "/img/category/clothing.jpg",
+    "icon": "ti-shopping-cart",
+    "sortOrder": 3,
+    "isActive": true,
+    "metaTitle": "Clothing - Fashion Apparel for All",
+    "metaDescription": "Browse our clothing collection. T-shirts, shirts, pants and more."
+  },
+  {
+    "id": "clothing-men",
+    "slug": "clothing-men",
+    "name": "Vêtements Hommes",
+    "description": "Mode et habillement pour hommes",
+    "parentId": "clothing",
+    "sortOrder": 1,
+    "isActive": true
+  },
+  {
+    "id": "clothing-men-shirts",
+    "slug": "clothing-men-shirts",
+    "name": "Chemises Hommes",
+    "description": "Chemises et polos pour hommes",
+    "parentId": "clothing-men",
+    "sortOrder": 1,
+    "isActive": true
+  },
+  {
+    "id": "clothing-men-t-shirts",
+    "slug": "clothing-men-t-shirts",
+    "name": "T-Shirts Hommes",
+    "description": "T-shirts et débardeurs pour hommes",
+    "parentId": "clothing-men",
+    "sortOrder": 2,
+    "isActive": true
+  },
+  {
+    "id": "clothing-men-pants",
+    "slug": "clothing-men-pants",
+    "name": "Pantalons Hommes",
+    "description": "Pantalons et jeans pour hommes",
+    "parentId": "clothing-men",
+    "sortOrder": 3,
+    "isActive": true
+  },
+  {
+    "id": "clothing-women",
+    "slug": "clothing-women",
+    "name": "Vêtements Femmes",
+    "description": "Mode et habillement pour femmes",
+    "parentId": "clothing",
+    "sortOrder": 2,
+    "isActive": true
+  },
+  {
+    "id": "clothing-women-dresses",
+    "slug": "clothing-women-dresses",
+    "name": "Robes",
+    "description": "Robes et tenues pour femmes",
+    "parentId": "clothing-women",
+    "sortOrder": 1,
+    "isActive": true
+  },
+  {
+    "id": "clothing-women-tops",
+    "slug": "clothing-women-tops",
+    "name": "Hauts et chemisiers",
+    "description": "Hauts et chemisiers pour femmes",
+    "parentId": "clothing-women",
+    "sortOrder": 2,
+    "isActive": true
+  },
+  {
+    "id": "clothing-kids",
+    "slug": "clothing-kids",
+    "name": "Vêtements Enfants",
+    "description": "Vêtements et habillement pour enfants",
+    "parentId": "clothing",
+    "sortOrder": 3,
+    "isActive": true
+  },
+  {
+    "id": "cosmetics",
+    "slug": "cosmetics",
+    "name": "Cosmétiques",
+    "description": "Produits de beauté et cosmétiques",
+    "parentId": null,
+    "image": "/img/category/cosmetics.jpg",
+    "icon": "ti-face-smile",
+    "sortOrder": 4,
+    "isActive": true,
+    "metaTitle": "Cosmetics - Beauty Products Online",
+    "metaDescription": "Discover our cosmetics collection. Skincare, makeup and beauty products."
+  },
+  {
+    "id": "cosmetics-skincare",
+    "slug": "cosmetics-skincare",
+    "name": "Soins de la peau",
+    "description": "Produits de soins et de beauté",
+    "parentId": "cosmetics",
+    "sortOrder": 1,
+    "isActive": true
+  },
+  {
+    "id": "cosmetics-makeup",
+    "slug": "cosmetics-makeup",
+    "name": "Maquillage",
+    "description": "Produits de maquillage",
+    "parentId": "cosmetics",
+    "sortOrder": 2,
+    "isActive": true
+  },
+  {
+    "id": "decoration",
+    "slug": "decoration",
+    "name": "Décoration",
+    "description": "Articles de décoration intérieure",
+    "parentId": null,
+    "image": "/img/category/decoration.jpg",
+    "icon": "ti-home",
+    "sortOrder": 5,
+    "isActive": true,
+    "metaTitle": "Home Decoration - Interior Design",
+    "metaDescription": "Find the perfect home decoration items. Vases, frames, candles and more."
+  },
+  {
+    "id": "decoration-vases",
+    "slug": "decoration-vases",
+    "name": "Vases et pots",
+    "description": "Vases, pots et articles en céramique",
+    "parentId": "decoration",
+    "sortOrder": 1,
+    "isActive": true
+  },
+  {
+    "id": "decoration-frames",
+    "slug": "decoration-frames",
+    "name": "Cadres et miroirs",
+    "description": "Cadres photo et miroirs muraux",
+    "parentId": "decoration",
+    "sortOrder": 2,
+    "isActive": true
+  },
+  {
+    "id": "furniture",
+    "slug": "furniture",
+    "name": "Meubles",
+    "description": "Meubles pour la maison et le bureau",
+    "parentId": null,
+    "image": "/img/category/furniture.jpg",
+    "icon": "ti-sofa",
+    "sortOrder": 6,
+    "isActive": true,
+    "metaTitle": "Furniture - Home & Office Furniture",
+    "metaDescription": "Shop furniture for your home and office. Sofas, chairs, tables and more."
+  },
+  {
+    "id": "furniture-living",
+    "slug": "furniture-living",
+    "name": "Salon",
+    "description": "Meubles de salon",
+    "parentId": "furniture",
+    "sortOrder": 1,
+    "isActive": true
+  },
+  {
+    "id": "furniture-living-sofas",
+    "slug": "furniture-living-sofas",
+    "name": "Canapés",
+    "description": "Canapés et divans",
+    "parentId": "furniture-living",
+    "sortOrder": 1,
+    "isActive": true
+  },
+  {
+    "id": "furniture-living-chairs",
+    "slug": "furniture-living-chairs",
+    "name": "Chaises",
+    "description": "Chaises de salon",
+    "parentId": "furniture-living",
+    "sortOrder": 2,
+    "isActive": true
+  },
+  {
+    "id": "furniture-dining",
+    "slug": "furniture-dining",
+    "name": "Salle à manger",
+    "description": "Meubles de salle à manger",
+    "parentId": "furniture",
+    "sortOrder": 2,
+    "isActive": true
+  },
+  {
+    "id": "furniture-office",
+    "slug": "furniture-office",
+    "name": "Bureau",
+    "description": "Meubles de bureau",
+    "parentId": "furniture",
+    "sortOrder": 3,
+    "isActive": true
+  },
+  {
+    "id": "furniture-outdoor",
+    "slug": "furniture-outdoor",
+    "name": "Extérieur",
+    "description": "Meubles d'extérieur",
+    "parentId": "furniture",
+    "sortOrder": 4,
+    "isActive": true
+  },
+  {
+    "id": "groceries",
+    "slug": "groceries",
+    "name": "Épicerie",
+    "description": "Produits alimentaires et d'épicerie",
+    "parentId": null,
+    "image": "/img/category/groceries.jpg",
+    "icon": "ti-shopping-cart-full",
+    "sortOrder": 7,
+    "isActive": true,
+    "metaTitle": "Groceries - Food & Beverages",
+    "metaDescription": "Shop groceries online. Coffee, tea, snacks and beverages."
+  },
+  {
+    "id": "groceries-beverages",
+    "slug": "groceries-beverages",
+    "name": "Boissons",
+    "description": "Boissons et liquides",
+    "parentId": "groceries",
+    "sortOrder": 1,
+    "isActive": true
+  },
+  {
+    "id": "groceries-coffee",
+    "slug": "groceries-coffee",
+    "name": "Café et thé",
+    "description": "Café, thé et boissons chaudes",
+    "parentId": "groceries-beverages",
+    "sortOrder": 1,
+    "isActive": true
+  },
+  {
+    "id": "groceries-snacks",
+    "slug": "groceries-snacks",
+    "name": "Snacks",
+    "description": "Snacks et gourmandises",
+    "parentId": "groceries",
+    "sortOrder": 2,
+    "isActive": true
+  },
+  {
+    "id": "kitchen",
+    "slug": "kitchen",
+    "name": "Cuisine",
+    "description": "Appareils et ustensiles de cuisine",
+    "parentId": null,
+    "image": "/img/category/kitchen.jpg",
+    "icon": "ti-cut",
+    "sortOrder": 8,
+    "isActive": true,
+    "metaTitle": "Kitchen - Appliances & Utensils",
+    "metaDescription": "Find kitchen appliances and utensils. Cookers, blenders, pans and more."
+  },
+  {
+    "id": "kitchen-appliances",
+    "slug": "kitchen-appliances",
+    "name": "Appareils",
+    "description": "Appareils de cuisine",
+    "parentId": "kitchen",
+    "sortOrder": 1,
+    "isActive": true
+  },
+  {
+    "id": "kitchen-cookware",
+    "slug": "kitchen-cookware",
+    "name": "Ustensiles",
+    "description": "Casserole, poêles et ustensiles",
+    "parentId": "kitchen",
+    "sortOrder": 2,
+    "isActive": true
+  },
+  {
+    "id": "lighting",
+    "slug": "lighting",
+    "name": "Éclairage",
+    "description": "Luminaires et lampes",
+    "parentId": null,
+    "image": "/img/category/lighting.jpg",
+    "icon": "ti-lightbulb",
+    "sortOrder": 9,
+    "isActive": true,
+    "metaTitle": "Lighting - Lamps & Fixtures",
+    "metaDescription": "Browse our lighting collection. Table lamps, ceiling lights and fixtures."
+  },
+  {
+    "id": "lighting-indoor",
+    "slug": "lighting-indoor",
+    "name": "Éclairage intérieur",
+    "description": "Luminaires d'intérieur",
+    "parentId": "lighting",
+    "sortOrder": 1,
+    "isActive": true
+  },
+  {
+    "id": "lighting-indoor-table",
+    "slug": "lighting-indoor-table",
+    "name": "Lampes de table",
+    "description": "Lampes de table et lampadaires",
+    "parentId": "lighting-indoor",
+    "sortOrder": 1,
+    "isActive": true
+  },
+  {
+    "id": "lighting-indoor-ceiling",
+    "slug": "lighting-indoor-ceiling",
+    "name": "Luminaires plafond",
+    "description": "Plafonniers et lustres",
+    "parentId": "lighting-indoor",
+    "sortOrder": 2,
+    "isActive": true
+  },
+  {
+    "id": "lighting-outdoor",
+    "slug": "lighting-outdoor",
+    "name": "Éclairage extérieur",
+    "description": "Luminaires d'extérieur",
+    "parentId": "lighting",
+    "sortOrder": 2,
+    "isActive": true
+  },
+  {
+    "id": "pet-food",
+    "slug": "pet-food",
+    "name": "Nourriture pour animaux",
+    "description": "Nourriture et fournitures pour animaux",
+    "parentId": null,
+    "image": "/img/category/pet-food.jpg",
+    "icon": "ti-heart",
+    "sortOrder": 10,
+    "isActive": true,
+    "metaTitle": "Pet Food - Pet Supplies Online",
+    "metaDescription": "Shop pet food and supplies. Dog food, cat food and accessories."
+  },
+  {
+    "id": "pet-food-dog",
+    "slug": "pet-food-dog",
+    "name": "Nourriture chiens",
+    "description": "Nourriture et gâteries pour chiens",
+    "parentId": "pet-food",
+    "sortOrder": 1,
+    "isActive": true
+  },
+  {
+    "id": "pet-food-cat",
+    "slug": "pet-food-cat",
+    "name": "Nourriture chats",
+    "description": "Nourriture et gâteries pour chats",
+    "parentId": "pet-food",
+    "sortOrder": 2,
+    "isActive": true
+  },
+  {
+    "id": "shoes",
+    "slug": "shoes",
+    "name": "Chaussures",
+    "description": "Chaussures et articles footwear",
+    "parentId": null,
+    "image": "/img/category/shoes.jpg",
+    "icon": "ti-user",
+    "sortOrder": 11,
+    "isActive": true,
+    "metaTitle": "Shoes - Footwear Collection",
+    "metaDescription": "Shop shoes online. Sneakers, boots, sandals and more."
+  },
+  {
+    "id": "shoes-sneakers",
+    "slug": "shoes-sneakers",
+    "name": "Sneakers",
+    "description": "Sneakers et chaussures de sport",
+    "parentId": "shoes",
+    "sortOrder": 1,
+    "isActive": true
+  },
+  {
+    "id": "shoes-boots",
+    "slug": "shoes-boots",
+    "name": "Bottes",
+    "description": "Bottes et bottines",
+    "parentId": "shoes",
+    "sortOrder": 2,
+    "isActive": true
+  },
+  {
+    "id": "shoes-sandals",
+    "slug": "shoes-sandals",
+    "name": "Sandales",
+    "description": "Sandales et tongs",
+    "parentId": "shoes",
+    "sortOrder": 3,
+    "isActive": true
+  },
+  {
+    "id": "sports-equipment",
+    "slug": "sports-equipment",
+    "name": "Équipement sportif",
+    "description": "Équipement et matériel sportif",
+    "parentId": null,
+    "image": "/img/category/sports.jpg",
+    "icon": "ti-medall",
+    "sortOrder": 12,
+    "isActive": true,
+    "metaTitle": "Sports Equipment - Athletic Gear",
+    "metaDescription": "Shop sports equipment. Balls, skateboards, gym gear and more."
+  },
+  {
+    "id": "sports-ball",
+    "slug": "sports-ball",
+    "name": "Sports de balle",
+    "description": "Ballons et équipements de sports de balle",
+    "parentId": "sports-equipment",
+    "sortOrder": 1,
+    "isActive": true
+  },
+  {
+    "id": "sports-skate",
+    "slug": "sports-skate",
+    "name": "Skateboard",
+    "description": "Planches de skate et équipements",
+    "parentId": "sports-equipment",
+    "sortOrder": 2,
+    "isActive": true
+  },
+  {
+    "id": "sports-fitness",
+    "slug": "sports-fitness",
+    "name": "Fitness",
+    "description": "Équipement de fitness et salle de sport",
+    "parentId": "sports-equipment",
+    "sortOrder": 3,
+    "isActive": true
+  }
+]

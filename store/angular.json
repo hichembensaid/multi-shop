@@ -1,0 +1,133 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "cli": {
+    "packageManager": "npm",
+    "analytics": "93ec5e19-cd96-40a2-bd94-6f87f2829e0e"
+  },
+  "newProjectRoot": "projects",
+  "projects": {
+    "store": {
+      "projectType": "application",
+      "schematics": {
+        "@schematics/angular:component": {
+          "style": "scss"
+        }
+      },
+      "root": "",
+      "sourceRoot": "src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "src/main.ts",
+            "server": "src/main.server.ts",
+            "outputMode": "server",
+            "ssr": {
+              "entry": "src/server.ts"
+            },
+            "tsConfig": "tsconfig.app.json",
+            "inlineStyleLanguage": "scss",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "public"
+              }
+            ],
+            "styles": [
+              "src/styles/fonts.css",
+              "src/styles/vendor/bootstrap.min.css",
+              "src/styles/vendor/tabler-icons.min.css",
+              "src/styles/vendor/animate.css",
+              "node_modules/swiper/swiper-bundle.min.css",
+              "src/styles/themes/suha/base.css",
+              "src/styles/themes/suha/layout.css",
+              "src/styles/themes/suha/home.css",
+              "src/styles/themes/suha/catalog.css",
+              "src/styles/themes/suha/product.css",
+              "src/styles/themes/suha/cart.css",
+              "src/styles/themes/suha/checkout.css",
+              "src/styles/themes/suha/blog.css",
+              "src/styles/themes/suha/contact.css",
+              "src/styles/themes/suha/info.css",
+              "src/styles/themes/suha/legal.css",
+              "src/styles/themes/suha/showcase.css",
+              "src/styles/themes/suha/modes.css",
+              "src/styles/themes/suha/footer.css",
+              "src/styles/themes/suha/rtl.css",
+              "src/styles/themes/lart/tokens.css",
+              "src/styles/themes/lart/base.css",
+              "src/styles/themes/lart/header.css",
+              "src/styles/themes/lart/home.css",
+              "src/styles/themes/lart/product-cards.css",
+              "src/styles/themes/lart/product.css",
+              "src/styles/themes/lart/home-sections.css",
+              "src/styles/themes/lart/footer.css",
+              "src/styles/themes/lart/motion.css",
+              "src/styles.scss"
+            ]
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "1MB",
+                  "maximumError": "2MB"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "4kB",
+                  "maximumError": "8kB"
+                }
+              ],
+              "optimization": {
+                "scripts": true,
+                "styles": {
+                  "minify": true,
+                  "inlineCritical": true
+                },
+                "fonts": true
+              },
+              "sourceMap": false,
+              "namedChunks": false,
+              "extractLicenses": true,
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.development.ts"
+                }
+              ]
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "options": {
+            "proxyConfig": "proxy.conf.json"
+          },
+          "configurations": {
+            "production": {
+              "buildTarget": "store:build:production"
+            },
+            "development": {
+              "buildTarget": "store:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test"
+        }
+      }
+    }
+  }
+}

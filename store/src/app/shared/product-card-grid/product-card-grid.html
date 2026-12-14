@@ -1,0 +1,17 @@
+<div [class]="cardClass()">
+  <div class="card-body">
+    @if (product().badge) {
+      <span [class]="product().badgeClass ?? 'badge'">{{ product().badge }}</span>
+    }
+    <a class="wishlist-btn" href="#" (click)="toggleWishlist($event)" [attr.aria-label]="wishlist.has(product().id) ? 'Retirer ' + product().title + ' des favoris' : 'Ajouter ' + product().title + ' aux favoris'"><i class="ti" [class.ti-heart]="!wishlist.has(product().id)" [class.ti-heart-filled]="wishlist.has(product().id)" aria-hidden="true"></i></a>
+    <a class="product-thumbnail d-block" [routerLink]="product().url ?? '/produit'"><img class="mb-2" [src]="product().image" [alt]="product().title" loading="lazy" decoding="async">
+      @if (product().countdown; as end) {
+        <app-countdown cssClass="offer-countdown-timer d-flex align-items-center shadow-sm" [date]="end" />
+      }
+    </a>
+    <a class="product-title" [routerLink]="product().url ?? '/produit'">{{ product().title }}</a>
+    <app-price [price]="product().price" [originalPrice]="product().originalPrice" />
+    <app-product-highlight />
+    <button class="btn btn-primary btn-sm" type="button" (click)="addToCart()" [disabled]="product().available === false || product().priceCents === null" [attr.aria-label]="'Ajouter ' + product().title + ' au panier'"><i class="ti ti-plus" aria-hidden="true"></i></button>
+  </div>
+</div>

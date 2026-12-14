@@ -1,0 +1,77 @@
+/* ==========================================================================
+   L'ART DU MEUBLE — Jetons de design : couleurs, typographie, ombres et mode sombre
+   Couche de personnalisation chargée après le thème suha.
+   ========================================================================== */
+
+:root {
+  /* Surcharge des variables du thème : palette crème / bois / terre cuite */
+  --color-primary: #5a3e2b;
+  --color-primary-hover: #46301f;
+  --color-primary-soft: #f1e8dc;
+  --color-primary-text: #5a3e2b;
+  --color-primary-light: #a58468;
+  --color-primary-gradient-end: #3a2618;
+  --color-heading: #2f2118;
+  --color-text: #5c524a;
+  --color-text-strong: #3e3228;
+  --color-text-muted: #6f655c;
+  --color-background: #f8f3ec;
+  --color-background-soft: #fffdfa;
+  --color-background-warm: #f8f3ec;
+  --color-background-cream: #f3ebdf;
+  --color-surface-beige: #f1e8dc;
+  --color-info-soft: #f1e2d2;
+  --color-danger: #b4432f;
+  --color-danger-dark: #8f3322;
+  --color-success: #4a7a52;
+  --color-warning: #d5a253;
+  --color-rating-gold: #d5a253;
+
+  /* Jetons propres à la refonte */
+  --lart-surface: #fffdfa;
+  --lart-tile: #f3ece1;
+  --lart-band: #f1e9dd;
+  --lart-line: #e6dccd;
+  --lart-ink: #2f2118;
+  --lart-body: #5c524a;
+  --lart-muted: #6f655c;
+  --lart-accent: #9c5f33;
+  --lart-accent-hover: #86502a;
+  --lart-accent-text: #86502a;
+  --lart-accent-soft: #f1e2d2;
+  --lart-brass: #e3c596;
+  --lart-focus: #9c5f33;
+  --lart-header-bg: rgb(250 246 239 / 92%);
+  --lart-nav-bg: rgb(250 246 239 / 94%);
+
+  --lart-font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --lart-radius: 1rem;
+  --lart-radius-sm: 0.75rem;
+  --lart-shadow: 0 1px 2px rgb(58 38 24 / 6%), 0 10px 24px -14px rgb(58 38 24 / 22%);
+  --lart-shadow-hover: 0 2px 4px rgb(58 38 24 / 8%), 0 20px 36px -16px rgb(58 38 24 / 32%);
+  --lart-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+[theme-color="dark"] {
+  --color-primary: #a0683c;
+  --color-primary-hover: #b57647;
+  --color-text: #cfc4b6;
+  --color-text-strong: #e6dccd;
+  --color-text-muted: #b3a798;
+  --color-background-dark: #1c1916;
+  --color-info-soft: #3b2e22;
+
+  --lart-surface: #2d2a27;
+  --lart-tile: #3a352f;
+  --lart-band: #24211e;
+  --lart-line: #433b33;
+  --lart-ink: #f3ebdd;
+  --lart-body: #cfc4b6;
+  --lart-muted: #b3a798;
+  --lart-accent: #b9814f;
+  --lart-accent-hover: #c98f5b;
+  --lart-accent-text: #e3b98c;
+  --lart-accent-soft: #3b2e22;
+  --lart-focus: #e3b98c;
+  --lart-header-bg: rgb(45 42 39 / 94%);
+  --lart-nav-bg: rgb(45 42 39 / 94%);
+}

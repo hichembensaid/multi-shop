@@ -1,0 +1,46 @@
+{
+  "kind": "singleType",
+  "collectionName": "settings",
+  "info": {
+    "singularName": "setting",
+    "pluralName": "settings",
+    "displayName": "Setting",
+    "description": "Site-wide settings (shop identity, contact, address, social links)"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "siteName": { "type": "string", "required": true },
+    "tagline": { "type": "string" },
+    "logo": { "type": "string" },
+    "favicon": { "type": "string" },
+    "email": { "type": "email" },
+    "phone": { "type": "string" },
+    "phoneSecondary": { "type": "string" },
+    "whatsapp": { "type": "string" },
+    "addressLine": { "type": "string" },
+    "city": { "type": "string" },
+    "postalCode": { "type": "string" },
+    "country": { "type": "string" },
+    "openingHours": { "type": "text" },
+    "latitude": { "type": "decimal" },
+    "longitude": { "type": "decimal" },
+    "mapUrl": { "type": "string" },
+    "mapEmbedUrl": { "type": "string" },
+    "facebookUrl": { "type": "string" },
+    "instagramUrl": { "type": "string" },
+    "tiktokUrl": { "type": "string" },
+    "youtubeUrl": { "type": "string" },
+    "currency": { "type": "string", "default": "DT" },
+    "shippingInfo": { "type": "text" },
+    "metaTitle": { "type": "string" },
+    "metaDescription": { "type": "text" },
+    "copyright": { "type": "string" },
+    "siteUrl": { "type": "string" },
+    "robotsTxt": { "type": "text" },
+    "llmsTxt": { "type": "text" },
+    "sitemapExclude": { "type": "text" }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "kind": "collectionType",
+  "collectionName": "messages",
+  "info": {
+    "singularName": "message",
+    "pluralName": "messages",
+    "displayName": "Message",
+    "description": "Messages envoyes depuis le formulaire de contact"
+  },
+  "options": { "draftAndPublish": false },
+  "attributes": {
+    "name": { "type": "string", "required": true, "maxLength": 100 },
+    "email": { "type": "email", "required": true, "maxLength": 120 },
+    "topic": {
+      "type": "enumeration",
+      "enum": ["order", "account", "seller", "payment", "other"],
+      "required": true
+    },
+    "url": { "type": "string", "maxLength": 300 },
+    "message": { "type": "text", "required": true, "maxLength": 2000 },
+    "isRead": { "type": "boolean", "default": false, "required": true }
+  }
+}

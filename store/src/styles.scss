@@ -1,0 +1,18 @@
+/* Les styles du thème sont déclarés dans angular.json (ordre important). */
+app-root {
+  display: block;
+}
+
+/* Réserve la hauteur du contenu routé pour éviter que le pied de page ne saute (CLS). */
+.app-content {
+  min-height: 100vh;
+}
+
+/* Le pied de page est hors écran au chargement : on réserve sa taille et on ignore son rendu tant qu'il n'est pas visible. */
+.site-footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 720px;
+}
+.site-footer-contact-list {
+  min-height: 11rem;
+}

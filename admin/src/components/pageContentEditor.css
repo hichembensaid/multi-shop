@@ -1,0 +1,23 @@
+.page-rich-editor { border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--surface); overflow: hidden; }
+.page-rich-editor:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
+.page-rich-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 8px; border-bottom: 1px solid var(--line); background: var(--surface-alt); }
+.page-rich-toolbar button { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border: 1px solid transparent; border-radius: 5px; background: transparent; color: var(--ink-soft); }
+.page-rich-toolbar button:hover:not(:disabled), .page-rich-toolbar button[aria-pressed="true"] { color: var(--forest); background: var(--sage); border-color: var(--sand); }
+.page-rich-toolbar button:disabled { opacity: .4; }
+.page-rich-editor .page-rich-toolbar select { width: auto; min-height: 34px; padding: 4px 8px; margin-right: 4px; }
+.page-rich-link { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; padding: 12px; border-bottom: 1px solid var(--line); }
+.page-rich-link label { display: grid; flex: 1 1 180px; gap: 4px; }
+.page-rich-link .form-error { width: 100%; margin: 0; }
+.page-rich-body { min-height: 280px; max-height: 55vh; overflow-y: auto; padding: 18px 20px; color: var(--ink); font-size: 15px; font-weight: 400; line-height: 1.65; overflow-wrap: anywhere; }
+.page-rich-body > * { margin: 0 0 12px; }
+.page-rich-body > :last-child { margin-bottom: 0; }
+.page-rich-body h1 { font-size: 1.8em; }
+.page-rich-body h2 { font-size: 1.5em; }
+.page-rich-body h3 { font-size: 1.25em; }
+.page-rich-body h4, .page-rich-body h5, .page-rich-body h6 { font-size: 1.1em; }
+.page-rich-body ul, .page-rich-body ol { padding-left: 26px; }
+.page-rich-body a { color: var(--forest); text-decoration: underline; }
+.page-rich-body blockquote { padding-left: 16px; border-left: 3px solid var(--line-strong); color: var(--muted); }
+.page-rich-body pre { padding: 12px; background: var(--surface-alt); white-space: pre-wrap; }
+.page-rich-body img { display: block; max-width: 100%; height: auto; }
+.page-rich-editor.is-disabled { opacity: .65; }

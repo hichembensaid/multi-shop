@@ -1,0 +1,176 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://example.com/order.schema.json",
+  "title": "Orders",
+  "description": "Schema de validation pour les commandes",
+  "type": "object",
+  "properties": {
+    "steps": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/orderStep"
+      }
+    },
+    "orders": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/order"
+      }
+    }
+  },
+  "definitions": {
+    "orderStep": {
+      "type": "object",
+      "required": ["icon", "label", "date", "done"],
+      "properties": {
+        "icon": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "date": {
+          "type": "string"
+        },
+        "done": {
+          "type": "boolean"
+        }
+      }
+    },
+    "order": {
+      "type": "object",
+      "required": ["id", "createdAt", "customer", "shipping", "items", "subtotalCents", "totalCents", "paymentMethod", "status"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "customer": {
+          "$ref": "#/definitions/customer"
+        },
+        "shipping": {
+          "$ref": "#/definitions/shipping"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/orderItem"
+          }
+        },
+        "subtotalCents": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "totalCents": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "paymentMethod": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "confirmed", "processing", "shipped", "delivered", "cancelled"]
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "statusHistory": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/statusHistoryEntry"
+          }
+        }
+      }
+    },
+    "customer": {
+      "type": "object",
+      "required": ["fullName", "email", "phone", "shippingAddress"],
+      "properties": {
+        "fullName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "email": {
+          "type": "string",
+          "format": "email"
+        },
+        "phone": {
+          "type": "string"
+        },
+        "shippingAddress": {
+          "type": "string"
+        },
+        "comment": {
+          "type": "string"
+        }
+      }
+    },
+    "shipping": {
+      "type": "object",
+      "required": ["method", "amountCents"],
+      "properties": {
+        "method": {
+          "type": "string"
+        },
+        "amountCents": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "orderItem": {
+      "type": "object",
+      "required": ["id", "name", "quantity", "priceCents"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "quantity": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "priceCents": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "image": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      }
+    },
+    "statusHistoryEntry": {
+      "type": "object",
+      "required": ["from", "status", "at"],
+      "properties": {
+        "from": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "by": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

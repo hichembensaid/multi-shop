@@ -1,0 +1,13 @@
+{
+  "collectionName": "components_shared_buttons",
+  "info": { "displayName": "Button", "description": "Button label and internal or HTTP(S) destination" },
+  "attributes": {
+    "label": { "type": "string", "required": true, "minLength": 1, "maxLength": 80, "regex": "\\S" },
+    "link": {
+      "type": "string",
+      "required": true,
+      "maxLength": 2048,
+      "regex": "^(?:/(?!/)[^\\s\\\\]*|https?://[a-zA-Z0-9](?:[a-zA-Z0-9.-]*[a-zA-Z0-9])?(?::[0-9]+)?(?:[/?#][^\\s\\\\]*)?)$"
+    }
+  }
+}

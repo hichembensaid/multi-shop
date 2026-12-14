@@ -1,0 +1,109 @@
+/* ==========================================================================
+   Aide (FAQ) et page À propos
+   ========================================================================== */
+
+/* ---------- FAQ ---------- */
+.support-wrapper .faq-heading {
+  background: var(--color-primary);
+  background: -webkit-gradient(linear, left top, right top, from(var(--color-primary)), to(var(--color-success)));
+  background: linear-gradient(to right, var(--color-primary), var(--color-success));
+  -webkit-text-fill-color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  line-height: 1.5;
+}
+
+/* ---------- Accordion ---------- */
+.accordian-card {
+  position: relative;
+  z-index: 1;
+}
+.accordian-card .card-body {
+  padding: 1.25rem;
+}
+.accordian-card p {
+  padding-left: 2.35rem;
+}
+.accordian-card p:last-child {
+  margin-bottom: 0;
+}
+.accordian-card .accordian-header.collapse {
+  display: block;
+}
+.accordian-card .accordian-header button {
+  color: var(--color-primary);
+  text-align: left;
+  padding-left: 0;
+  padding-right: 0;
+  font-size: 1rem;
+}
+.accordian-card .accordian-header button span {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 0.5rem;
+}
+.accordian-card .accordian-header button span i {
+  width: 1.875rem;
+  height: 1.875rem;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  display: inline-block;
+  text-align: center;
+  line-height: 1.875rem;
+  color: var(--color-white);
+  font-size: 1rem;
+}
+.accordian-card .accordian-header button > i {
+  color: var(--color-text);
+  -webkit-transform: rotate(-180deg);
+          transform: rotate(-180deg);
+}
+.accordian-card .accordian-header button:hover {
+  color: var(--color-primary);
+}
+.accordian-card .accordian-header button.collapsed > span {
+  color: var(--color-heading);
+}
+.accordian-card .accordian-header button.collapsed > i {
+  -webkit-transform: rotate(0);
+          transform: rotate(0);
+}
+
+/* ---------- Mode sombre ---------- */
+[theme-color=dark] .accordian-card .accordian-header button {
+  color: var(--color-warning);
+}
+[theme-color=dark] .accordian-card .accordian-header button.collapsed > span {
+  color: var(--color-white);
+}
+
+/* ---------- Responsive ---------- */
+@media (min-width: 992px) {
+
+  .page-support .support-wrapper {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 1rem;
+  }
+
+  .page-support .support-wrapper > .card {
+    grid-column: 1 / -1;
+    margin-bottom: 0;
+  }
+
+  .page-support .accordian-area-wrapper {
+    min-width: 0;
+    margin-top: 0 !important;
+  }
+
+  .page-about-us .about-content-wrap > img:first-child {
+    display: block;
+    width: min(100%, 360px);
+    margin-inline: auto;
+  }
+}
