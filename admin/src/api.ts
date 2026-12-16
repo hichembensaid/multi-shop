@@ -142,7 +142,7 @@ export async function getEntries(resource: ResourceKey) {
   return result.data;
 }
 
-export async function uploadImages(files: File[], folder?: 'category' | 'product' | 'blog' | 'setting'): Promise<string[]> {
+export async function uploadImages(files: File[], folder?: 'category' | 'product' | 'blog' | 'setting' | 'home'): Promise<string[]> {
   const body = new FormData();
   for (const file of files) body.append('files', file);
   const uploaded = await request<{ url: string }[]>(folder ? `/upload?mediaFolder=${folder}` : '/upload', { method: 'POST', body });
@@ -204,7 +204,7 @@ export function publishHome() {
 export async function uploadHomeImage(file: File): Promise<HomeMedia> {
   const body = new FormData();
   body.append('files', file);
-  const uploaded = await request<HomeMedia[]>('/upload', { method: 'POST', body });
+  const uploaded = await request<HomeMedia[]>('/upload?mediaFolder=home', { method: 'POST', body });
   const image = Array.isArray(uploaded) ? uploaded[0] : undefined;
   if (!Array.isArray(uploaded) || uploaded.length !== 1 || !image || !Number.isInteger(image.id) || image.id < 1
     || !image.url || !Number.isInteger(image.width) || image.width < 1 || !Number.isInteger(image.height) || image.height < 1)

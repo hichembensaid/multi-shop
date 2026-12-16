@@ -261,6 +261,25 @@ Utiliser `[]` pour vider une sélection ; omettre un champ pour le conserver.
 natifs des médias créés. Ne pas supprimer une image encore utilisée par une
 version publiée de Home.
 
+#### Uploads par section et médiathèque
+
+Le provider local range physiquement chaque média dans un sous-dossier de
+`public/uploads/` (`product/`, `blog/`, `category/`, `setting/`, `home/`) selon le
+paramètre `?mediaFolder=` ajouté par le back-office (`admin/src/api.ts`).
+Le service upload enregistre aussi le dossier correspondant dans la
+médiathèque Strapi (tables `upload_folders` / `files_folder_lnk`), donc les
+dossiers et leurs fichiers apparaissent dans l'onglet Médias de l'admin.
+Si des fichiers existent déjà sur disque sans être enregistrés en base
+(reprise de données, imports manuels), exécuter depuis `strapi` :
+
+```powershell
+node .\scripts\register-uploads-library.cjs
+```
+
+Le script est idempotent : il crée les dossiers manquants, enregistre les
+fichiers absents de la base et supprime les lignes dont le fichier a disparu
+(les déclinaisons `thumbnail_`, `small_`, `medium_`, `large_` sont ignorées).
+
 Au bootstrap, les rôles non publics possédant déjà la permission de mise à
 jour des paramètres ou des produits reçoivent les trois permissions Home
 (`manageFind`, `manageUpdate`, `publish`) et les permissions upload

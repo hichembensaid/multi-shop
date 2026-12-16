@@ -1,23 +1,113 @@
 import type { Core } from '@strapi/strapi';
 import type localProvider from '@strapi/provider-upload-local';
-import { mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { optimizeImage } from './image-optimize';
 import { deleteVariants, isVariantName, writeVariants } from './image-variants';
 
-
-
 type LocalProvider = ReturnType<typeof localProvider.init>;
 type UploadFile = Parameters<LocalProvider['upload']>[0];
+type CommerceFolder = 'category' | 'product' | 'blog' | 'setting' | 'home';
+const COMMERCE_FOLDERS: readonly CommerceFolder[] = ['category', 'product', 'blog', 'setting', 'home'];
 
+// Ajoute l'optimisation d'image et les variantes produit aux uploads, et rattache
+// les fichiers envoyés avec ?mediaFolder=<dossier> au dossier correspondant de la
+// médiathèque. L'écriture physique dans uploads/<dossier>/ est gérée de façon
+// générique par media-library-folders.ts (aucun préfixage de hash ici).
 export async function configureCommerceUploads(strapi: Core.Strapi) {
   if (strapi.config.get('plugin::upload.provider') !== 'local') {
     throw new Error('Commerce upload directories require the local upload provider.');
   }
-  await mkdir(path.join(strapi.dirs.static.public, 'uploads', 'category'), { recursive: true });
-  await mkdir(path.join(strapi.dirs.static.public, 'uploads', 'product'), { recursive: true });
-  await mkdir(path.join(strapi.dirs.static.public, 'uploads', 'blog'), { recursive: true });
-  await mkdir(path.join(strapi.dirs.static.public, 'uploads', 'setting'), { recursive: true });
+
+  function requestedFolder(): CommerceFolder | undefined {
+    const folder = strapi.requestContext.get()?.query.mediaFolder as CommerceFolder | undefined;
+    return folder !== undefined && COMMERCE_FOLDERS.includes(folder) ? folder : undefined;
+  }
+
+  function fileFolder(file: UploadFile): CommerceFolder | undefined {
+    const match = /^\/uploads\/([a-z]+)\//.exec(file.url ?? '');
+    const name = match?.[1] as CommerceFolder | undefined;
+    return name && COMMERCE_FOLDERS.includes(name) ? name : undefined;
+  }
+
+  async function ensureVariants(file: UploadFile, folder?: string) {
+    // Le hash peut porter le préfixe du sous-dossier (routage générique) :
+    // les variantes sont écrites dans ce sous-dossier, à côté du fichier.
+    const dir = path.posix.dirname(file.hash ?? '');
+    const name = `${path.posix.basename(file.hash ?? '')}${file.ext ?? ''}`;
+    const sub = dir && dir !== '.' ? dir : folder;
+    if (sub !== 'product' || !file.buffer || !file.mime?.startsWith('image/') || isVariantName(name)) return;
+    try {
+      await writeVariants(file.buffer, path.join(strapi.dirs.static.public, 'uploads', sub), name);
+    } catch (error) {
+      strapi.log.warn(`Variantes small/large ignorées : ${(error as Error).message}`);
+    }
+  }
+
+  // 1) Rattacher les uploads ?mediaFolder= au dossier de la médiathèque pour
+  // qu'ils soient visibles dans l'admin (le routage disque est générique).
+  const FOLDER_UID = 'plugin::upload.folder';
+  async function ensureUploadFolder(name: string): Promise<number | undefined> {
+    const existing = await strapi.db.query(FOLDER_UID).findOne({ where: { name } });
+    if (existing) return existing.id as number;
+    const folders = await strapi.db.query(FOLDER_UID).findMany({ populate: { parent: true } });
+    const rootFolder = folders.find((folder) => !folder.parent);
+    const created = await strapi.plugin('upload').service('folder').create({ name, parent: rootFolder?.id });
+    return created?.id as number | undefined;
+  }
+
+  const uploadService = strapi.plugin('upload').service('upload') as {
+    upload: (payload: { data: Record<string, any>; files: unknown }, opts?: unknown) => Promise<unknown>;
+  };
+  const originalServiceUpload = uploadService.upload.bind(uploadService);
+  uploadService.upload = async (payload, opts) => {
+    const folder = requestedFolder();
+    if (folder && payload?.data) {
+      const folderId = await ensureUploadFolder(folder);
+      if (folderId) {
+        // En envoi multi-fichiers, fileInfo est un TABLEAU (une entrée par
+        // fichier) : le propager en objet ne garderait le dossier que sur le
+        // premier fichier, les autres partiraient à la racine.
+        const withFolder = (info: unknown) => ({ ...((info ?? {}) as object), folder: folderId });
+        const info = payload.data.fileInfo;
+        payload = {
+          ...payload,
+          data: {
+            ...payload.data,
+            fileInfo: Array.isArray(info) ? info.map(withFolder) : withFolder(info),
+          },
+        };
+      }
+    }
+    return originalServiceUpload(payload, opts);
+  };
+
+  // 2) Les formats responsives générés par le plugin (thumbnail_/medium_) ne
+  // portent pas de folder : sans ça ils seraient écrits à la racine uploads/
+  // même quand l'original est dans un sous-dossier. On propage le folder de
+  // l'original sur les fichiers générés.
+  const imageService = strapi.plugin('upload').service('image-manipulation') as {
+    generateThumbnail: (file: any) => Promise<any>;
+    generateResponsiveFormats: (file: any) => Promise<{ file?: any }[] | null>;
+  };
+  const originalGenerateThumbnail = imageService.generateThumbnail.bind(imageService);
+  imageService.generateThumbnail = async (file) => {
+    const thumbnail = await originalGenerateThumbnail(file);
+    if (thumbnail && file?.folder !== undefined) thumbnail.folder = file.folder;
+    return thumbnail;
+  };
+  const originalGenerateResponsiveFormats = imageService.generateResponsiveFormats.bind(imageService);
+  imageService.generateResponsiveFormats = async (file) => {
+    const formats = await originalGenerateResponsiveFormats(file);
+    if (Array.isArray(formats) && file?.folder !== undefined) {
+      for (const format of formats) {
+        if (format?.file) format.file.folder = file.folder;
+      }
+    }
+    return formats;
+  };
+
+  // 3) Optimisation + variantes produit (les variantes sont écrites à côté du
+  // fichier, donc dans le même sous-dossier que lui, quel qu'il soit).
   const provider: LocalProvider = strapi.plugin('upload').provider;
   const original = {
     upload: provider.upload.bind(provider),
@@ -26,55 +116,17 @@ export async function configureCommerceUploads(strapi: Core.Strapi) {
     replaceStream: provider.replaceStream.bind(provider),
     delete: provider.delete.bind(provider),
   };
-  function fileFolder(file: UploadFile) {
-    if (file.url?.startsWith('/uploads/category/')) return 'category';
-    if (file.url?.startsWith('/uploads/product/')) return 'product';
-    if (file.url?.startsWith('/uploads/blog/')) return 'blog';
-    if (file.url?.startsWith('/uploads/setting/')) return 'setting';
-    return undefined;
-  }
-  function requestedFolder() {
-    const folder = strapi.requestContext.get()?.query.mediaFolder;
-    return folder === 'category' || folder === 'product' || folder === 'blog' || folder === 'setting' ? folder : undefined;
-  }
-
-  function localFile(file: UploadFile, folder?: 'category' | 'product' | 'blog' | 'setting'): UploadFile {
-    if (!folder) return file;
-    const filename = `${file.hash}${file.ext ?? ''}`;
-    if (!filename || path.basename(filename) !== filename || filename.includes('\\')
-      || filename.includes('/') || filename === '.' || filename === '..') {
-      throw new Error('Invalid commerce upload filename.');
-    }
-    return { ...file, hash: `${folder}/${file.hash}` };
-  }
-
-  const productDir = path.join(strapi.dirs.static.public, 'uploads', 'product');
-  async function ensureVariants(file: UploadFile, folder?: string) {
-    const name = `${file.hash.replace(/^product\//, '')}${file.ext ?? ''}`;
-    if (folder !== 'product' || !file.buffer || !file.mime?.startsWith('image/') || isVariantName(name)) return;
-    try {
-      await writeVariants(file.buffer, productDir, name);
-    } catch (error) {
-      strapi.log.warn(`Variantes small/large ignorées : ${(error as Error).message}`);
-    }
-  }
 
   async function upload(file: UploadFile, method: 'upload' | 'uploadStream') {
     await optimizeImage(file);
-    const folder = requestedFolder();
-    const target = localFile(file, folder);
-    await original[file.buffer ? 'upload' : method](target);
-    file.url = target.url;
-    await ensureVariants(file, folder);
+    await original[file.buffer ? 'upload' : method](file);
+    await ensureVariants(file, fileFolder(file));
   }
 
   async function replace(file: UploadFile, oldFile: UploadFile, method: 'replace' | 'replaceStream') {
     await optimizeImage(file);
-    const folder = requestedFolder() ?? fileFolder(oldFile);
-    const target = localFile(file, folder);
-    await original[file.buffer ? 'replace' : method](target, localFile(oldFile, fileFolder(oldFile)));
-    file.url = target.url;
-    await ensureVariants(file, folder);
+    await original[file.buffer ? 'replace' : method](file, oldFile);
+    await ensureVariants(file, fileFolder(file) ?? fileFolder(oldFile));
   }
 
   provider.upload = (file) => upload(file, 'upload');
@@ -82,9 +134,29 @@ export async function configureCommerceUploads(strapi: Core.Strapi) {
   provider.replace = (file, oldFile) => replace(file, oldFile, 'replace');
   provider.replaceStream = (file, oldFile) => replace(file, oldFile, 'replaceStream');
   provider.delete = async (file) => {
-    const folder = fileFolder(file);
-    await original.delete(localFile(file, folder));
-    const name = `${file.hash}${file.ext ?? ''}`;
-    if (folder === 'product' && !isVariantName(name)) await deleteVariants(productDir, name);
+    // Le hash en base est nu ; c'est l'URL qui porte le sous-dossier. On
+    // reconstruit le hash préfixé pour que le provider local supprime le bon
+    // fichier (sinon il cherche à la racine uploads/ et ne trouve rien).
+    const sub = (file.url ?? '').startsWith('/uploads/')
+      ? path.posix.dirname(file.url.slice('/uploads/'.length))
+      : '.';
+    // Le wrapper media-library peut déjà avoir préfixé le hash : ne pas
+    // préfixer deux fois (sinon le provider cherche uploads/x/x/... et ne
+    // trouve rien).
+    const alreadyPrefixed = (file.hash ?? '').includes('/');
+    const target = (sub && sub !== '.' && !alreadyPrefixed)
+      ? { ...file, hash: `${sub}/${file.hash}` }
+      : file;
+    const res = await original.delete(target);
+    // L'ext en base peut être périmé (conversion webp) : le nom réel est celui
+    // de l'URL.
+    const name = file.url?.startsWith('/uploads/')
+      ? path.posix.basename(file.url)
+      : `${path.posix.basename(file.hash ?? '')}${file.ext ?? ''}`;
+    const folder = (sub !== '.' ? sub : '').split('/')[0];
+    if ((COMMERCE_FOLDERS.includes(folder as CommerceFolder) ? folder : fileFolder(file)) === 'product'
+      && !isVariantName(name)) {
+      await deleteVariants(path.join(strapi.dirs.static.public, 'uploads', sub !== '.' ? sub : 'product'), name);
+    }
   };
 }

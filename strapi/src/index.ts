@@ -3,6 +3,7 @@ import fs from 'fs';
 import path from 'path';
 import { watchSitemapChanges } from './utils/sitemap-cache';
 import { configureCommerceUploads } from './utils/commerce-uploads';
+import { configureMediaLibraryFolders } from './utils/media-library-folders';
 import { restoreMissingDrafts } from './utils/restore-missing-drafts';
 import { backfillOrderHistory } from './utils/order-history';
 import { migrateStorefrontCatalog } from './utils/migrate-storefront-catalog';
@@ -509,6 +510,7 @@ export default {
   async bootstrap({ strapi }: { strapi: Core.Strapi }) {
     watchSitemapChanges(strapi);
     await configureCommerceUploads(strapi);
+    await configureMediaLibraryFolders(strapi);
     await restoreMissingDrafts(strapi);
     await importInitialDataOnce(strapi);
     await importBlogDataOnce(strapi);
