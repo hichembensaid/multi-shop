@@ -11,6 +11,7 @@ import { migrateShopBrand } from './utils/migrate-shop-brand';
 import { SHOP_NAME } from './utils/shop-brand';
 import { pageContentToBlocks } from './utils/page-content';
 import { prepareMessagePermissions } from './utils/message-permissions';
+import { prepareBookingPermissions } from './utils/booking-permissions';
 import { prepareHomePermissions } from './utils/home-management';
 import { backfillMissingOriginalPrices, normalizeImportedPricing } from './utils/import-product-pricing';
 import { assignOrphansToShop, assignOrphansToTenant, ensureDefaultShop, getDefaultShop, shopFilter } from './utils/shop-context';
@@ -533,6 +534,7 @@ export default {
     await migrateShopBrand(strapi);
     await backfillOrderHistory(strapi);
     await prepareMessagePermissions(strapi);
+    await prepareBookingPermissions(strapi);
     await prepareHomePermissions(strapi);
     await prepareRoles(strapi);
   },

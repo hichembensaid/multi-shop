@@ -45,6 +45,9 @@
         @if (site.blogEnabled()) {
           <li><a routerLink="/blog" (click)="close()"><i class="ti ti-news" aria-hidden="true"></i>Blog</a></li>
         }
+        @if (site.reservationEnabled()) {
+          <li><a routerLink="/reservation" (click)="close()"><i class="ti ti-calendar-event" aria-hidden="true"></i>Réservation</a></li>
+        }
         @for (page of pages; track page.slug) {
           @if (pageLinks.isVisible('/' + page.slug)) {
             <li><a [routerLink]="'/' + page.slug" (click)="close()"><i class="ti ti-file-text" aria-hidden="true"></i>{{ page.title }}</a></li>

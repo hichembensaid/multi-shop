@@ -33,6 +33,16 @@
               {
                 "glob": "**/*",
                 "input": "public"
+              },
+              {
+                "glob": "[!_]*/styles/*.css",
+                "input": "src/app/sites",
+                "output": "/sites"
+              },
+              {
+                "glob": "*.css",
+                "input": "src/app/sites/_core/styles",
+                "output": "/sites/_shared"
               }
             ],
             "styles": [

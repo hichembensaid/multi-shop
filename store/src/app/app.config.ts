@@ -5,7 +5,7 @@ import { provideRouter, TitleStrategy, withInMemoryScrolling } from '@angular/ro
 import { routes } from './app.routes';
 import { SiteTitleStrategy } from './core/site-seo.service';
 import { tenantInterceptor } from './core/tenant.interceptor';
-import { SiteService } from './sites/site.service';
+import { SiteService } from './sites/_core/site.service';
 
 export const appConfig: ApplicationConfig = {
   providers: [

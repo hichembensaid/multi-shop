@@ -91,6 +91,43 @@ export async function readMessage(documentId: string) {
   return updated.data;
 }
 
+export type BookingStatus = 'pending' | 'confirmed' | 'rejected' | 'cancelled';
+export type Booking = {
+  id: number; documentId: string; lastName: string; firstName: string; phone: string; email: string | null;
+  reason: string | null; date: string; startTime: string; endTime: string; status: BookingStatus; editState?: 'initial' | 'edited' | null; createdAt: string;
+};
+export type BookingSchedule = { weekday: number; startTime: string; endTime: string; capacity: number };
+export type BookingConfig = {
+  enabled: boolean; slotDuration: number; autoConfirm: boolean; timezone: string; maxAdvanceDays: number;
+  schedules: BookingSchedule[];
+};
+export type BookingSlot = {
+  startTime: string; endTime: string; capacity: number; booked: number; pending: number; available: boolean;
+  reason: 'closed' | 'past' | 'too_far' | 'full' | null; bookings: Booking[];
+};
+export type BookingDay = { date: string; status: string; availableSlots: number; slots: BookingSlot[] };
+
+export function getBookings(page: number, status: BookingStatus | '') {
+  const params = new URLSearchParams({ 'pagination[page]': String(page), 'pagination[pageSize]': '10' });
+  if (status) params.set('filters[status][$eq]', status);
+  return request<{ data: Booking[]; meta: { pagination: Pagination } }>(`/bookings?${params}`);
+}
+export async function changeBookingStatus(documentId: string, action: 'confirm' | 'reject' | 'cancel') {
+  return (await request<{ data: Booking }>(`/bookings/${encodeURIComponent(documentId)}/${action}`, { method: 'PUT' })).data;
+}
+export async function updateBooking(documentId: string, data: { date: string; startTime: string; status: BookingStatus }) {
+  return (await request<{ data: Booking }>(`/bookings/${encodeURIComponent(documentId)}`, { method: 'PUT', body: JSON.stringify({ data }) })).data;
+}
+export async function getBookingConfig() {
+  return (await request<{ data: BookingConfig }>('/bookings/config')).data;
+}
+export async function saveBookingConfig(config: BookingConfig) {
+  return (await request<{ data: BookingConfig }>('/bookings/config', { method: 'PUT', body: JSON.stringify({ data: config }) })).data;
+}
+export async function getBookingSlots(from: string, to: string) {
+  return (await request<{ data: { days: BookingDay[] } }>(`/bookings/slots?${new URLSearchParams({ from, to })}`)).data.days;
+}
+
 export function getToken() { return accessToken; }
 export function clearToken() { accessToken = null; }
 

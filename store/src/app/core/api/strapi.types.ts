@@ -131,4 +131,5 @@ export interface StrapiSetting extends StrapiEntity {
   metaDescription?: string | null;
   moduleBlog?: boolean | null;
   moduleCatalog?: boolean | null;
+  moduleReservation?: boolean | null;
 }

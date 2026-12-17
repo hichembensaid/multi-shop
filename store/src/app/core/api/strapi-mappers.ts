@@ -41,6 +41,7 @@ export interface SiteSettings {
   metaDescription: string;
   blogEnabled: boolean;
   catalogEnabled: boolean;
+  reservationEnabled: boolean;
 }
 
 /** Les médias Strapi sont des chemins (`/uploads/...`) : on n'accepte que chemin relatif ou http(s). */
@@ -241,5 +242,6 @@ export function mapSettings(entry: StrapiSetting, origin = ''): SiteSettings {
     metaDescription: entry.metaDescription ?? '',
     blogEnabled: entry.moduleBlog !== false,
     catalogEnabled: entry.moduleCatalog !== false,
+    reservationEnabled: entry.moduleReservation === true,
   };
 }

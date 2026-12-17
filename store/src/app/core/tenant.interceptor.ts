@@ -1,7 +1,7 @@
 import { HttpInterceptorFn } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { environment } from '../../environments/environment';
-import { SiteService } from '../sites/site.service';
+import { SiteService } from '../sites/_core/site.service';
 
 const API_PREFIXES = ['/api/', environment.apiUrl.replace(/\/api$/, '') + '/api/'];
 

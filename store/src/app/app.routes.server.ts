@@ -6,6 +6,7 @@ export const serverRoutes: ServerRoute[] = [
   { path: 'commande', renderMode: RenderMode.Client },
   { path: 'commande-confirmee', renderMode: RenderMode.Client },
   { path: 'favoris', renderMode: RenderMode.Client },
+  { path: 'reservation', renderMode: RenderMode.Client },
   { path: 'hors-ligne', renderMode: RenderMode.Client },
   // Tout le reste (accueil, boutique, produits, blog, pages) : SSR à chaque requête.
   { path: '**', renderMode: RenderMode.Server },

@@ -1,0 +1,77 @@
+{
+  "tenant": "__ID__",
+  "shop": { "name": "__NAME__", "subdomain": "__ID__", "domain": "__DOMAIN__" },
+  "owner": { "username": "__ID__", "email": "contact@__DOMAIN__" },
+  "settings": {
+    "siteName": "__NAME__",
+    "tagline": "__TAGLINE__",
+    "email": "contact@__DOMAIN__",
+    "phone": "+216 00 000 000",
+    "addressLine": "Adresse à renseigner",
+    "city": "Tunis",
+    "postalCode": "1000",
+    "country": "Tunisie",
+    "openingHours": "Lun-Sam : 9h - 18h",
+    "currency": "DT",
+    "shippingInfo": "Livraison partout en Tunisie.",
+    "metaTitle": "__NAME__",
+    "metaDescription": "__TAGLINE__",
+    "copyright": "© __NAME__",
+    "siteUrl": "https://__DOMAIN__",
+    "logo": "images/logo.svg",
+    "favicon": "images/favicon.svg"
+  },
+  "categories": [
+    { "slug": "__ID__-categorie", "name": "__CATEGORY_NAME__" }
+  ],
+  "blogCategories": [
+    { "slug": "__ID__-conseils", "name": "Conseils" }
+  ],
+  "products": [
+    { "slug": "__ID__-produit-1", "title": "Produit 1", "priceCents": 10000, "description": "Description du produit 1.", "categories": ["__ID__-categorie"] }
+  ],
+  "blogs": [
+    { "slug": "__ID__-article-1", "title": "Article 1", "excerpt": "Résumé de l'article 1.", "category": "__ID__-conseils" }
+  ],
+  "pages": [
+    { "slug": "a-propos", "title": "À propos", "sections": [{ "heading": "Notre histoire", "text": "Présentation de __NAME__." }] },
+    { "slug": "aide", "title": "Aide et FAQ", "sections": [{ "heading": "Comment commander ?", "text": "Ajoutez les produits au panier puis validez la commande." }] },
+    { "slug": "cgv", "title": "Conditions générales de vente", "sections": [{ "heading": "1. Vendeur", "text": "__NAME__, Tunisie." }] },
+    { "slug": "garantie", "title": "Garantie", "sections": [{ "heading": "Garantie", "text": "Conditions de garantie de __NAME__." }] },
+    { "slug": "livraison-retours", "title": "Livraison et retours", "sections": [{ "heading": "Livraison", "text": "Livraison partout en Tunisie." }] },
+    { "slug": "mentions-legales", "title": "Mentions légales", "sections": [{ "heading": "Éditeur", "text": "__NAME__, Tunisie." }] },
+    { "slug": "confidentialite", "title": "Politique de confidentialité", "sections": [{ "heading": "Données collectées", "text": "Vos données servent uniquement au traitement des commandes." }] }
+  ],
+  "home": {
+    "popularTerms": [{ "label": "Nouveautés", "link": "/boutique" }],
+    "homeIntro": {
+      "eyebrow": "__NAME__",
+      "title": "__TAGLINE__",
+      "description": "Découvrez notre sélection.",
+      "primaryButton": { "label": "Voir la boutique", "link": "/boutique" },
+      "secondaryButton": { "label": "Nous contacter", "link": "/contact" }
+    },
+    "heroSlides": [
+      { "tone": "sand", "eyebrow": "Nouveautés", "title": "Notre sélection", "text": "À découvrir dès maintenant.",
+        "button": { "label": "Découvrir", "link": "/boutique" }, "image": "images/hero.webp", "alt": "__NAME__", "priority": true }
+    ],
+    "reassuranceItems": [
+      { "icon": "ti-truck-delivery", "title": "Livraison", "text": "Partout en Tunisie." },
+      { "icon": "ti-shield-check", "title": "Qualité garantie", "text": "Produits contrôlés." },
+      { "icon": "ti-headset", "title": "Service client", "text": "Réponse sous 24 heures." }
+    ],
+    "banner": {
+      "eyebrow": "__NAME__",
+      "title": "Notre sélection",
+      "description": "À découvrir dans la boutique.",
+      "button": { "label": "Voir la collection", "link": "/boutique" },
+      "image": "images/banner.webp",
+      "alt": ""
+    },
+    "categories": ["__ID__-categorie"],
+    "flashProducts": "all",
+    "popularProducts": "all",
+    "bestSellers": "all",
+    "featuredProducts": "all"
+  }
+}

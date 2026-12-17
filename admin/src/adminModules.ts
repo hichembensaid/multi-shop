@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react';
-import { LayoutDashboard, PackageOpen, Shapes, ClipboardList, Newspaper, Tags, FileText, Mail, House, Search, Store, Users as Users2, Settings as SettingsIcon } from 'lucide-react';
+import { LayoutDashboard, CalendarDays, PackageOpen, Shapes, ClipboardList, Newspaper, Tags, FileText, Mail, House, Search, Store, Users as Users2, Settings as SettingsIcon } from 'lucide-react';
 import Dashboard from './pages/Dashboard';
 import Products from './pages/Products';
 import Categories from './pages/Categories';
@@ -10,11 +10,12 @@ import Pages from './pages/Pages';
 import SettingsPage from './pages/Settings';
 import SeoPage from './pages/Seo';
 import Messages from './pages/Messages';
+import Bookings from './pages/Bookings';
 import HomePage from './pages/Home';
 import Shops from './pages/Shops';
 import Users from './pages/Users';
 
-export type AdminModuleKey = 'shops' | 'users' | 'overview' | 'products' | 'categories' | 'orders' | 'messages' | 'blogs' | 'blog-categories' | 'pages' | 'home' | 'seo' | 'settings';
+export type AdminModuleKey = 'shops' | 'users' | 'overview' | 'products' | 'categories' | 'orders' | 'messages' | 'bookings' | 'blogs' | 'blog-categories' | 'pages' | 'home' | 'seo' | 'settings';
 
 export type AdminGroupKey = 'general' | 'catalog' | 'sales' | 'content' | 'config' | 'admin';
 
@@ -31,7 +32,7 @@ export type AdminModule = {
   key: AdminModuleKey;
   adminOnly?: boolean;
   group: AdminGroupKey;
-  path: '/shops' | '/users' | '/' | '/products' | '/categories' | '/orders' | '/messages' | '/blogs' | '/blog-categories' | '/pages' | '/home' | '/seo' | '/settings';
+  path: '/shops' | '/users' | '/' | '/products' | '/categories' | '/orders' | '/messages' | '/bookings' | '/blogs' | '/blog-categories' | '/pages' | '/home' | '/seo' | '/settings';
   label: string;
   icon: typeof LayoutDashboard;
   Component: ComponentType;
@@ -43,6 +44,7 @@ export const adminModules: AdminModule[] = [
   { key: 'categories', group: 'catalog', path: '/categories', label: 'Catégories', icon: Shapes, Component: Categories },
   { key: 'orders', group: 'sales', path: '/orders', label: 'Commandes', icon: ClipboardList, Component: Orders },
   { key: 'messages', group: 'sales', path: '/messages', label: 'Messages', icon: Mail, Component: Messages },
+  { key: 'bookings', group: 'sales', path: '/bookings', label: 'Réservations', icon: CalendarDays, Component: Bookings },
   { key: 'blogs', group: 'content', path: '/blogs', label: 'Blog', icon: Newspaper, Component: Blogs },
   { key: 'blog-categories', group: 'content', path: '/blog-categories', label: 'Catégories blog', icon: Tags, Component: BlogCategories },
   { key: 'pages', group: 'content', path: '/pages', label: 'Pages', icon: FileText, Component: Pages },

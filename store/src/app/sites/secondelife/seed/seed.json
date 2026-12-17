@@ -1,0 +1,105 @@
+{
+  "tenant": "secondelife",
+  "shop": { "name": "Seconde Life", "subdomain": "secondelife", "domain": "secondelife.tn" },
+  "owner": { "username": "secondelife", "email": "secondelife@example.com" },
+  "settings": {
+    "siteName": "Seconde Life",
+    "tagline": "Le meuble de seconde main restauré",
+    "email": "secondelife@example.com",
+    "phone": "+216 70 000 000",
+    "addressLine": "1 rue du Réemploi",
+    "city": "Tunis",
+    "postalCode": "1000",
+    "country": "Tunisie",
+    "openingHours": "Lun-Sam : 9h - 18h",
+    "currency": "DT",
+    "shippingInfo": "Livraison partout en Tunisie.",
+    "metaTitle": "Seconde Life",
+    "metaDescription": "Meubles de seconde main restaurés.",
+    "copyright": "© Seconde Life",
+    "siteUrl": "https://secondelife.tn",
+    "logo": "images/logo.svg",
+    "favicon": "images/favicon.svg"
+  },
+  "categories": [
+    { "slug": "secondelife-mobilier", "name": "Mobilier" }
+  ],
+  "blogCategories": [
+    { "slug": "secondelife-conseils", "name": "Conseils" }
+  ],
+  "products": [
+    { "slug": "secondelife-fauteuil-vintage", "title": "Fauteuil vintage restauré", "priceCents": 29000, "description": "Fauteuil des années 70 entièrement restauré.", "categories": ["secondelife-mobilier"] },
+    { "slug": "secondelife-table-basse-bois", "title": "Table basse en bois massif", "priceCents": 18000, "description": "Table basse en bois massif récupéré et poncé à la main.", "categories": ["secondelife-mobilier"] },
+    { "slug": "secondelife-lampe-industrielle", "title": "Lampe industrielle", "priceCents": 9500, "description": "Lampe d’atelier industrielle remise à neuf.", "categories": ["secondelife-mobilier"] }
+  ],
+  "blogs": [
+    { "slug": "secondelife-pourquoi-seconde-main", "title": "Pourquoi choisir le meuble de seconde main", "excerpt": "Économie, durabilité et caractère : les avantages du réemploi.", "category": "secondelife-conseils" },
+    { "slug": "secondelife-restaurer-un-fauteuil", "title": "Comment restaurer un fauteuil vintage", "excerpt": "Les étapes clés pour redonner vie à un vieux fauteuil.", "category": "secondelife-conseils" }
+  ],
+  "pages": [
+    { "slug": "a-propos", "title": "À propos", "sections": [
+      { "heading": "Notre histoire", "text": "Seconde Life restaure et revend des meubles de seconde main : des pièces uniques, remises à neuf avec soin dans notre atelier de Tunis." },
+      { "heading": "Notre démarche", "text": "Nous croyons au réemploi : donner une seconde vie aux meubles, c’est économique, durable et plein de caractère." }
+    ] },
+    { "slug": "aide", "title": "Aide et FAQ", "sections": [
+      { "heading": "Comment commander ?", "text": "Ajoutez les pièces au panier puis validez la commande. Nous vous appelons pour la confirmer." },
+      { "heading": "Une question ?", "text": "Écrivez-nous via la page contact, nous répondons sous 24 heures." }
+    ] },
+    { "slug": "cgv", "title": "Conditions générales de vente", "sections": [
+      { "heading": "1. Vendeur", "text": "Seconde Life, 1 rue du Réemploi, 1000 Tunis, Tunisie." },
+      { "heading": "2. Commandes", "text": "Les commandes sont confirmées par téléphone. Chaque pièce étant unique, le stock est limité à un exemplaire." },
+      { "heading": "3. Prix et paiement", "text": "Les prix sont indiqués en dinars tunisiens (DT), toutes taxes comprises. Le paiement s’effectue à la livraison." }
+    ] },
+    { "slug": "garantie", "title": "Garantie", "sections": [
+      { "heading": "Contrôle avant vente", "text": "Tous nos meubles sont contrôlés et restaurés avant la vente." },
+      { "heading": "Garantie de 3 mois", "text": "Un défaut de restauration constaté dans les 3 mois est réparé gratuitement." }
+    ] },
+    { "slug": "livraison-retours", "title": "Livraison et retours", "sections": [
+      { "heading": "Livraison", "text": "Livraison partout en Tunisie, sous 3 à 7 jours ouvrés." },
+      { "heading": "Retours", "text": "Retour possible sous 7 jours si la pièce ne correspond pas à sa description." }
+    ] },
+    { "slug": "mentions-legales", "title": "Mentions légales", "sections": [
+      { "heading": "Éditeur", "text": "Seconde Life, boutique de démonstration, 1 rue du Réemploi, 1000 Tunis, Tunisie." },
+      { "heading": "Propriété intellectuelle", "text": "Les textes, photographies et éléments graphiques du site sont la propriété de Seconde Life." }
+    ] },
+    { "slug": "confidentialite", "title": "Politique de confidentialité", "sections": [
+      { "heading": "Données collectées", "text": "Vos données sont utilisées uniquement pour traiter vos commandes et demandes de contact." },
+      { "heading": "Vos droits", "text": "Vous pouvez demander l’accès, la rectification ou la suppression de vos données en nous écrivant." }
+    ] }
+  ],
+  "home": {
+    "popularTerms": [
+      { "label": "Fauteuils", "link": "/boutique?q=fauteuil" },
+      { "label": "Lampes", "link": "/boutique?q=lampe" }
+    ],
+    "homeIntro": {
+      "eyebrow": "Seconde Life",
+      "title": "Le meuble de seconde main, restauré avec soin",
+      "description": "Des pièces uniques, remises à neuf et prêtes à vivre une seconde vie chez vous.",
+      "primaryButton": { "label": "Voir la boutique", "link": "/boutique" },
+      "secondaryButton": { "label": "Nous contacter", "link": "/contact" }
+    },
+    "heroSlides": [
+      { "tone": "sand", "eyebrow": "Nouveautés", "title": "Des pièces uniques", "text": "Mobilier vintage et industriel restauré.",
+        "button": { "label": "Découvrir", "link": "/boutique" }, "image": "images/hero.webp", "alt": "Mobilier de seconde main restauré", "priority": true }
+    ],
+    "reassuranceItems": [
+      { "icon": "ti-recycle", "title": "Seconde vie", "text": "Chaque meuble est restauré à la main." },
+      { "icon": "ti-truck-delivery", "title": "Livraison", "text": "Partout en Tunisie." },
+      { "icon": "ti-shield-check", "title": "Qualité garantie", "text": "Pièces contrôlées avant la vente." }
+    ],
+    "banner": {
+      "eyebrow": "Réemploi",
+      "title": "Choisir la seconde main",
+      "description": "Économique, durable et plein de caractère.",
+      "button": { "label": "Voir la collection", "link": "/boutique" },
+      "image": "images/banner.webp",
+      "alt": ""
+    },
+    "categories": ["secondelife-mobilier"],
+    "flashProducts": "all",
+    "popularProducts": "all",
+    "bestSellers": "all",
+    "featuredProducts": "all"
+  }
+}

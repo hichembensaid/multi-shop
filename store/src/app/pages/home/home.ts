@@ -34,7 +34,7 @@ type HomeState =
     SectionHeading,
     SwiperDirective,
   ],
-  templateUrl: '../../sites/default/pages/home.html',
+  templateUrl: './home.html',
   // Les styles du thème ciblent `.home-page` comme ancêtre.
   host: { class: 'home-page', style: 'display: block' },
   changeDetection: ChangeDetectionStrategy.OnPush,

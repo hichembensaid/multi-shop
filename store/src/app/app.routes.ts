@@ -5,10 +5,10 @@ import { SiteSettingsService } from './core/data/site-settings.service';
 import { CanActivateFn, Router, Routes } from '@angular/router';
 import { storefrontCanMatch, storefrontResolver } from './core/storefront-resolver';
 import { CONTENT_PAGES } from './core/content-pages';
-import { SiteService } from './sites/site.service';
+import { SiteService } from './sites/_core/site.service';
 
 const crumbs = (...labels: { label: string; link?: string }[]) => [{ label: 'Accueil', link: '/' }, ...labels];
-const moduleGuard = (module: 'blogEnabled' | 'catalogEnabled'): CanActivateFn => () => {
+const moduleGuard = (module: 'blogEnabled' | 'catalogEnabled' | 'reservationEnabled'): CanActivateFn => () => {
   const router = inject(Router);
   const site = inject(SiteSettingsService);
   site.load();
@@ -19,6 +19,7 @@ const moduleGuard = (module: 'blogEnabled' | 'catalogEnabled'): CanActivateFn =>
   );
 };
 const blogEnabledGuard = moduleGuard('blogEnabled');
+const reservationEnabledGuard = moduleGuard('reservationEnabled');
 const catalogEnabledGuard = moduleGuard('catalogEnabled');
 const legacyStorefrontRedirect: CanActivateFn = ({ url, queryParams, fragment }) =>
   inject(Router).createUrlTree(
@@ -122,6 +123,13 @@ export const routes: Routes = [
     title: 'Détails du blog',
     data: { header: { title: 'Article', back: '/blog', crumbs: crumbs({ label: 'Blog', link: '/blog' }, { label: 'Article' }) } },
     loadComponent: () => import('./pages/blog-article/blog-article').then((m) => m.BlogArticle),
+  },
+  {
+    path: 'reservation',
+    canActivate: [reservationEnabledGuard],
+    title: 'Réservation',
+    data: { header: { title: 'Réservation', back: '/', crumbs: crumbs({ label: 'Réservation' }) } },
+    loadComponent: () => import('./pages/booking/booking').then((m) => m.Booking),
   },
   {
     path: 'contact',

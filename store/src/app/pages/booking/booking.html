@@ -1,0 +1,96 @@
+<main class="page-content-wrapper py-3">
+  <div class="container">
+    <div class="contact-page-heading">
+      <h1>Prendre rendez-vous</h1>
+      <p>Choisissez une date, puis un créneau disponible.</p>
+    </div>
+
+    @if (receipt(); as done) {
+      <div class="booking-receipt mb-3" [class.is-confirmed]="done.status === 'confirmed'" [class.is-pending]="done.status === 'pending'" role="status">
+        @if (done.status === 'confirmed') {
+          <strong>Votre rendez-vous est confirmé.</strong>
+        } @else {
+          <strong>Votre demande a bien été envoyée : elle est en attente de confirmation.</strong>
+        }
+        <div>{{ dateLabel(done.date) }} de {{ done.startTime }} à {{ done.endTime }}.</div>
+        @if (done.status === 'pending') { <div>Vous serez recontacté(e) dès que le rendez-vous aura été confirmé ou refusé.</div> }
+      </div>
+    }
+
+    @if (!enabled()) {
+      <div class="alert alert-warning" role="status">Les réservations en ligne sont momentanément fermées.</div>
+    }
+    @if (loadError()) {
+      <div role="alert">{{ loadError() }} <button class="btn btn-primary" type="button" (click)="load()">Réessayer</button></div>
+    }
+
+    <div class="booking-layout">
+      <section class="card" aria-label="Calendrier" [attr.aria-busy]="loading()">
+        <div class="card-body">
+          <div class="calendar-head">
+            <button class="btn btn-outline-secondary" type="button" (click)="shift(-1)" [disabled]="!canGoBack()" aria-label="Mois précédent">&lsaquo;</button>
+            <h2>{{ monthLabel() }}</h2>
+            <button class="btn btn-outline-secondary" type="button" (click)="shift(1)" aria-label="Mois suivant">&rsaquo;</button>
+          </div>
+          <div class="calendar-grid">
+            @for (name of weekdays; track name) { <div class="calendar-weekday">{{ name }}</div> }
+            @for (cell of cells(); track $index) {
+              @if (cell) {
+                <button type="button" class="calendar-cell" [disabled]="cell.disabled || loading()" [class.is-selected]="cell.date === selectedDate()"
+                  [attr.aria-pressed]="cell.date === selectedDate()" [attr.aria-label]="dateLabel(cell.date)" (click)="pick(cell)">
+                  <span>{{ cell.day }}</span>
+                  @if (cell.status === 'available') { <small>Disponible</small> }
+                  @else if (cell.status === 'full') { <small>Complet</small> }
+                  @else if (cell.status === 'closed') { <small>Fermé</small> }
+                </button>
+              } @else {
+                <span class="calendar-empty" aria-hidden="true"></span>
+              }
+            }
+          </div>
+          <ul class="booking-legend" aria-hidden="true">
+            <li><i class="dot dot-ok"></i>Disponible</li>
+            <li><i class="dot dot-full"></i>Complet</li>
+            <li><i class="dot dot-off"></i>Fermé</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="card booking-side" aria-label="Créneaux et formulaire">
+        <div class="card-body">
+          @if (!selectedDate()) {
+            <div class="booking-placeholder">
+              <span aria-hidden="true">📅</span>
+              <p class="mb-0">Sélectionnez une date dans le calendrier pour voir les créneaux disponibles.</p>
+            </div>
+          } @else {
+            <h2 class="booking-date">{{ selectedLabel() }}</h2>
+            <div class="slot-grid" role="group" aria-label="Créneaux horaires">
+              @for (slot of slots(); track slot.startTime) {
+                <button type="button" class="slot-button" [disabled]="!slot.available" [class.is-selected]="slot.startTime === selectedSlot()?.startTime"
+                  [attr.aria-pressed]="slot.startTime === selectedSlot()?.startTime" [attr.title]="slotLabel(slot)" (click)="chooseSlot(slot)">
+                  {{ slot.startTime }}
+                </button>
+              }
+            </div>
+            <p class="booking-hint">Les créneaux grisés sont fermés, passés ou complets.</p>
+
+            @if (selectedSlot(); as slot) {
+              <form class="booking-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+                <p class="booking-chosen">Créneau choisi : <strong>{{ slot.startTime }} – {{ slot.endTime }}</strong></p>
+                <div hidden aria-hidden="true"><label for="bookingWebsite">Ne pas remplir ce champ</label><input id="bookingWebsite" formControlName="website" type="text" tabindex="-1" autocomplete="off"></div>
+                <div class="form-row"><div class="form-group mb-3"><label for="bookingLastName">Nom <span aria-hidden="true">*</span></label><input class="form-control" id="bookingLastName" formControlName="lastName" type="text" autocomplete="family-name" [class.is-invalid]="invalid('lastName')" required></div>
+                <div class="form-group mb-3"><label for="bookingFirstName">Prénom <span aria-hidden="true">*</span></label><input class="form-control" id="bookingFirstName" formControlName="firstName" type="text" autocomplete="given-name" [class.is-invalid]="invalid('firstName')" required></div></div>
+                <div class="form-group mb-3"><label for="bookingPhone">Téléphone <span aria-hidden="true">*</span></label><input class="form-control" id="bookingPhone" formControlName="phone" type="tel" autocomplete="tel" [class.is-invalid]="invalid('phone')" required></div>
+                <div class="form-group mb-3"><label for="bookingEmail">Adresse e-mail <span>(facultatif)</span></label><input class="form-control" id="bookingEmail" formControlName="email" type="email" autocomplete="email" [class.is-invalid]="invalid('email')"></div>
+                <div class="form-group mb-3"><label for="bookingReason">Motif du rendez-vous</label><textarea class="form-control" id="bookingReason" formControlName="reason" rows="3" [class.is-invalid]="invalid('reason')"></textarea></div>
+                <button class="btn btn-primary w-100" type="submit" [disabled]="sending()" [attr.aria-busy]="sending()">{{ sending() ? 'Envoi en cours...' : 'Demander ce rendez-vous' }}</button>
+              </form>
+            }
+            @if (notice()) { <p class="mt-3 mb-0 text-danger" role="alert">{{ notice() }}</p> }
+          }
+        </div>
+      </section>
+    </div>
+  </div>
+</main>

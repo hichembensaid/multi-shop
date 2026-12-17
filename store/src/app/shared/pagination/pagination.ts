@@ -11,7 +11,7 @@ import { pageNumbers } from '../../core/catalog-query';
         <ul>
           <li>
             @if (current() > 1) {
-              <a class="catalog-page-link catalog-page-nav" [routerLink]="[]" [queryParams]="{ page: current() > 2 ? current() - 1 : null }" queryParamsHandling="merge" rel="prev">Précédent</a>
+              <a class="catalog-page-link catalog-page-nav" [routerLink]="[]" [queryParams]="{ page: current() > 2 ? current() - 1 : null }" queryParamsHandling="merge" fragment="products-listing" rel="prev">Précédent</a>
             } @else {
               <span class="catalog-page-link catalog-page-nav is-disabled">Précédent</span>
             }
@@ -24,14 +24,14 @@ import { pageNumbers } from '../../core/catalog-query';
                 @if (page === current()) {
                   <span class="catalog-page-link is-current" aria-current="page">{{ page }}</span>
                 } @else {
-                  <a class="catalog-page-link" [routerLink]="[]" [queryParams]="{ page: page > 1 ? page : null }" queryParamsHandling="merge" [attr.aria-label]="'Page ' + page">{{ page }}</a>
+                  <a class="catalog-page-link" [routerLink]="[]" [queryParams]="{ page: page > 1 ? page : null }" queryParamsHandling="merge" fragment="products-listing" [attr.aria-label]="'Page ' + page">{{ page }}</a>
                 }
               </li>
             }
           }
           <li>
             @if (current() < last()) {
-              <a class="catalog-page-link catalog-page-nav" [routerLink]="[]" [queryParams]="{ page: current() + 1 }" queryParamsHandling="merge" rel="next">Suivant</a>
+              <a class="catalog-page-link catalog-page-nav" [routerLink]="[]" [queryParams]="{ page: current() + 1 }" queryParamsHandling="merge" fragment="products-listing" rel="next">Suivant</a>
             } @else {
               <span class="catalog-page-link catalog-page-nav is-disabled">Suivant</span>
             }

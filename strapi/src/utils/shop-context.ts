@@ -121,7 +121,8 @@ export const DEFAULT_TENANT = 'default';
 export const TENANT_UIDS = [
   'api::product.product', 'api::category.category', 'api::order.order', 'api::page.page',
   'api::blog.blog', 'api::blog-category.blog-category', 'api::message.message',
-];
+    'api::booking.booking', 'api::booking-setting.booking-setting', 'api::booking-schedule.booking-schedule',
+  ];
 
 export async function ensureDefaultShop(strapi: Core.Strapi, name: string): Promise<ShopEntry> {
   const users = strapi.db.query('plugin::users-permissions.user');

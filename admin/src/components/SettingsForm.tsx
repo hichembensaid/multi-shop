@@ -50,7 +50,7 @@ const sections: { title: string; fields: Field[] }[] = [
 const modules: { name: string; label: string; hint?: string; defaultValue: boolean }[] = [
   { name: 'moduleCatalog', label: 'Catalogue', defaultValue: true },
   { name: 'moduleBlog', label: 'Blog', defaultValue: true },
-  { name: 'moduleReservation', label: 'Réservation', hint: '(module à venir)', defaultValue: false },
+  { name: 'moduleReservation', label: 'Réservation', defaultValue: false },
   { name: 'moduleShowcase', label: 'Site vitrine', hint: '(module à venir)', defaultValue: false },
 ];
 

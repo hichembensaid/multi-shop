@@ -24,8 +24,10 @@ export class SiteSettingsService {
   readonly currency = computed(() => this.data()?.currency || 'DT');
   readonly blogEnabled = computed(() => this.data()?.blogEnabled !== false);
   readonly catalogEnabled = computed(() => this.data()?.catalogEnabled !== false);
+  readonly reservationEnabled = computed(() => this.data()?.reservationEnabled === true);
 
   isModuleLinkEnabled(path: string): boolean {
+    if (path === '/reservation') return this.reservationEnabled();
     if (path === '/blog') return this.blogEnabled();
     if (path === '/boutique') return this.catalogEnabled();
     return true;

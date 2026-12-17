@@ -39,6 +39,7 @@ export class Header {
     { path: '/', label: 'Accueil', exact: true },
     { path: '/boutique', label: 'Boutique', exact: false },
     { path: '/blog', label: 'Blog', exact: false },
+    { path: '/reservation', label: 'Réservation', exact: false },
     { path: '/a-propos', label: 'À propos', exact: false },
   ];
 }

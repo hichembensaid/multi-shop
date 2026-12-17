@@ -1,0 +1,19 @@
+{
+  "kind": "collectionType",
+  "collectionName": "booking_settings",
+  "info": {
+    "singularName": "booking-setting",
+    "pluralName": "booking-settings",
+    "displayName": "Booking Setting",
+    "description": "Configuration de la reservation (un enregistrement par boutique)"
+  },
+  "options": { "draftAndPublish": false },
+  "attributes": {
+    "tenant": { "type": "string" },
+    "enabled": { "type": "boolean", "default": true, "required": true },
+    "slotDuration": { "type": "integer", "default": 30, "min": 5, "max": 480, "required": true },
+    "autoConfirm": { "type": "boolean", "default": false, "required": true },
+    "timezone": { "type": "string", "default": "Africa/Tunis", "required": true },
+    "maxAdvanceDays": { "type": "integer", "default": 90, "min": 1, "max": 365, "required": true }
+  }
+}
