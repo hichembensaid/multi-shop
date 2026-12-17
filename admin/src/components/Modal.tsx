@@ -20,6 +20,8 @@ export default function Modal({
   const generatedId = useId();
   const dialogTitleId = titleId ?? `dialog-title-${generatedId}`;
   const dialogRef = useRef<HTMLElement>(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
 
   useEffect(() => {
     const previouslyFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
@@ -34,7 +36,7 @@ export default function Modal({
     function onKeyDown(event: KeyboardEvent) {
       if (event.key === 'Escape' && dismissible) {
         event.preventDefault();
-        onClose();
+        onCloseRef.current();
         return;
       }
       if (event.key !== 'Tab' || !dialog) return;
@@ -63,7 +65,7 @@ export default function Modal({
       document.body.style.overflow = previousOverflow;
       previouslyFocused?.focus();
     };
-  }, [dismissible, onClose]);
+  }, [dismissible]);
 
   return (
     <div

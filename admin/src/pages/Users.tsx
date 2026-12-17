@@ -116,7 +116,7 @@ export default function Users() {
               <label className="form-field"><span>E-mail</span>
                 <input required type="email" value={draft.email} onChange={(e) => setDraft({ ...draft, email: e.target.value })} /></label>
               <label className="form-field"><span>{isNew ? 'Mot de passe' : 'Nouveau mot de passe (optionnel)'}</span>
-                <input type="password" autoComplete="new-password" required={isNew} minLength={8} value={draft.password} onChange={(e) => setDraft({ ...draft, password: e.target.value })} /></label>
+                <input type="password" autoComplete="new-password" required={isNew} minLength={6} value={draft.password} onChange={(e) => setDraft({ ...draft, password: e.target.value })} /></label>
               <label className="form-field"><span>Type</span>
                 <select value={draft.userType} onChange={(e) => setDraft({ ...draft, userType: e.target.value as Draft['userType'] })}>
                   <option value="shop">Boutique</option>

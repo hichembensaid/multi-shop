@@ -1,5 +1,6 @@
 import { factories, type Core } from '@strapi/strapi';
 import { requestUserId } from '../../../utils/shop-context';
+import { roleIdFor } from '../../../utils/roles';
 
 const USER_UID = 'plugin::users-permissions.user';
 const SHOP_UID = 'api::shop.shop';
@@ -108,15 +109,15 @@ export default factories.createCoreController('api::shop.shop', ({ strapi }: { s
       const userType = body.userType ?? 'shop';
       if (!username || username.length < 3) return ctx.badRequest('Nom d’utilisateur : 3 caractères minimum.');
       if (!email || !/^\S+@\S+\.\S+$/.test(email)) return ctx.badRequest('Adresse e-mail invalide.');
-      if (password.length < 8) return ctx.badRequest('Mot de passe : 8 caractères minimum.');
+      if (password.length < 6) return ctx.badRequest('Mot de passe : 6 caractères minimum.');
       if (!USER_TYPES.includes(userType)) return ctx.badRequest('Type d’utilisateur invalide.');
       const users = strapi.db.query(USER_UID);
       if (await users.findOne({ where: { $or: [{ username }, { email }] } })) {
         return ctx.badRequest('Nom d’utilisateur ou e-mail déjà utilisé.');
       }
-      const role = await strapi.db.query('plugin::users-permissions.role').findOne({ where: { type: 'authenticated' } });
       const created = await strapi.plugin('users-permissions').service('user').add({
-        username, email, password, userType, provider: 'local', confirmed: true, blocked: false, role: role?.id,
+        username, email, password, userType, provider: 'local', confirmed: true, blocked: false,
+        role: await roleIdFor(strapi, userType),
       });
       if (body.shopId && userType === 'shop') {
         await strapi.db.query(SHOP_UID).update({ where: { id: Number(body.shopId) }, data: { owner: created.id } });
@@ -141,8 +142,8 @@ export default factories.createCoreController('api::shop.shop', ({ strapi }: { s
       const email = text(body.email)?.toLowerCase();
       if (username !== undefined && username.length < 3) return ctx.badRequest('Nom d’utilisateur : 3 caractères minimum.');
       if (email !== undefined && !/^\S+@\S+\.\S+$/.test(email)) return ctx.badRequest('Adresse e-mail invalide.');
-      if (body.password && (typeof body.password !== 'string' || body.password.length < 8)) {
-        return ctx.badRequest('Mot de passe : 8 caractères minimum.');
+      if (body.password && (typeof body.password !== 'string' ||       body.password.length < 6)) {
+              return ctx.badRequest('Mot de passe : 6 caractères minimum.');
       }
       if (username || email) {
         const clash = await users.findOne({
@@ -154,6 +155,7 @@ export default factories.createCoreController('api::shop.shop', ({ strapi }: { s
         username, email, userType: body.userType,
         blocked: typeof body.blocked === 'boolean' ? body.blocked : undefined,
         password: body.password || undefined,
+        role: body.userType ? await roleIdFor(strapi, body.userType) : undefined,
       });
       if (Object.keys(data).length) await strapi.plugin('users-permissions').service('user').edit(id, data);
       if (body.userType === 'admin') {

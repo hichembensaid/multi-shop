@@ -14,6 +14,7 @@ import { prepareMessagePermissions } from './utils/message-permissions';
 import { prepareHomePermissions } from './utils/home-management';
 import { backfillMissingOriginalPrices, normalizeImportedPricing } from './utils/import-product-pricing';
 import { assignOrphansToShop, assignOrphansToTenant, ensureDefaultShop, getDefaultShop, shopFilter } from './utils/shop-context';
+import { prepareRoles } from './utils/roles';
 import { registerTenantMiddleware } from './utils/tenant-middleware';
 
 interface Product {
@@ -533,5 +534,6 @@ export default {
     await backfillOrderHistory(strapi);
     await prepareMessagePermissions(strapi);
     await prepareHomePermissions(strapi);
+    await prepareRoles(strapi);
   },
 };
