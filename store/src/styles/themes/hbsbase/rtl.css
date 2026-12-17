@@ -8,12 +8,12 @@
   -webkit-transform: rotate(180deg);
           transform: rotate(180deg);
 }
-[dir=rtl] li.suha-dropdown-menu .dropdown-trigger-btn {
+[dir=rtl] li.hbsbase-dropdown-menu .dropdown-trigger-btn {
   text-align: left;
   padding-right: 0;
   padding-left: 1rem;
 }
-[dir=rtl] .suha-offcanvas-wrap .btn-close,
+[dir=rtl] .hbsbase-offcanvas-wrap .btn-close,
 [dir=rtl] .product-card .btn {
   right: auto;
   left: 1rem;
@@ -52,7 +52,7 @@
   cursor: pointer;
   margin-right: 0.5rem;
 }
-[dir=rtl] .suha-filter-offcanvas-wrap .btn-close {
+[dir=rtl] .hbsbase-filter-offcanvas-wrap .btn-close {
   right: auto;
   left: 1rem;
 }

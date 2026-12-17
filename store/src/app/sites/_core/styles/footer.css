@@ -1,6 +1,6 @@
 /* ==========================================================================
    L'ART DU MEUBLE — Pied de page et navigation mobile
-   Couche de personnalisation chargée après le thème suha.
+   Couche de personnalisation chargée après le thème hbsbase.
    ========================================================================== */
 
 .site-footer.site-footer {
@@ -107,21 +107,21 @@
     border-top: 1px solid var(--lart-line);
   }
 }
-.suha-footer-nav ul li a {
+.hbsbase-footer-nav ul li a {
   color: var(--lart-body);
   font-size: 0.6875rem;
   font-weight: 600;
   letter-spacing: 0.01em;
   text-transform: none;
 }
-.suha-footer-nav ul li a:hover,
-.suha-footer-nav ul li a[aria-current="page"] {
+.hbsbase-footer-nav ul li a:hover,
+.hbsbase-footer-nav ul li a[aria-current="page"] {
   color: var(--lart-accent-text);
 }
-[theme-color="dark"] .suha-footer-nav ul li a {
+[theme-color="dark"] .hbsbase-footer-nav ul li a {
   color: var(--lart-body);
 }
-[theme-color="dark"] .suha-footer-nav ul li a:hover,
-[theme-color="dark"] .suha-footer-nav ul li a[aria-current="page"] {
+[theme-color="dark"] .hbsbase-footer-nav ul li a:hover,
+[theme-color="dark"] .hbsbase-footer-nav ul li a[aria-current="page"] {
   color: var(--lart-accent-text);
 }

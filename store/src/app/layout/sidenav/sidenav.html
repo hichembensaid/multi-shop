@@ -1,4 +1,4 @@
-<div class="offcanvas offcanvas-start suha-offcanvas-wrap" [class.show]="open()" tabindex="-1" id="suhaOffcanvas" aria-label="Navigation principale" [attr.aria-hidden]="!open()" [attr.inert]="open() ? null : ''">
+<div class="offcanvas offcanvas-start hbsbase-offcanvas-wrap" [class.show]="open()" tabindex="-1" id="hbsbaseOffcanvas" aria-label="Navigation principale" [attr.aria-hidden]="!open()" [attr.inert]="open() ? null : ''">
   <button class="btn-close btn-close-white" type="button" aria-label="Fermer" (click)="close()"></button>
   <div class="offcanvas-body">
     <div class="sidenav-profile">
@@ -26,7 +26,7 @@
     </div>
     <ul class="sidenav-nav ps-0" aria-label="Catégories">
       @for (category of categoryData.categories(); track category.slug) {
-        <li class="suha-dropdown-menu"><a [routerLink]="categoryPath(category.slug)" (click)="close()"><i class="ti" [class]="category.icon" aria-hidden="true"></i>{{ category.label }}</a>
+        <li class="hbsbase-dropdown-menu"><a [routerLink]="categoryPath(category.slug)" (click)="close()"><i class="ti" [class]="category.icon" aria-hidden="true"></i>{{ category.label }}</a>
           @if (category.subs.length) {
           <ul [id]="'sidenav-subs-' + category.slug" [style.display]="expanded() === category.slug ? 'block' : 'none'">
             @for (sub of category.subs; track sub.slug) {

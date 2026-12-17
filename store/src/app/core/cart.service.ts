@@ -1,4 +1,4 @@
-﻿import { isPlatformBrowser } from '@angular/common';
+import { isPlatformBrowser } from '@angular/common';
 import { computed, inject, Injectable, PLATFORM_ID, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { OrdersApi } from './data/orders.api';
@@ -26,9 +26,9 @@ export interface Order {
 
 export type OrderDetails = Pick<Order, 'customer' | 'shipping' | 'fiscalId' | 'cin'>;
 
-const CART_KEY = 'suha-cart-v1';
-const ORDER_KEY = 'suha-last-order-v2';
-const REQUEST_KEY = 'suha-order-request-v1';
+const CART_KEY = 'hbsbase-cart-v1';
+const ORDER_KEY = 'hbsbase-last-order-v2';
+const REQUEST_KEY = 'hbsbase-order-request-v1';
 const MAX_QUANTITY = 99;
 
 export function formatCents(cents: number, currency = 'DT'): string {

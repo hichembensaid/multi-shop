@@ -1,6 +1,6 @@
 /* ==========================================================================
    L'ART DU MEUBLE — Base : conteneurs, focus, boutons, formulaires, badges
-   Couche de personnalisation chargée après le thème suha.
+   Couche de personnalisation chargée après le thème hbsbase.
    ========================================================================== */
 
 body {
@@ -36,8 +36,8 @@ textarea:focus-visible {
   outline-offset: 1px;
   border-color: var(--lart-focus);
 }
-.suha-offcanvas-wrap a:focus-visible,
-.suha-offcanvas-wrap button:focus-visible {
+.hbsbase-offcanvas-wrap a:focus-visible,
+.hbsbase-offcanvas-wrap button:focus-visible {
   outline-color: #fff;
 }
 /* Boutons */

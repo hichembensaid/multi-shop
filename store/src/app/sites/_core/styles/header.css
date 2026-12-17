@@ -1,6 +1,6 @@
 /* ==========================================================================
    L'ART DU MEUBLE — En-tête, navigation et menu latéral
-   Couche de personnalisation chargée après le thème suha.
+   Couche de personnalisation chargée après le thème hbsbase.
    ========================================================================== */
 
 .header-area {
@@ -35,7 +35,7 @@
   width: auto;
   height: 2.25rem;
 }
-.suha-navbar-toggler {
+.hbsbase-navbar-toggler {
   width: 2.5rem;
   height: 2.5rem;
   flex-basis: 2.5rem;
@@ -43,7 +43,7 @@
   border: 1px solid var(--lart-line);
   border-radius: var(--lart-radius-sm);
 }
-.suha-navbar-toggler span {
+.hbsbase-navbar-toggler span {
   background-color: var(--lart-ink);
 }
 .cart-icon-wrap a i {
@@ -65,7 +65,7 @@
   border-color: var(--lart-accent);
 }
 /* Menu latéral : liens plus larges, focus lisible */
-.suha-offcanvas-wrap {
+.hbsbase-offcanvas-wrap {
   background: linear-gradient(160deg, var(--lart-brand-from), var(--lart-brand-to));
 }
 .sidenav-nav li a {

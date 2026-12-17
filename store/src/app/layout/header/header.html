@@ -11,7 +11,7 @@
     <nav class="desktop-account-nav" aria-label="Compte et contact">
       @if (site.catalogEnabled()) { <a class="desktop-icon-link" routerLink="/favoris" routerLinkActive ariaCurrentWhenActive="page" aria-label="Mes favoris"><i class="ti ti-heart" aria-hidden="true"></i></a> }
       @if (site.catalogEnabled()) { <div class="cart-icon-wrap"><a routerLink="/panier" [attr.aria-label]="'Panier, ' + cart.count() + (cart.count() > 1 ? ' articles' : ' article')"><i class="ti ti-basket-bolt" aria-hidden="true"></i><span>{{ cart.count() }}</span></a></div> }
-      <button class="desktop-menu-button" type="button" aria-controls="suhaOffcanvas" aria-label="Ouvrir le menu des catégories" (click)="menuToggle.emit()"><i class="ti ti-menu-2" aria-hidden="true"></i></button>
+      <button class="desktop-menu-button" type="button" aria-controls="hbsbaseOffcanvas" aria-label="Ouvrir le menu des catégories" (click)="menuToggle.emit()"><i class="ti ti-menu-2" aria-hidden="true"></i></button>
     </nav>
   </div>
   @if (config(); as page) {
@@ -25,9 +25,9 @@
       <div class="mobile-header-actions d-flex align-items-center gap-2">
         @if (site.catalogEnabled()) { <div class="cart-icon-wrap"><a routerLink="/panier" [attr.aria-label]="'Panier, ' + cart.count() + (cart.count() > 1 ? ' articles' : ' article')"><i class="ti ti-basket-bolt" aria-hidden="true"></i><span>{{ cart.count() }}</span></a></div> }
         @if (page.filter) {
-          <button class="filter-option ms-2" type="button" aria-label="Ouvrir les filtres" aria-controls="suhaFilterOffcanvas" (click)="filterToggle.emit()"><i class="ti ti-adjustments-horizontal" aria-hidden="true"></i></button>
+          <button class="filter-option ms-2" type="button" aria-label="Ouvrir les filtres" aria-controls="hbsbaseFilterOffcanvas" (click)="filterToggle.emit()"><i class="ti ti-adjustments-horizontal" aria-hidden="true"></i></button>
         }
-        <button class="suha-navbar-toggler" type="button" aria-label="Ouvrir le menu" aria-controls="suhaOffcanvas" (click)="menuToggle.emit()">
+        <button class="hbsbase-navbar-toggler" type="button" aria-label="Ouvrir le menu" aria-controls="hbsbaseOffcanvas" (click)="menuToggle.emit()">
           <div><span></span><span></span><span></span></div>
         </button>
       </div>
@@ -37,7 +37,7 @@
     <div class="logo-wrapper"><a routerLink="/" [attr.aria-label]="site.data()?.siteName ? site.data()?.siteName + ', accueil' : 'Accueil'"><app-brand-logo /></a></div>
     <div class="navbar-logo-container d-flex align-items-center gap-2">
       @if (site.catalogEnabled()) { <div class="cart-icon-wrap"><a routerLink="/panier" [attr.aria-label]="'Panier, ' + cart.count() + (cart.count() > 1 ? ' articles' : ' article')"><i class="ti ti-basket-bolt" aria-hidden="true"></i><span>{{ cart.count() }}</span></a></div> }
-      <button class="suha-navbar-toggler" type="button" aria-label="Ouvrir le menu" aria-controls="suhaOffcanvas" (click)="menuToggle.emit()">
+      <button class="hbsbase-navbar-toggler" type="button" aria-label="Ouvrir le menu" aria-controls="hbsbaseOffcanvas" (click)="menuToggle.emit()">
         <div><span></span><span></span><span></span></div>
       </button>
     </div>

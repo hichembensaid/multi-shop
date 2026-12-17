@@ -120,7 +120,7 @@ describe('Checkout', () => {
     request.flush({ data: { id: 'CMD-test', createdAt: '2026-12-06T12:00:00Z', total: 10000 } });
     await fixture.whenStable();
     expect(cart.lastOrder()).toMatchObject({ fiscalId: '1234567/A/M/000', cin: '00123456' });
-    expect(JSON.parse(localStorage.getItem('suha-last-order-v2')!)).toMatchObject({ cin: '00123456' });
+    expect(JSON.parse(localStorage.getItem('hbsbase-last-order-v2')!)).toMatchObject({ cin: '00123456' });
     http.verify();
   });
 

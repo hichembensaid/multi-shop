@@ -3,18 +3,18 @@
    ========================================================================== */
 
 /* ---------- Sidenav ---------- */
-.suha-filter-offcanvas-wrap {
+.hbsbase-filter-offcanvas-wrap {
   width: 240px !important;
   border-right: 0;
   background-color: var(--color-white);
 }
-.suha-filter-offcanvas-wrap .btn-close {
+.hbsbase-filter-offcanvas-wrap .btn-close {
   position: absolute;
   top: 1rem;
   right: 1rem;
   z-index: 100;
 }
-.suha-filter-offcanvas-wrap .offcanvas-body {
+.hbsbase-filter-offcanvas-wrap .offcanvas-body {
   scrollbar-width: thin;
 }
 
@@ -736,12 +736,12 @@
 
   .catalog-layout .page-content-wrapper > .container,
   .catalog-layout .page-content-wrapper > div > .container,
-  .catalog-layout .suha-filter-offcanvas-wrap .container {
+  .catalog-layout .hbsbase-filter-offcanvas-wrap .container {
     max-width: 100%;
     padding-inline: 0;
   }
 
-  .catalog-layout .suha-filter-offcanvas-wrap {
+  .catalog-layout .hbsbase-filter-offcanvas-wrap {
     width: 100% !important;
     min-width: 0;
     border-radius: 0.5rem;
@@ -753,12 +753,12 @@
     overflow-y: auto;
   }
 
-  .catalog-layout .suha-filter-offcanvas-wrap .offcanvas-body {
+  .catalog-layout .hbsbase-filter-offcanvas-wrap .offcanvas-body {
     display: block;
     padding: 1.25rem !important;
   }
 
-  .catalog-layout .suha-filter-offcanvas-wrap .btn-close {
+  .catalog-layout .hbsbase-filter-offcanvas-wrap .btn-close {
     display: none;
   }
 
@@ -812,7 +812,7 @@
     object-fit: contain;
   }
 
-  [theme-color="dark"] .catalog-layout .suha-filter-offcanvas-wrap {
+  [theme-color="dark"] .catalog-layout .hbsbase-filter-offcanvas-wrap {
     background-color: var(--color-heading) !important;
     border-color: var(--color-surface-dark-raised);
   }
@@ -1065,15 +1065,15 @@
   display: none;
 }
 @media (max-width: 991.98px) {
-  .suha-filter-offcanvas-wrap {
+  .hbsbase-filter-offcanvas-wrap {
     width: min(88vw, 340px) !important;
   }
 
-  .suha-filter-offcanvas-wrap .offcanvas-body {
+  .hbsbase-filter-offcanvas-wrap .offcanvas-body {
     padding: 1.25rem 1.1rem !important;
   }
 
-  .suha-filter-offcanvas-wrap .btn-close {
+  .hbsbase-filter-offcanvas-wrap .btn-close {
     top: 1.1rem;
     right: 1rem;
   }
@@ -1118,7 +1118,7 @@
   color: var(--color-heading);
 }
 @media (max-width: 991.98px) {
-  .suha-filter-offcanvas-wrap .offcanvas-body {
+  .hbsbase-filter-offcanvas-wrap .offcanvas-body {
     padding-bottom: 0 !important;
   }
 

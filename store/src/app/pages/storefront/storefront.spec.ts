@@ -44,7 +44,7 @@ describe('Hierarchical storefront routes', () => {
 
   beforeEach(async () => {
     localStorage.clear();
-    localStorage.setItem('suha-cart-v1', '[]');
+    localStorage.setItem('hbsbase-cart-v1', '[]');
     resolve.mockReset();
     shop.mockReset();
     pageSlugs.mockReset().mockReturnValue(of(CONTENT_PAGES.map(page => page.slug)));
