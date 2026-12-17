@@ -1,7 +1,7 @@
-﻿import { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import Login from './components/Login';
-import { adminModules, getAdminModule, type AdminModuleKey } from './adminModules';
+import { adminGroups, adminModules, getAdminModule, type AdminModuleKey } from './adminModules';
 import {
   ChevronDown,
   CircleHelp,
@@ -10,8 +10,12 @@ import {
 } from 'lucide-react';
 import {
   getCurrentUser,
+  getSelectedShop,
+  getShops,
   logout,
+  setSelectedShop,
   type AdminUser,
+  type ShopOption,
 } from './api';
 
 
@@ -19,8 +23,13 @@ function App() {
   const [user, setUser] = useState<AdminUser | null>(null);
   const [authReady, setAuthReady] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [shops, setShops] = useState<ShopOption[]>([]);
+  const [shop, setShop] = useState<string>(getSelectedShop() ?? '');
+  const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
   const location = useLocation();
   const navigate = useNavigate();
+  const isAdmin = user?.userType === 'admin';
+  const modules = adminModules.filter((module) => !module.adminOnly || isAdmin);
   const view = getAdminModule(location.pathname).key as AdminModuleKey;
 
   useEffect(() => {
@@ -29,6 +38,16 @@ function App() {
       .catch(() => setUser(null))
       .finally(() => setAuthReady(true));
   }, []);
+
+  useEffect(() => {
+    if (user?.userType !== 'admin') return;
+    getShops().then(setShops).catch(() => setShops([]));
+  }, [user]);
+
+  function changeShop(slug: string) {
+    setSelectedShop(slug || null);
+    setShop(slug);
+  }
 
   useEffect(() => {
     if (!mobileMenuOpen) return;
@@ -63,23 +82,45 @@ function App() {
           <span className="brand-mark" aria-hidden="true">H</span>
           <span><strong>Hbs<span className="brand-accent">Panel</span></strong><small>Console d’administration</small></span>
         </a>
-        <div className="nav-caption">Espace boutique</div>
         <nav className="side-nav" aria-label="Navigation principale">
-          {adminModules.map(({ key, path, label, icon: Icon }) => (
-            <button
-              key={key}
-              className={`nav-item ${view === key ? 'nav-item-active' : ''}`}
-              aria-current={view === key ? 'page' : undefined}
-              onClick={() => {
-                navigate(path);
-                setMobileMenuOpen(false);
-              }}
-            >
-              <Icon size={18} strokeWidth={1.8} />
-              <span>{label}</span>
-              {key === 'orders' && <span className="nav-dot" />}
-            </button>
-          ))}
+          {adminGroups.map((group) => {
+            const items = modules.filter((module) => module.group === group.key);
+            if (!items.length) return null;
+            const hasActive = items.some((module) => module.key === view);
+            const open = !collapsed[group.key] || hasActive;
+            return (
+              <div className="nav-group" key={group.key}>
+                <button
+                  className="nav-group-toggle"
+                  aria-expanded={open}
+                  aria-controls={`nav-group-${group.key}`}
+                  onClick={() => setCollapsed((current) => ({ ...current, [group.key]: open }))}
+                >
+                  <span>{group.label}</span>
+                  <ChevronDown size={14} className={open ? '' : 'nav-chevron-closed'} />
+                </button>
+                {open && (
+                  <div className="nav-group-items" id={`nav-group-${group.key}`}>
+                    {items.map(({ key, path, label, icon: Icon }) => (
+                      <button
+                        key={key}
+                        className={`nav-item ${view === key ? 'nav-item-active' : ''}`}
+                        aria-current={view === key ? 'page' : undefined}
+                        onClick={() => {
+                          navigate(path);
+                          setMobileMenuOpen(false);
+                        }}
+                      >
+                        <Icon size={18} strokeWidth={1.8} />
+                        <span>{label}</span>
+                        {key === 'orders' && <span className="nav-dot" />}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            );
+          })}
         </nav>
         <div className="sidebar-bottom">
           <div className="help-panel">
@@ -110,6 +151,15 @@ function App() {
           </button>
           <div className="crumb"><span>HbsPanel</span><span className="crumb-slash">/</span><strong>{viewLabel(view)}</strong></div>
           <div className="topbar-right">
+            {user.userType === 'admin' && (
+              <label className="shop-switch">
+                <span>Boutique</span>
+                <select value={shop} onChange={(event) => changeShop(event.target.value)} aria-label="Boutique affichée">
+                  <option value="">Toutes les boutiques</option>
+                  {shops.map((s) => <option key={s.id} value={s.slug}>{s.name}</option>)}
+                </select>
+              </label>
+            )}
             <span className="connection"><i /> API connectée</span>
             <button className="user-chip"             onClick={signOut} title="Se déconnecter" aria-label="Se déconnecter">
               <span className="avatar avatar-small">{user.username.slice(0, 1).toUpperCase()}</span>
@@ -117,8 +167,8 @@ function App() {
             </button>
           </div>
         </header>
-        <Routes>
-          {adminModules.map(({ key, path, Component }) => (
+        <Routes key={shop}>
+          {modules.map(({ key, path, Component }) => (
             <Route key={key} path={path} element={<Component />} />
           ))}
           <Route path="*" element={<DashboardRedirect />} />

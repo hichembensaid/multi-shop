@@ -1,9 +1,25 @@
 import { inject } from '@angular/core';
+import { toObservable } from '@angular/core/rxjs-interop';
+import { filter, map, take } from 'rxjs';
+import { SiteSettingsService } from './core/data/site-settings.service';
 import { CanActivateFn, Router, Routes } from '@angular/router';
 import { storefrontCanMatch, storefrontResolver } from './core/storefront-resolver';
 import { CONTENT_PAGES } from './core/content-pages';
+import { SiteService } from './sites/site.service';
 
 const crumbs = (...labels: { label: string; link?: string }[]) => [{ label: 'Accueil', link: '/' }, ...labels];
+const moduleGuard = (module: 'blogEnabled' | 'catalogEnabled'): CanActivateFn => () => {
+  const router = inject(Router);
+  const site = inject(SiteSettingsService);
+  site.load();
+  return toObservable(site.status).pipe(
+    filter((status) => status === 'success' || status === 'error'),
+    take(1),
+    map(() => site[module]() || router.createUrlTree(['/'])),
+  );
+};
+const blogEnabledGuard = moduleGuard('blogEnabled');
+const catalogEnabledGuard = moduleGuard('catalogEnabled');
 const legacyStorefrontRedirect: CanActivateFn = ({ url, queryParams, fragment }) =>
   inject(Router).createUrlTree(
     // Anciennes URLs PrestaShop : /48-salons-massif → /boutique/salons-massif
@@ -19,28 +35,32 @@ export const routes: Routes = [
   {
     path: '',
     title: '',
-    loadComponent: () => import('./pages/home/home').then((m) => m.Home),
+    loadComponent: () => inject(SiteService).loadView('home'),
   },
   {
     path: 'boutique/:parent/:second/:third',
+    canActivate: [catalogEnabledGuard],
     resolve: { storefront: storefrontResolver },
     runGuardsAndResolvers: 'always',
     loadComponent: () => import('./pages/storefront/storefront').then((m) => m.Storefront),
   },
   {
     path: 'boutique/:parent/:second',
+    canActivate: [catalogEnabledGuard],
     resolve: { storefront: storefrontResolver },
     runGuardsAndResolvers: 'always',
     loadComponent: () => import('./pages/storefront/storefront').then((m) => m.Storefront),
   },
   {
     path: 'boutique/:parent',
+    canActivate: [catalogEnabledGuard],
     resolve: { storefront: storefrontResolver },
     runGuardsAndResolvers: 'always',
     loadComponent: () => import('./pages/storefront/storefront').then((m) => m.Storefront),
   },
   {
     path: 'boutique',
+    canActivate: [catalogEnabledGuard],
     pathMatch: 'full',
     title: 'Boutique',
     resolve: { storefront: storefrontResolver },
@@ -49,48 +69,56 @@ export const routes: Routes = [
   },
   {
     path: 'produit',
+    canActivate: [catalogEnabledGuard],
     title: 'Détails du produit',
     data: { header: { title: 'Détails du produit', back: '/boutique', crumbs: crumbs({ label: 'Boutique', link: '/boutique' }, { label: 'Flower Ceramic Pots' }) } },
     loadComponent: () => import('./pages/product/product').then((m) => m.Product),
   },
   {
     path: 'panier',
+    canActivate: [catalogEnabledGuard],
     title: 'Mon panier',
     data: { header: { title: 'Mon panier', back: '/boutique', crumbs: crumbs({ label: 'Mon panier' }) } },
     loadComponent: () => import('./pages/cart/cart').then((m) => m.Cart),
   },
   {
     path: 'commande',
+    canActivate: [catalogEnabledGuard],
     title: 'Finaliser ma commande',
     data: { header: { title: 'Finaliser ma commande', back: '/panier', crumbs: crumbs({ label: 'Panier', link: '/panier' }, { label: 'Finaliser ma commande' }) } },
     loadComponent: () => import('./pages/checkout/checkout').then((m) => m.Checkout),
   },
   {
     path: 'commande-confirmee',
+    canActivate: [catalogEnabledGuard],
     title: 'Commande enregistrée',
     data: { header: { title: 'Commande enregistrée', back: '/', crumbs: crumbs({ label: 'Commande enregistrée' }) } },
     loadComponent: () => import('./pages/order-confirmation/order-confirmation').then((m) => m.OrderConfirmation),
   },
   {
     path: 'favoris',
+    canActivate: [catalogEnabledGuard],
     title: 'Mes favoris',
     data: { header: { title: 'Mes favoris', back: '/', crumbs: crumbs({ label: 'Mes favoris' }) } },
     loadComponent: () => import('./pages/wishlist/wishlist').then((m) => m.Wishlist),
   },
   {
     path: 'blog',
+    canActivate: [blogEnabledGuard],
     title: 'Blog',
     data: { header: { title: 'Blog', back: '/', crumbs: crumbs({ label: 'Blog' }) } },
     loadComponent: () => import('./pages/blog/blog').then((m) => m.Blog),
   },
   {
     path: 'blog/:category',
+    canActivate: [blogEnabledGuard],
     title: 'Blog',
     data: { header: { title: 'Blog', back: '/blog', crumbs: crumbs({ label: 'Blog', link: '/blog' }) } },
     loadComponent: () => import('./pages/blog/blog').then((m) => m.Blog),
   },
   {
     path: 'blog/:category/:slug',
+    canActivate: [blogEnabledGuard],
     title: 'Détails du blog',
     data: { header: { title: 'Article', back: '/blog', crumbs: crumbs({ label: 'Blog', link: '/blog' }, { label: 'Article' }) } },
     loadComponent: () => import('./pages/blog-article/blog-article').then((m) => m.BlogArticle),
@@ -109,6 +137,7 @@ export const routes: Routes = [
   })),
   {
     path: 'promotions',
+    canActivate: [catalogEnabledGuard],
     title: 'Ventes flash',
     data: { flash: true, header: { title: 'Ventes flash', back: '/', filter: true, crumbs: crumbs({ label: 'Ventes flash' }) } },
     resolve: { storefront: storefrontResolver },

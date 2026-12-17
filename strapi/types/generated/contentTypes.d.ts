@@ -511,8 +511,9 @@ export interface ApiBlogCategoryBlogCategory
     metaTitle: Schema.Attribute.String;
     name: Schema.Attribute.String & Schema.Attribute.Required;
     publishedAt: Schema.Attribute.DateTime;
-    slug: Schema.Attribute.String & Schema.Attribute.Unique;
+    slug: Schema.Attribute.String;
     sortOrder: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<0>;
+    tenant: Schema.Attribute.String;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -553,8 +554,9 @@ export interface ApiBlogBlog extends Struct.CollectionTypeSchema {
     publishedAt: Schema.Attribute.DateTime;
     publishedDate: Schema.Attribute.DateTime;
     readingTime: Schema.Attribute.Integer;
-    slug: Schema.Attribute.String & Schema.Attribute.Unique;
+    slug: Schema.Attribute.String;
     tags: Schema.Attribute.JSON;
+    tenant: Schema.Attribute.String;
     title: Schema.Attribute.String & Schema.Attribute.Required;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
@@ -595,15 +597,16 @@ export interface ApiCategoryCategory extends Struct.CollectionTypeSchema {
     parent: Schema.Attribute.Relation<'manyToOne', 'api::category.category'>;
     products: Schema.Attribute.Relation<'manyToMany', 'api::product.product'>;
     publishedAt: Schema.Attribute.DateTime;
-    slug: Schema.Attribute.String & Schema.Attribute.Unique;
+    slug: Schema.Attribute.String;
     sortOrder: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<0>;
+    tenant: Schema.Attribute.String;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
   };
 }
 
-export interface ApiHomeHome extends Struct.SingleTypeSchema {
+export interface ApiHomeHome extends Struct.CollectionTypeSchema {
   collectionName: 'homes';
   info: {
     description: 'Homepage editorial content and curated product selections';
@@ -656,6 +659,7 @@ export interface ApiHomeHome extends Struct.SingleTypeSchema {
     popularTerms: Schema.Attribute.Component<'shared.button', true>;
     publishedAt: Schema.Attribute.DateTime;
     reassuranceItems: Schema.Attribute.Component<'home.reassurance-item', true>;
+    shop: Schema.Attribute.Relation<'manyToOne', 'api::shop.shop'>;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -702,6 +706,7 @@ export interface ApiMessageMessage extends Struct.CollectionTypeSchema {
         maxLength: 100;
       }>;
     publishedAt: Schema.Attribute.DateTime;
+    tenant: Schema.Attribute.String;
     topic: Schema.Attribute.Enumeration<
       ['order', 'account', 'seller', 'payment', 'other']
     > &
@@ -761,6 +766,7 @@ export interface ApiOrderOrder extends Struct.CollectionTypeSchema {
     shipping: Schema.Attribute.JSON;
     statusHistory: Schema.Attribute.JSON;
     subtotalCents: Schema.Attribute.Integer;
+    tenant: Schema.Attribute.String;
     totalCents: Schema.Attribute.Integer;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
@@ -791,7 +797,8 @@ export interface ApiPagePage extends Struct.CollectionTypeSchema {
     metaDescription: Schema.Attribute.Text;
     metaTitle: Schema.Attribute.String;
     publishedAt: Schema.Attribute.DateTime;
-    slug: Schema.Attribute.String & Schema.Attribute.Unique;
+    slug: Schema.Attribute.String;
+    tenant: Schema.Attribute.String;
     title: Schema.Attribute.String & Schema.Attribute.Required;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
@@ -851,7 +858,7 @@ export interface ApiProductProduct extends Struct.CollectionTypeSchema {
       'manyToMany',
       'api::product.product'
     >;
-    slug: Schema.Attribute.String & Schema.Attribute.Unique;
+    slug: Schema.Attribute.String;
     stock: Schema.Attribute.JSON;
     stockQuantity: Schema.Attribute.Integer &
       Schema.Attribute.SetMinMax<
@@ -864,6 +871,7 @@ export interface ApiProductProduct extends Struct.CollectionTypeSchema {
       ['in_stock', 'out_of_stock', 'pre_order']
     >;
     tags: Schema.Attribute.JSON;
+    tenant: Schema.Attribute.String;
     title: Schema.Attribute.String & Schema.Attribute.Required;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
@@ -872,7 +880,7 @@ export interface ApiProductProduct extends Struct.CollectionTypeSchema {
   };
 }
 
-export interface ApiSettingSetting extends Struct.SingleTypeSchema {
+export interface ApiSettingSetting extends Struct.CollectionTypeSchema {
   collectionName: 'settings';
   info: {
     description: 'Site-wide settings (shop identity, contact, address, social links)';
@@ -910,6 +918,12 @@ export interface ApiSettingSetting extends Struct.SingleTypeSchema {
     mapUrl: Schema.Attribute.String;
     metaDescription: Schema.Attribute.Text;
     metaTitle: Schema.Attribute.String;
+    moduleBlog: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
+    moduleCatalog: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
+    moduleReservation: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<false>;
+    moduleShowcase: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<false>;
     openingHours: Schema.Attribute.Text;
     phone: Schema.Attribute.String;
     phoneSecondary: Schema.Attribute.String;
@@ -917,6 +931,7 @@ export interface ApiSettingSetting extends Struct.SingleTypeSchema {
     publishedAt: Schema.Attribute.DateTime;
     robotsTxt: Schema.Attribute.Text;
     shippingInfo: Schema.Attribute.Text;
+    shop: Schema.Attribute.Relation<'manyToOne', 'api::shop.shop'>;
     sitemapExclude: Schema.Attribute.Text;
     siteName: Schema.Attribute.String & Schema.Attribute.Required;
     siteUrl: Schema.Attribute.String;
@@ -927,6 +942,62 @@ export interface ApiSettingSetting extends Struct.SingleTypeSchema {
       Schema.Attribute.Private;
     whatsapp: Schema.Attribute.String;
     youtubeUrl: Schema.Attribute.String;
+  };
+}
+
+export interface ApiShopShop extends Struct.CollectionTypeSchema {
+  collectionName: 'shops';
+  info: {
+    description: 'Boutique (tenant) du multi-site';
+    displayName: 'Shop';
+    pluralName: 'shops';
+    singularName: 'shop';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    domain: Schema.Attribute.String & Schema.Attribute.Unique;
+    isDefault: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<'oneToMany', 'api::shop.shop'> &
+      Schema.Attribute.Private;
+    name: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 120;
+        minLength: 2;
+      }>;
+    owner: Schema.Attribute.Relation<
+      'oneToOne',
+      'plugin::users-permissions.user'
+    >;
+    plan: Schema.Attribute.Enumeration<['free', 'standard', 'premium']> &
+      Schema.Attribute.DefaultTo<'free'>;
+    publishedAt: Schema.Attribute.DateTime;
+    settings: Schema.Attribute.JSON;
+    shopStatus: Schema.Attribute.Enumeration<
+      ['pending', 'active', 'suspended', 'archived']
+    > &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'pending'>;
+    slug: Schema.Attribute.UID<'name'> & Schema.Attribute.Required;
+    subdomain: Schema.Attribute.String & Schema.Attribute.Unique;
+    tenant: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.Unique &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 60;
+        minLength: 2;
+      }>;
+    timezone: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Africa/Tunis'>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
   };
 }
 
@@ -1441,6 +1512,7 @@ export interface PluginUsersPermissionsUser
       'manyToOne',
       'plugin::users-permissions.role'
     >;
+    shop: Schema.Attribute.Relation<'oneToOne', 'api::shop.shop'>;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -1450,6 +1522,9 @@ export interface PluginUsersPermissionsUser
       Schema.Attribute.SetMinMaxLength<{
         minLength: 3;
       }>;
+    userType: Schema.Attribute.Enumeration<['admin', 'shop']> &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'shop'>;
   };
 }
 
@@ -1474,6 +1549,7 @@ declare module '@strapi/strapi' {
       'api::page.page': ApiPagePage;
       'api::product.product': ApiProductProduct;
       'api::setting.setting': ApiSettingSetting;
+      'api::shop.shop': ApiShopShop;
       'plugin::content-releases.release': PluginContentReleasesRelease;
       'plugin::content-releases.release-action': PluginContentReleasesReleaseAction;
       'plugin::i18n.locale': PluginI18NLocale;

@@ -56,15 +56,6 @@
               "src/styles/themes/suha/modes.css",
               "src/styles/themes/suha/footer.css",
               "src/styles/themes/suha/rtl.css",
-              "src/styles/themes/lart/tokens.css",
-              "src/styles/themes/lart/base.css",
-              "src/styles/themes/lart/header.css",
-              "src/styles/themes/lart/home.css",
-              "src/styles/themes/lart/product-cards.css",
-              "src/styles/themes/lart/product.css",
-              "src/styles/themes/lart/home-sections.css",
-              "src/styles/themes/lart/footer.css",
-              "src/styles/themes/lart/motion.css",
               "src/styles.scss"
             ]
           },
@@ -112,7 +103,8 @@
         "serve": {
           "builder": "@angular/build:dev-server",
           "options": {
-            "proxyConfig": "proxy.conf.json"
+            "proxyConfig": "proxy.conf.json",
+            "allowedHosts": ["lartdumeuble.localhost", "secondelife.localhost"]
           },
           "configurations": {
             "production": {

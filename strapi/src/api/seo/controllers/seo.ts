@@ -1,5 +1,6 @@
 import type { Core } from '@strapi/strapi';
 import { getSitemapCache, setSitemapCache, type SitemapUrl } from '../../../utils/sitemap-cache';
+import { getDefaultShop, resolveShop, shopFilter } from '../../../utils/shop-context';
 
 type Entry = Record<string, any>;
 
@@ -46,14 +47,21 @@ function iso(value: unknown) {
   return date && !Number.isNaN(date.getTime()) ? date.toISOString() : undefined;
 }
 
-async function getSettings(strapi: Core.Strapi): Promise<Entry> {
-  return (await strapi.documents('api::setting.setting' as any).findFirst({})) ?? {};
+async function currentShop(strapi: Core.Strapi, ctx: any) {
+  return (await resolveShop(strapi, ctx)) ?? (await getDefaultShop(strapi));
 }
 
-async function collect(strapi: Core.Strapi): Promise<SitemapUrl[]> {
-  const cached = getSitemapCache();
+async function getSettings(strapi: Core.Strapi, ctx: any): Promise<Entry> {
+  const shop = await currentShop(strapi, ctx);
+  if (!shop) return {};
+  return (await strapi.documents('api::setting.setting' as any).findFirst({ filters: shopFilter(shop) })) ?? {};
+}
+
+async function collect(strapi: Core.Strapi, ctx: any): Promise<SitemapUrl[]> {
+  const key = (await currentShop(strapi, ctx))?.tenant ?? 'default';
+  const cached = getSitemapCache(key);
   if (cached) return cached;
-  const settings = await getSettings(strapi);
+  const settings = await getSettings(strapi, ctx);
   const excluded = new Set(String(settings.sitemapExclude ?? '').split(/\r?\n/).map(normalizePath).filter(Boolean));
   const list = (uid: string, options: Entry): Promise<Entry[]> =>
     strapi.documents(uid as any).findMany({ status: 'published', limit: -1, ...options }) as Promise<Entry[]>;
@@ -116,13 +124,13 @@ async function collect(strapi: Core.Strapi): Promise<SitemapUrl[]> {
     seen.add(url.path);
     return true;
   });
-  setSitemapCache(result);
+  setSitemapCache(key, result);
   return result;
 }
 
 export default ({ strapi }: { strapi: Core.Strapi }) => ({
   async robots(ctx: any) {
-    const settings = await getSettings(strapi);
+    const settings = await getSettings(strapi, ctx);
     const origin = cleanOrigin(ctx.query.origin, settings.siteUrl);
     let body = (String(settings.robotsTxt ?? '').trim() || DEFAULT_ROBOTS.trim()).split(PLACEHOLDER_ORIGIN).join(origin);
     if (!/^sitemap:/im.test(body)) body += `\n\nSitemap: ${origin}/sitemap.xml`;
@@ -132,7 +140,7 @@ export default ({ strapi }: { strapi: Core.Strapi }) => ({
   },
 
   async llms(ctx: any) {
-    const settings = await getSettings(strapi);
+    const settings = await getSettings(strapi, ctx);
     const origin = cleanOrigin(ctx.query.origin, settings.siteUrl);
     let body = String(settings.llmsTxt ?? '').trim();
     if (!body) {
@@ -156,8 +164,8 @@ export default ({ strapi }: { strapi: Core.Strapi }) => ({
   },
 
   async sitemap(ctx: any) {
-    const origin = cleanOrigin(ctx.query.origin, (await getSettings(strapi)).siteUrl);
-    const urls = await collect(strapi);
+    const origin = cleanOrigin(ctx.query.origin,     (await getSettings(strapi, ctx)).siteUrl);
+        const urls = await collect(strapi, ctx);
     const items = urls.map((url) => [
       '  <url>',
       `    <loc>${escapeXml(origin + url.path)}</loc>`,
@@ -172,7 +180,7 @@ export default ({ strapi }: { strapi: Core.Strapi }) => ({
   },
 
   async urls(ctx: any) {
-    ctx.body = { data: await collect(strapi) };
+    ctx.body = { data: await collect(strapi, ctx) };
   },
 });
 

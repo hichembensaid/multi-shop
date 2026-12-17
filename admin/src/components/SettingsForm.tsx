@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { getSettings, updateSettings, uploadImages, type Settings } from '../api';
 import { messageOf } from '../utils';
-import { FormField, FormSection, ImageUploadField, type FieldValue } from './formFields';
+import { CheckboxField, FormField, FormSection, ImageUploadField, type FieldValue } from './formFields';
 
 type Field = { name: string; label: string; type?: string; step?: string; multiline?: boolean; required?: boolean; placeholder?: string };
 
@@ -47,6 +47,13 @@ const sections: { title: string; fields: Field[] }[] = [
   ] },
 ];
 
+const modules: { name: string; label: string; hint?: string; defaultValue: boolean }[] = [
+  { name: 'moduleCatalog', label: 'Catalogue', defaultValue: true },
+  { name: 'moduleBlog', label: 'Blog', defaultValue: true },
+  { name: 'moduleReservation', label: 'Réservation', hint: '(module à venir)', defaultValue: false },
+  { name: 'moduleShowcase', label: 'Site vitrine', hint: '(module à venir)', defaultValue: false },
+];
+
 const fields = sections.flatMap((section) => section.fields);
 const imageFields = ['logo', 'favicon'] as const;
 
@@ -55,6 +62,7 @@ function toValues(data: Settings): Record<string, FieldValue> {
   for (const name of [...fields.map((field) => field.name), ...imageFields]) {
     values[name] = data[name] == null ? '' : String(data[name]);
   }
+  for (const module of modules) values[module.name] = typeof data[module.name] === 'boolean' ? data[module.name] as boolean : module.defaultValue;
   return values;
 }
 
@@ -95,6 +103,7 @@ export default function SettingsForm() {
       const optional = (name: string) => String(values[name] ?? '').trim() || null;
       const data: Record<string, unknown> = {};
       for (const field of fields) data[field.name] = optional(field.name);
+      for (const module of modules) data[module.name] = Boolean(values[module.name]);
       data.siteName = String(values.siteName ?? '').trim();
       data.latitude = coordinate(values.latitude, 'Latitude', 90);
       data.longitude = coordinate(values.longitude, 'Longitude', 180);
@@ -131,6 +140,13 @@ export default function SettingsForm() {
                   {section.fields.map((field) => <SettingField key={field.name} field={field} values={values} setValue={setValue} />)}
                 </FormSection>
               ))}
+              <FormSection title="Modules du site">
+                <div className="module-options">
+                  {modules.map((module) => (
+                    <CheckboxField key={module.name} name={module.name} label={module.label} hint={module.hint} checked={Boolean(values[module.name])} onChange={setValue} />
+                  ))}
+                </div>
+              </FormSection>
               <FormSection title="Logo et favicon">
                 <ImageUploadField label="Logo" name="logo" value={values.logo} setValue={setValue} files={files.logo} setFiles={(next) => setFiles((current) => ({ ...current, logo: next }))} />
                 <ImageUploadField label="Favicon" name="favicon" value={values.favicon} setValue={setValue} files={files.favicon} setFiles={(next) => setFiles((current) => ({ ...current, favicon: next }))} />

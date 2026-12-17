@@ -26,7 +26,9 @@ app.get(Object.keys(seoFiles), async (req, res) => {
   try {
     // Sans SITE_URL (dev), on reprend l'adresse utilisée par le visiteur (ex. http://localhost:4200).
     const origin = siteUrl || `${req.protocol}://${req.get('host')}`;
-    const upstream = await fetch(`${apiOrigin}/api/seo/${seoFiles[req.path]}?origin=${encodeURIComponent(origin)}`);
+    const upstream = await fetch(`${apiOrigin}/api/seo/${seoFiles[req.path]}?origin=${encodeURIComponent(origin)}`, {
+      headers: { 'x-forwarded-host': req.get('host') ?? '', 'x-internal-key': process.env['INTERNAL_API_KEY'] ?? '' },
+    });
     if (!upstream.ok) {
       res.status(upstream.status === 404 ? 404 : 502).type('text/plain').send('Indisponible');
       return;
@@ -41,17 +43,45 @@ app.get(Object.keys(seoFiles), async (req, res) => {
   }
 });
 
+/** Réglages de la boutique de l'hôte courant (nom, logo…), lus depuis Strapi. */
+async function shopSettings(host: string): Promise<{ siteName?: string; tagline?: string; metaDescription?: string; favicon?: string; logo?: string } | null> {
+  try {
+    const upstream = await fetch(`${apiOrigin}/api/setting`, {
+      headers: { 'x-forwarded-host': host, 'x-internal-key': process.env['INTERNAL_API_KEY'] ?? '' },
+    });
+    if (!upstream.ok) return null;
+    const body = (await upstream.json()) as { data?: Record<string, string> };
+    return body.data ?? null;
+  } catch {
+    return null;
+  }
+}
+
+/** Manifeste PWA propre à chaque boutique (nom issu des paramètres Strapi). */
+app.get(['/site.webmanifest', '/assets/img/icons/site.webmanifest'], async (req, res) => {
+  const settings = await shopSettings(req.get('host') ?? '');
+  const name = settings?.siteName || 'Boutique';
+  const icon = (size: number) => ({ src: `/assets/img/icons/web-app-manifest-${size}x${size}.png`, sizes: `${size}x${size}`, type: 'image/png', purpose: 'maskable' });
+  res
+    .status(200)
+    .type('application/manifest+json; charset=utf-8')
+    .set('Cache-Control', 'public, max-age=300')
+    .send({ name, short_name: name, icons: [icon(192), icon(512)], theme_color: '#ffffff', background_color: '#ffffff', display: 'standalone' });
+});
+
 /** Catalogue de ressources pour agents IA (découverte ARD / AI Catalog). */
-app.get(['/.well-known/ai-catalog.json', '/ai-catalog.json'], (req, res) => {
+app.get(['/.well-known/ai-catalog.json', '/ai-catalog.json'], async (req, res) => {
   const origin = siteUrl || `${req.protocol}://${req.get('host')}`;
-  const publisher = 'lart-du-meuble';
+  const settings = await shopSettings(req.get('host') ?? '');
+  const name = settings?.siteName || 'la boutique';
+  const publisher = (settings?.siteName || req.hostname).toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'shop';
   res
     .status(200)
     .type('application/json; charset=utf-8')
     .set('Cache-Control', 'public, max-age=300')
     .send({
       specVersion: '1.0',
-      host: { displayName: 'L\'Art du Meuble', identifier: `urn:air:${publisher}:site:host`, documentationUrl: origin },
+      host: { displayName: name, identifier: `urn:air:${publisher}:site:host`, documentationUrl: origin },
       entries: [
         {
           identifier: `urn:air:${publisher}:site:llms-txt`,
@@ -61,9 +91,9 @@ app.get(['/.well-known/ai-catalog.json', '/ai-catalog.json'], (req, res) => {
           type: 'text/plain',
           url: `${origin}/llms.txt`,
           representativeQueries: [
-            'Que vend L\'Art du Meuble ?',
-            'Quelles catégories de meubles sont proposées en Tunisie ?',
-            'Comment contacter la boutique L\'Art du Meuble ?',
+            `Que vend ${name} ?`,
+            `Quelles catégories sont proposées par ${name} ?`,
+            `Comment contacter la boutique ${name} ?`,
           ],
         },
         {
@@ -74,8 +104,8 @@ app.get(['/.well-known/ai-catalog.json', '/ai-catalog.json'], (req, res) => {
           type: 'application/xml',
           url: `${origin}/sitemap.xml`,
           representativeQueries: [
-            'Liste des pages et produits du site L\'Art du Meuble',
-            'Où trouver les catégories de meubles du site ?',
+            `Liste des pages et produits du site ${name}`,
+            'Où trouver les catégories du site ?',
             'Quelles sont les URL des produits disponibles ?',
           ],
         },

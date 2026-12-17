@@ -134,6 +134,7 @@ graph LR
 - **Visibilité** : un contenu n'est visible en boutique que si `published && isActive` (et parent visible pour les catégories).
 - Le dossier `data/*.json` + schémas JSON (`products.schema.json`, etc.) = source d'import historique (script `import-product-pricing`).
 - `model-dashbord-html` : maquette HTML Sneat d'inspiration, non importée.
+- **Multi-site (store)** : le site est choisi d'après le host (domaine ou sous-domaine), voir `store/src/app/sites/sites.ts`. Un hôte sans site (ex. `localhost:4200`) affiche une page vide et n'appelle pas l'API. CSS d'un site : `store/public/sites/<id>/*.css` (liste ordonnée dans `SITES`). Templates : `store/src/app/sites/default/` (rendu de base) et `store/src/app/sites/<id>/` (variantes qui étendent le composant de base, enregistrées dans `views`, repli sur `default`). Vues surchargeables aujourd'hui : `footer` et `home` ; pour en ajouter, étendre `SiteViewName` et `DEFAULT_VIEWS`.
 
 ---
 
@@ -198,7 +199,7 @@ graph LR
 ```bash
 # Dev
 cd strapi && npm run develop      # API + panel : http://localhost:1337
-cd store  && npm start            # Angular SSR dev : http://localhost:4200 (proxy /api)
+cd store  && npm start            # Angular SSR dev : http://lartdumeuble.localhost:4200 (proxy /api)
 cd admin  && npm run dev          # Admin React : http://localhost:5173 (proxy Vite /api)
 
 # Build prod

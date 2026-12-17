@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react';
-import { LayoutDashboard, PackageOpen, Shapes, ClipboardList, Newspaper, Tags, FileText, Mail, House, Search, Settings as SettingsIcon } from 'lucide-react';
+import { LayoutDashboard, PackageOpen, Shapes, ClipboardList, Newspaper, Tags, FileText, Mail, House, Search, Store, Users as Users2, Settings as SettingsIcon } from 'lucide-react';
 import Dashboard from './pages/Dashboard';
 import Products from './pages/Products';
 import Categories from './pages/Categories';
@@ -11,30 +11,50 @@ import SettingsPage from './pages/Settings';
 import SeoPage from './pages/Seo';
 import Messages from './pages/Messages';
 import HomePage from './pages/Home';
+import Shops from './pages/Shops';
+import Users from './pages/Users';
 
-export type AdminModuleKey = 'overview' | 'products' | 'categories' | 'orders' | 'messages' | 'blogs' | 'blog-categories' | 'pages' | 'home' | 'seo' | 'settings';
+export type AdminModuleKey = 'shops' | 'users' | 'overview' | 'products' | 'categories' | 'orders' | 'messages' | 'blogs' | 'blog-categories' | 'pages' | 'home' | 'seo' | 'settings';
+
+export type AdminGroupKey = 'general' | 'catalog' | 'sales' | 'content' | 'config' | 'admin';
+
+export const adminGroups: { key: AdminGroupKey; label: string }[] = [
+  { key: 'general', label: 'Général' },
+  { key: 'catalog', label: 'Catalogue' },
+  { key: 'sales', label: 'Ventes' },
+  { key: 'content', label: 'Contenu' },
+  { key: 'config', label: 'Configuration' },
+  { key: 'admin', label: 'Administration' },
+];
 
 export type AdminModule = {
   key: AdminModuleKey;
-  path: '/' | '/products' | '/categories' | '/orders' | '/messages' | '/blogs' | '/blog-categories' | '/pages' | '/home' | '/seo' | '/settings';
+  adminOnly?: boolean;
+  group: AdminGroupKey;
+  path: '/shops' | '/users' | '/' | '/products' | '/categories' | '/orders' | '/messages' | '/blogs' | '/blog-categories' | '/pages' | '/home' | '/seo' | '/settings';
   label: string;
   icon: typeof LayoutDashboard;
   Component: ComponentType;
 };
 
 export const adminModules: AdminModule[] = [
-  { key: 'overview', path: '/', label: 'Vue d’ensemble', icon: LayoutDashboard, Component: Dashboard },
-  { key: 'products', path: '/products', label: 'Produits', icon: PackageOpen, Component: Products },
-  { key: 'categories', path: '/categories', label: 'Catégories', icon: Shapes, Component: Categories },
-  { key: 'orders', path: '/orders', label: 'Commandes', icon: ClipboardList, Component: Orders },
-  { key: 'messages', path: '/messages', label: 'Messages', icon: Mail, Component: Messages },
-  { key: 'blogs', path: '/blogs', label: 'Blog', icon: Newspaper, Component: Blogs },
-  { key: 'blog-categories', path: '/blog-categories', label: 'Catégories blog', icon: Tags, Component: BlogCategories },
-  { key: 'pages', path: '/pages', label: 'Pages', icon: FileText, Component: Pages },
-  { key: 'home', path: '/home', label: 'Page d’accueil', icon: House, Component: HomePage },
-  { key: 'seo', path: '/seo', label: 'Référencement', icon: Search, Component: SeoPage },
-  { key: 'settings', path: '/settings', label: 'Paramètres', icon: SettingsIcon, Component: SettingsPage },
+  { key: 'overview', group: 'general', path: '/', label: 'Vue d’ensemble', icon: LayoutDashboard, Component: Dashboard },
+  { key: 'products', group: 'catalog', path: '/products', label: 'Produits', icon: PackageOpen, Component: Products },
+  { key: 'categories', group: 'catalog', path: '/categories', label: 'Catégories', icon: Shapes, Component: Categories },
+  { key: 'orders', group: 'sales', path: '/orders', label: 'Commandes', icon: ClipboardList, Component: Orders },
+  { key: 'messages', group: 'sales', path: '/messages', label: 'Messages', icon: Mail, Component: Messages },
+  { key: 'blogs', group: 'content', path: '/blogs', label: 'Blog', icon: Newspaper, Component: Blogs },
+  { key: 'blog-categories', group: 'content', path: '/blog-categories', label: 'Catégories blog', icon: Tags, Component: BlogCategories },
+  { key: 'pages', group: 'content', path: '/pages', label: 'Pages', icon: FileText, Component: Pages },
+  { key: 'home', group: 'content', path: '/home', label: 'Page d’accueil', icon: House, Component: HomePage },
+  { key: 'seo', group: 'config', path: '/seo', label: 'Référencement', icon: Search, Component: SeoPage },
+  { key: 'settings', group: 'config', path: '/settings', label: 'Paramètres', icon: SettingsIcon, Component: SettingsPage },
 ];
+
+adminModules.push(
+  { key: 'shops', group: 'admin', path: '/shops', label: 'Boutiques', icon: Store, Component: Shops, adminOnly: true },
+  { key: 'users', group: 'admin', path: '/users', label: 'Utilisateurs', icon: Users2, Component: Users, adminOnly: true },
+);
 
 export function getAdminModule(pathname: string): AdminModule {
   return adminModules.find((module) => module.path !== '/' && pathname.startsWith(module.path))

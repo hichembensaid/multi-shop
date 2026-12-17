@@ -129,4 +129,6 @@ export interface StrapiSetting extends StrapiEntity {
   siteUrl?: string | null;
   metaTitle?: string | null;
   metaDescription?: string | null;
+  moduleBlog?: boolean | null;
+  moduleCatalog?: boolean | null;
 }

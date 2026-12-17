@@ -19,7 +19,10 @@ describe('Sidenav categories', () => {
     http = TestBed.inject(HttpTestingController);
   });
 
-  afterEach(() => http.verify());
+  afterEach(() => {
+    http.match((req) => req.url === '/api/pages/navigation');
+    http.verify();
+  });
 
   const openMenu = () => {
     const fixture = TestBed.createComponent(Sidenav);

@@ -12,13 +12,13 @@
   },
   "pluginOptions": {},
   "attributes": {
+    "tenant": { "type": "string" },
     "title": {
       "type": "string",
       "required": true
     },
     "slug": {
-      "type": "string",
-      "unique": true
+      "type": "string"
     },
     "content": {
       "type": "blocks"

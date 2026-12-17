@@ -22,6 +22,14 @@ export class SiteSettingsService {
   readonly status = this.loadStatus.asReadonly();
   readonly error = this.loadError.asReadonly();
   readonly currency = computed(() => this.data()?.currency || 'DT');
+  readonly blogEnabled = computed(() => this.data()?.blogEnabled !== false);
+  readonly catalogEnabled = computed(() => this.data()?.catalogEnabled !== false);
+
+  isModuleLinkEnabled(path: string): boolean {
+    if (path === '/blog') return this.blogEnabled();
+    if (path === '/boutique') return this.catalogEnabled();
+    return true;
+  }
   readonly phoneLink = computed(() => {
     const number = telephone(this.data()?.phone);
     return number ? `tel:${number}` : '';

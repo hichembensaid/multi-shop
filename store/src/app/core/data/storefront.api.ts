@@ -76,7 +76,7 @@ const PLACEHOLDER = 'assets/img/core-img/logo_medium.png';
 
 /** Utilise le format généré par Strapi (small_, large_…) pour les images /uploads/product/. */
 export function imageVariant(path: string | null | undefined, format: 'small' | 'large'): string | null | undefined {
-  return path?.replace(/^(.*\/uploads\/product\/)(?!(?:thumbnail|small|medium|large)_)([^/]+)$/, `$1${format}_$2`);
+  return path?.replace(/^(.*\/uploads\/(?:[^/]+\/)?product\/)(?!(?:thumbnail|small|medium|large)_)([^/]+)$/, `$1${format}_$2`);
 }
 
 export function mapStorefrontProduct(

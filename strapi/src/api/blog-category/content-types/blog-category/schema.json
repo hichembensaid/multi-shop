@@ -12,13 +12,13 @@
   },
   "pluginOptions": {},
   "attributes": {
+    "tenant": { "type": "string" },
     "externalId": {
       "type": "string",
       "unique": true
     },
     "slug": {
-      "type": "string",
-      "unique": true
+      "type": "string"
     },
     "name": {
       "type": "string",

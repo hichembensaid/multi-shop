@@ -1,5 +1,7 @@
 import { factories } from '@strapi/strapi';
+import type { Modules } from '@strapi/strapi';
 import { removeImages } from '../../../utils/removed-images';
+import { resolveShop, shopFilter } from '../../../utils/shop-context';
 
 const IMAGE_FIELDS = ['logo', 'favicon'] as const;
 
@@ -10,17 +12,37 @@ function imageUrls(entry: Record<string, unknown> | null | undefined) {
 }
 
 export default factories.createCoreController('api::setting.setting', ({ strapi }) => ({
+  async find(ctx) {
+    const shop = await resolveShop(strapi, ctx);
+    if (!shop) return ctx.notFound('Boutique introuvable.');
+    const setting = await strapi.documents('api::setting.setting').findFirst({ filters: shopFilter(shop) });
+    if (!setting) return ctx.notFound('Paramètres introuvables.');
+    return this.transformResponse(await this.sanitizeOutput(setting, ctx));
+  },
+
   async update(ctx) {
-    const previous = await strapi.documents('api::setting.setting').findFirst();
-    const result = await super.update(ctx);
-    if (result?.data) {
+    const shop = await resolveShop(strapi, ctx);
+    if (!shop) return ctx.forbidden('Aucune boutique n\'est associée à cet utilisateur.');
+    const input = ctx.request.body?.data;
+    if (!input || typeof input !== 'object' || Array.isArray(input)) {
+      return ctx.badRequest('Missing "data" object in the request body.');
+    }
+    delete input.shop;
+    const documents = strapi.documents('api::setting.setting');
+    const previous = await documents.findFirst({ filters: shopFilter(shop) });
+    await this.validateInput(input, ctx);
+    const data = await this.sanitizeInput(input, ctx) as Modules.Documents.Params.Data.Input<'api::setting.setting'>;
+    const saved = previous
+      ? await documents.update({ documentId: previous.documentId, data })
+      : await documents.create({ data: { ...data, shop: shop.documentId } as typeof data });
+    if (saved) {
       try {
-        await removeImages(strapi, imageUrls(previous), imageUrls({ ...previous, ...ctx.request.body.data }));
+        await removeImages(strapi, imageUrls(previous), imageUrls({ ...previous, ...input }));
       } catch (error) {
         strapi.log.error('Settings saved, but removed image cleanup failed.', error);
         return ctx.internalServerError('Paramètres enregistrés, mais la suppression physique des anciennes images a échoué. Consultez les logs Strapi.');
       }
     }
-    return result;
+    return this.transformResponse(await this.sanitizeOutput(saved, ctx));
   },
 }));

@@ -1,5 +1,5 @@
 {
-  "kind": "singleType",
+  "kind": "collectionType",
   "collectionName": "homes",
   "info": {
     "singularName": "home",
@@ -18,6 +18,7 @@
     "flashProducts": { "type": "relation", "relation": "manyToMany", "target": "api::product.product" },
     "popularProducts": { "type": "relation", "relation": "manyToMany", "target": "api::product.product" },
     "bestSellers": { "type": "relation", "relation": "manyToMany", "target": "api::product.product" },
-    "featuredProducts": { "type": "relation", "relation": "manyToMany", "target": "api::product.product" }
+    "featuredProducts": { "type": "relation", "relation": "manyToMany", "target": "api::product.product" },
+    "shop": { "type": "relation", "relation": "manyToOne", "target": "api::shop.shop" }
   }
 }

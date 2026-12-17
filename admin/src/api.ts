@@ -5,7 +5,48 @@ const API_URL = import.meta.env.VITE_API_URL ?? '';
 let accessToken: string | null = null;
 let refreshPromise: Promise<string> | null = null;
 
-export type AdminUser = { id: number; username: string; email: string };
+export type AdminUser = { id: number; username: string; email: string; userType?: string };
+export type ShopOption = { id: number; name: string; slug: string; tenant: string };
+
+const SHOP_KEY = 'admin.shopSlug';
+let selectedShop: string | null = sessionStorage.getItem(SHOP_KEY);
+export const getSelectedShop = () => selectedShop;
+export function setSelectedShop(slug: string | null) {
+  selectedShop = slug || null;
+  if (selectedShop) sessionStorage.setItem(SHOP_KEY, selectedShop); else sessionStorage.removeItem(SHOP_KEY);
+}
+export async function getShops() {
+  return (await request<{ data: ShopOption[] }>('/manage/shops')).data;
+}
+export type ShopStatus = 'pending' | 'active' | 'suspended' | 'archived';
+export type ShopPlan = 'free' | 'standard' | 'premium';
+export type ManagedShop = ShopOption & {
+  domain: string | null; subdomain: string | null; shopStatus: ShopStatus; plan: ShopPlan; isDefault: boolean;
+  createdAt: string; owner: { id: number; username: string; email: string } | null;
+};
+export type ManagedUser = {
+  id: number; username: string; email: string; userType: 'admin' | 'shop'; blocked: boolean; confirmed: boolean;
+  createdAt: string; shop: { id: number; name: string; slug: string } | null;
+};
+const jsonBody = (data: Record<string, unknown>) => JSON.stringify({ data });
+export async function getManagedShops() {
+  return (await request<{ data: ManagedShop[] }>('/manage/shops')).data;
+}
+export async function createShop(data: Record<string, unknown>) {
+  return (await request<{ data: ManagedShop }>('/manage/shops', { method: 'POST', body: jsonBody(data) })).data;
+}
+export async function updateShop(id: number, data: Record<string, unknown>) {
+  return (await request<{ data: ManagedShop }>(`/manage/shops/${id}`, { method: 'PUT', body: jsonBody(data) })).data;
+}
+export async function getManagedUsers() {
+  return (await request<{ data: ManagedUser[] }>('/manage/users')).data;
+}
+export async function createUser(data: Record<string, unknown>) {
+  return (await request<{ data: ManagedUser }>('/manage/users', { method: 'POST', body: jsonBody(data) })).data;
+}
+export async function updateUser(id: number, data: Record<string, unknown>) {
+  return (await request<{ data: ManagedUser }>(`/manage/users/${id}`, { method: 'PUT', body: jsonBody(data) })).data;
+}
 export type Entry = {
   id: number; documentId?: string; title?: string; name?: string; slug?: string;
   priceCents?: number; originalPriceCents?: number; subtotalCents?: number; totalCents?: number;
@@ -82,6 +123,7 @@ async function request<T>(path: string, init: RequestInit = {}, responseType?: '
         Accept: 'application/json',
         ...(init.body && !(init.body instanceof FormData) ? { 'Content-Type': 'application/json' } : {}),
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        ...(selectedShop ? { 'X-Shop-Slug': selectedShop } : {}),
         ...init.headers,
       },
     });

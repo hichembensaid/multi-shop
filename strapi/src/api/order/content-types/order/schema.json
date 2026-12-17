@@ -12,6 +12,7 @@
   },
   "pluginOptions": {},
   "attributes": {
+    "tenant": { "type": "string" },
     "externalId": {
       "type": "string",
       "unique": true

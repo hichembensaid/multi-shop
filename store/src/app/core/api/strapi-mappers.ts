@@ -39,6 +39,8 @@ export interface SiteSettings {
   siteUrl?: string;
   metaTitle: string;
   metaDescription: string;
+  blogEnabled: boolean;
+  catalogEnabled: boolean;
 }
 
 /** Les médias Strapi sont des chemins (`/uploads/...`) : on n'accepte que chemin relatif ou http(s). */
@@ -237,5 +239,7 @@ export function mapSettings(entry: StrapiSetting, origin = ''): SiteSettings {
     siteUrl: safeUrl(entry.siteUrl).replace(/\/+$/, ''),
     metaTitle: entry.metaTitle ?? '',
     metaDescription: entry.metaDescription ?? '',
+    blogEnabled: entry.moduleBlog !== false,
+    catalogEnabled: entry.moduleCatalog !== false,
   };
 }

@@ -2,6 +2,7 @@ import { factories } from '@strapi/strapi';
 import type { Modules } from '@strapi/strapi';
 import { withEffectivePrice } from '../../../utils/discount';
 import { HOME_POPULATE, homeInput } from '../../../utils/home-management';
+import { resolveShop, shopFilter } from '../../../utils/shop-context';
 
 const PRODUCT_FIELDS = [
   'slug', 'title', 'image', 'images', 'priceCents', 'originalPriceCents',
@@ -26,11 +27,14 @@ const image = { fields: ['url', 'width', 'height'] satisfies Array<'url' | 'widt
 export default factories.createCoreController('api::home.home', ({ strapi }) => ({
   async manageFind(ctx) {
     ctx.set('Cache-Control', 'no-store');
+    const shop = await resolveShop(strapi, ctx);
+    if (!shop) return ctx.forbidden('Aucune boutique n\'est associée à cet utilisateur.');
+    const filters = shopFilter(shop);
     const home = await strapi.documents('api::home.home').findFirst({
-      status: 'draft', populate: HOME_POPULATE,
+      status: 'draft', filters, populate: HOME_POPULATE,
     });
     const published = await strapi.documents('api::home.home').findFirst({
-      status: 'published', fields: ['publishedAt'],
+      status: 'published', filters, fields: ['publishedAt'],
     });
     return this.transformResponse(await this.sanitizeOutput(home, ctx), {
       publishedAt: published?.publishedAt ?? null,
@@ -38,23 +42,27 @@ export default factories.createCoreController('api::home.home', ({ strapi }) => 
   },
 
   async manageUpdate(ctx) {
+    const shop = await resolveShop(strapi, ctx);
+    if (!shop) return ctx.forbidden('Aucune boutique n\'est associée à cet utilisateur.');
     const input = ctx.request.body?.data;
     if (!input || typeof input !== 'object' || Array.isArray(input)) {
       return ctx.badRequest('Missing "data" object in the request body.');
     }
-    const allowed = homeInput(strapi, input);
+    const allowed = homeInput(strapi, input) as Record<string, unknown>;
+    delete allowed.shop;
     await this.validateInput(allowed, ctx);
     const data = await this.sanitizeInput(allowed, ctx) as Modules.Documents.Params.Data.Input<'api::home.home'>;
     const documents = strapi.documents('api::home.home');
-    const current = await documents.findFirst({ status: 'draft' });
+    const filters = shopFilter(shop);
+    const current = await documents.findFirst({ status: 'draft', filters });
     const saved = current
       ? await documents.update({ documentId: current.documentId, status: 'draft', data })
-      : await documents.create({ status: 'draft', data });
+      : await documents.create({ status: 'draft', data: { ...data, shop: shop.documentId } as typeof data });
     if (!saved) return ctx.notFound('Home draft not found.');
     const home = await documents.findOne({
       documentId: saved.documentId, status: 'draft', populate: HOME_POPULATE,
     });
-    const published = await documents.findFirst({ status: 'published', fields: ['publishedAt'] });
+    const published = await documents.findFirst({ status: 'published', filters, fields: ['publishedAt'] });
     ctx.set('Cache-Control', 'no-store');
     return this.transformResponse(await this.sanitizeOutput(home, ctx), {
       publishedAt: published?.publishedAt ?? null,
@@ -62,8 +70,10 @@ export default factories.createCoreController('api::home.home', ({ strapi }) => 
   },
 
   async publish(ctx) {
+    const shop = await resolveShop(strapi, ctx);
+    if (!shop) return ctx.forbidden('Aucune boutique n\'est associée à cet utilisateur.');
     const documents = strapi.documents('api::home.home');
-    const current = await documents.findFirst({ status: 'draft' });
+    const current = await documents.findFirst({ status: 'draft', filters: shopFilter(shop) });
     if (!current) return ctx.notFound('Home draft not found.');
     // The Document Service performs strict native publication validation.
     await documents.publish({ documentId: current.documentId });
@@ -77,9 +87,12 @@ export default factories.createCoreController('api::home.home', ({ strapi }) => 
   },
 
   async find(ctx) {
+    const shop = await resolveShop(strapi, ctx);
+    if (!shop) return ctx.notFound('Boutique introuvable.');
     // The public projection cannot be overridden to request drafts or other relations.
     const home = await strapi.documents('api::home.home').findFirst({
       status: 'published',
+      filters: shopFilter(shop),
       populate: {
         popularTerms: true,
         homeIntro: { populate: ['primaryButton', 'secondaryButton'] },

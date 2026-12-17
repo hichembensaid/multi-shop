@@ -3,6 +3,7 @@ import type localProvider from '@strapi/provider-upload-local';
 import path from 'node:path';
 import { optimizeImage } from './image-optimize';
 import { deleteVariants, isVariantName, writeVariants } from './image-variants';
+import { resolveShop } from './shop-context';
 
 type LocalProvider = ReturnType<typeof localProvider.init>;
 type UploadFile = Parameters<LocalProvider['upload']>[0];
@@ -23,10 +24,18 @@ export async function configureCommerceUploads(strapi: Core.Strapi) {
     return folder !== undefined && COMMERCE_FOLDERS.includes(folder) ? folder : undefined;
   }
 
-  function fileFolder(file: UploadFile): CommerceFolder | undefined {
-    const match = /^\/uploads\/([a-z]+)\//.exec(file.url ?? '');
-    const name = match?.[1] as CommerceFolder | undefined;
-    return name && COMMERCE_FOLDERS.includes(name) ? name : undefined;
+  // Sous-dossier d'un fichier commerce, éventuellement sous celui de sa boutique : "product" ou "<boutique>/product".
+  function fileFolder(file: UploadFile): string | undefined {
+    const match = /^\/uploads\/((?:[^/]+\/)*([a-z]+))\/[^/]+$/.exec(file.url ?? '');
+    return match && COMMERCE_FOLDERS.includes(match[2] as CommerceFolder) ? match[1] : undefined;
+  }
+
+  // Slug de la boutique de la requête : ses fichiers vont dans uploads/<slug>/<dossier>/.
+  async function requestedShopFolder(): Promise<string | undefined> {
+    const ctx = strapi.requestContext.get();
+    if (!ctx) return undefined;
+    const shop = await resolveShop(strapi, ctx);
+    return shop?.slug || undefined;
   }
 
   async function ensureVariants(file: UploadFile, folder?: string) {
@@ -35,7 +44,7 @@ export async function configureCommerceUploads(strapi: Core.Strapi) {
     const dir = path.posix.dirname(file.hash ?? '');
     const name = `${path.posix.basename(file.hash ?? '')}${file.ext ?? ''}`;
     const sub = dir && dir !== '.' ? dir : folder;
-    if (sub !== 'product' || !file.buffer || !file.mime?.startsWith('image/') || isVariantName(name)) return;
+    if (!sub || path.posix.basename(sub) !== 'product' || !file.buffer || !file.mime?.startsWith('image/') || isVariantName(name)) return;
     try {
       await writeVariants(file.buffer, path.join(strapi.dirs.static.public, 'uploads', sub), name);
     } catch (error) {
@@ -46,13 +55,22 @@ export async function configureCommerceUploads(strapi: Core.Strapi) {
   // 1) Rattacher les uploads ?mediaFolder= au dossier de la médiathèque pour
   // qu'ils soient visibles dans l'admin (le routage disque est générique).
   const FOLDER_UID = 'plugin::upload.folder';
-  async function ensureUploadFolder(name: string): Promise<number | undefined> {
-    const existing = await strapi.db.query(FOLDER_UID).findOne({ where: { name } });
-    if (existing) return existing.id as number;
+  async function ensureUploadFolder(name: string, shopFolder?: string): Promise<number | undefined> {
     const folders = await strapi.db.query(FOLDER_UID).findMany({ populate: { parent: true } });
-    const rootFolder = folders.find((folder) => !folder.parent);
-    const created = await strapi.plugin('upload').service('folder').create({ name, parent: rootFolder?.id });
-    return created?.id as number | undefined;
+    const rootFolder = folders.find((folder) => folder.path === '/1') ?? folders.find((folder) => !folder.parent);
+    let parentId = rootFolder?.id as number | undefined;
+    for (const segment of shopFolder ? [shopFolder, name] : [name]) {
+      const existing = folders.find((folder) => folder.name === segment
+        && (shopFolder ? folder.parent?.id === parentId : true));
+      if (existing) {
+        parentId = existing.id as number;
+        continue;
+      }
+      const created = await strapi.plugin('upload').service('folder').create({ name: segment, parent: parentId });
+      folders.push({ ...created, parent: { id: parentId } });
+      parentId = created?.id as number | undefined;
+    }
+    return parentId;
   }
 
   const uploadService = strapi.plugin('upload').service('upload') as {
@@ -62,7 +80,7 @@ export async function configureCommerceUploads(strapi: Core.Strapi) {
   uploadService.upload = async (payload, opts) => {
     const folder = requestedFolder();
     if (folder && payload?.data) {
-      const folderId = await ensureUploadFolder(folder);
+      const folderId = await ensureUploadFolder(folder, await requestedShopFolder());
       if (folderId) {
         // En envoi multi-fichiers, fileInfo est un TABLEAU (une entrée par
         // fichier) : le propager en objet ne garderait le dossier que sur le
@@ -153,9 +171,9 @@ export async function configureCommerceUploads(strapi: Core.Strapi) {
     const name = file.url?.startsWith('/uploads/')
       ? path.posix.basename(file.url)
       : `${path.posix.basename(file.hash ?? '')}${file.ext ?? ''}`;
-    const folder = (sub !== '.' ? sub : '').split('/')[0];
-    if ((COMMERCE_FOLDERS.includes(folder as CommerceFolder) ? folder : fileFolder(file)) === 'product'
-      && !isVariantName(name)) {
+    const folder = path.posix.basename(sub !== '.' ? sub : '');
+    if ((COMMERCE_FOLDERS.includes(folder as CommerceFolder) ? folder : path.posix.basename(fileFolder(file) ?? ''))
+      === 'product' && !isVariantName(name)) {
       await deleteVariants(path.join(strapi.dirs.static.public, 'uploads', sub !== '.' ? sub : 'product'), name);
     }
   };

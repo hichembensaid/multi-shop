@@ -1,5 +1,5 @@
 {
-  "kind": "singleType",
+  "kind": "collectionType",
   "collectionName": "settings",
   "info": {
     "singularName": "setting",
@@ -41,6 +41,11 @@
     "siteUrl": { "type": "string" },
     "robotsTxt": { "type": "text" },
     "llmsTxt": { "type": "text" },
-    "sitemapExclude": { "type": "text" }
+    "sitemapExclude": { "type": "text" },
+    "moduleCatalog": { "type": "boolean", "default": true },
+    "moduleBlog": { "type": "boolean", "default": true },
+    "moduleReservation": { "type": "boolean", "default": false },
+    "moduleShowcase": { "type": "boolean", "default": false },
+    "shop": { "type": "relation", "relation": "manyToOne", "target": "api::shop.shop" }
   }
 }

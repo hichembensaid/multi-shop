@@ -13,6 +13,8 @@ import { pageContentToBlocks } from './utils/page-content';
 import { prepareMessagePermissions } from './utils/message-permissions';
 import { prepareHomePermissions } from './utils/home-management';
 import { backfillMissingOriginalPrices, normalizeImportedPricing } from './utils/import-product-pricing';
+import { assignOrphansToShop, assignOrphansToTenant, ensureDefaultShop, getDefaultShop, shopFilter } from './utils/shop-context';
+import { registerTenantMiddleware } from './utils/tenant-middleware';
 
 interface Product {
   id: string;
@@ -412,7 +414,8 @@ async function preparePages(strapi: Core.Strapi) {
 // Pré-remplit robots.txt et llms.txt (modifiables depuis l'admin) tant qu'ils sont vides.
 async function seedSeoFiles(strapi: Core.Strapi) {
   const settings = strapi.documents('api::setting.setting');
-  const current = await settings.findFirst();
+  const shop = await getDefaultShop(strapi);
+  const current = shop ? await settings.findFirst({ filters: shopFilter(shop) }) : null;
   if (!current) return;
   const origin = (process.env.SITE_URL || 'http://localhost:4000').replace(/\/+$/, '');
   const data: Record<string, string> = {};
@@ -465,9 +468,13 @@ async function seedSeoFiles(strapi: Core.Strapi) {
 // la modification aux rôles qui peuvent déjà modifier un produit.
 async function prepareSettings(strapi: Core.Strapi) {
   const settings = strapi.documents('api::setting.setting');
-  if (!(await settings.findFirst())) {
+  const shop = await ensureDefaultShop(strapi, SHOP_NAME);
+  await assignOrphansToShop(strapi, ['api::setting.setting', 'api::home.home'], shop);
+  await assignOrphansToTenant(strapi, shop);
+  if (!(await settings.findFirst({ filters: shopFilter(shop) }))) {
     await settings.create({
       data: {
+        shop: shop.documentId,
         siteName: SHOP_NAME,
         tagline: 'Votre boutique en ligne',
         email: 'contact@maboutique.example',
@@ -505,7 +512,9 @@ async function prepareSettings(strapi: Core.Strapi) {
 }
 
 export default {
-  register(/* { strapi }: { strapi: Core.Strapi } */) {},
+  register({ strapi }: { strapi: Core.Strapi }) {
+    registerTenantMiddleware(strapi);
+  },
 
   async bootstrap({ strapi }: { strapi: Core.Strapi }) {
     watchSitemapChanges(strapi);
@@ -519,6 +528,7 @@ export default {
     await backfillMissingOriginalPrices(strapi);
     await prepareSettings(strapi);
     await preparePages(strapi);
+    await assignOrphansToTenant(strapi, await ensureDefaultShop(strapi, SHOP_NAME));
     await migrateShopBrand(strapi);
     await backfillOrderHistory(strapi);
     await prepareMessagePermissions(strapi);

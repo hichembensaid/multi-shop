@@ -3,6 +3,8 @@ import { RouterLink } from '@angular/router';
 import { CategoriesService } from '../../core/data/categories.service';
 import { ThemeService } from '../../core/theme.service';
 import { categoryPath } from '../../core/storefront-paths';
+import { CONTENT_PAGES } from '../../core/content-pages';
+import { PageVisibilityService } from '../../core/data/page-visibility.service';
 import { SiteSettingsService } from '../../core/data/site-settings.service';
 
 @Component({
@@ -14,6 +16,8 @@ import { SiteSettingsService } from '../../core/data/site-settings.service';
 })
 export class Sidenav {
   protected readonly site = inject(SiteSettingsService);
+  protected readonly pageLinks = inject(PageVisibilityService);
+  protected readonly pages = CONTENT_PAGES;
   readonly open = model(false);
 
   protected readonly theme = inject(ThemeService);
@@ -23,7 +27,7 @@ export class Sidenav {
 
   constructor() {
     effect(() => {
-      if (this.open()) untracked(() => this.categoryData.load());
+      if (this.open() && this.site.catalogEnabled()) untracked(() => this.categoryData.load());
     });
   }
 

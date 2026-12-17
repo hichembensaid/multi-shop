@@ -1,0 +1,42 @@
+{
+  "kind": "collectionType",
+  "collectionName": "shops",
+  "info": {
+    "singularName": "shop",
+    "pluralName": "shops",
+    "displayName": "Shop",
+    "description": "Boutique (tenant) du multi-site"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "tenant": { "type": "string", "unique": true, "required": true, "minLength": 2, "maxLength": 60 },
+    "name": { "type": "string", "required": true, "minLength": 2, "maxLength": 120 },
+    "slug": { "type": "uid", "targetField": "name", "required": true },
+    "domain": { "type": "string", "unique": true },
+    "subdomain": { "type": "string", "unique": true },
+    "shopStatus": {
+      "type": "enumeration",
+      "enum": ["pending", "active", "suspended", "archived"],
+      "default": "pending",
+      "required": true
+    },
+    "isDefault": { "type": "boolean", "default": false },
+    "locale": { "type": "string", "default": "fr" },
+    "timezone": { "type": "string", "default": "Africa/Tunis" },
+    "plan": {
+      "type": "enumeration",
+      "enum": ["free", "standard", "premium"],
+      "default": "free"
+    },
+    "settings": { "type": "json" },
+    "owner": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "plugin::users-permissions.user",
+      "inversedBy": "shop"
+    }
+  }
+}

@@ -5,6 +5,7 @@ import { catchError, map, of, startWith, Subject, switchMap } from 'rxjs';
 import type { SwiperOptions } from 'swiper/types';
 import { ApiError, toApiError } from '../../core/api/api-error';
 import { HomeApi } from '../../core/data/home.api';
+import { SiteSettingsService } from '../../core/data/site-settings.service';
 import { HomeContent } from '../../core/models/home';
 import { ProductCardFeatured } from '../../shared/product-card-featured/product-card-featured';
 import { ProductCardFlash } from '../../shared/product-card-flash/product-card-flash';
@@ -33,13 +34,14 @@ type HomeState =
     SectionHeading,
     SwiperDirective,
   ],
-  templateUrl: './home.html',
+  templateUrl: '../../sites/default/pages/home.html',
   // Les styles du thème ciblent `.home-page` comme ancêtre.
   host: { class: 'home-page', style: 'display: block' },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Home {
   protected readonly router = inject(Router);
+  protected readonly site = inject(SiteSettingsService);
   private readonly api = inject(HomeApi);
   private readonly refresh = new Subject<void>();
   protected readonly state = toSignal(

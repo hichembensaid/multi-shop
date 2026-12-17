@@ -205,6 +205,20 @@ CORS_ORIGIN=http://localhost:5173,http://localhost:4173,https://admin.example.co
 
 - Développement : `http://localhost:5173` (Vite), `http://localhost:4173` (preview)
 - Production : origine(s) du frontend configurée(s) dans `CORS_ORIGIN`
+- Multi-site : les domaines et sous-domaines des boutiques actives sont ajoutés automatiquement (cache 60 s)
+
+### Multi-site : sécurité du tenant
+
+```bash
+# strapi/.env et environnement du SSR du store : même valeur secrète (ex. openssl rand -hex 32)
+INTERNAL_API_KEY=...
+# Domaines parents des sous-domaines de boutiques (défaut en production : lart-du-meuble.tn)
+SHOP_BASE_DOMAINS=lart-du-meuble.tn
+```
+
+- Un visiteur ne choisit pas sa boutique librement : `x-shop-slug` n'est accepté que si l'`Origin`/`Referer` appartient à cette boutique (domaine, slug ou sous-domaine).
+- Le SSR du store envoie `x-internal-key` : avec la bonne clé, `x-shop-slug` et `x-forwarded-host` sont acceptés.
+- En production, sans `INTERNAL_API_KEY`, aucun appel n'est considéré comme interne (hors production, tout l'est).
 
 ### Avec Nginx (même origine)
 

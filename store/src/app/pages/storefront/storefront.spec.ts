@@ -11,6 +11,7 @@ import { CartService } from '../../core/cart.service';
 import { CategoryContent, ProductContent, ShopContent, StorefrontApi, StorefrontContent } from '../../core/data/storefront.api';
 import { FilterPanel } from '../../core/filter-panel';
 import { ContentApi } from '../../core/data/content.api';
+import { mapSettings } from '../../core/api/strapi-mappers';
 import { CONTENT_PAGES } from '../../core/content-pages';
 import { Storefront } from './storefront';
 
@@ -53,6 +54,7 @@ describe('Hierarchical storefront routes', () => {
         { provide: ContentApi, useValue: {
           page: () => of({ slug: 'a-propos', title: 'À propos', content: [] }),
           pageSlugs,
+          settings: () => of(mapSettings({ id: 1, documentId: 'settings' })),
         } },
       ],
     });

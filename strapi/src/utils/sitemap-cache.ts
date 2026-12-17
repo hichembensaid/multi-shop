@@ -3,11 +3,14 @@ import type { Core } from '@strapi/strapi';
 export type SitemapUrl = { path: string; lastmod?: string; changefreq: string; priority: string };
 
 const MAX_AGE_MS = 60 * 60 * 1000; // filet de sécurité : régénération au moins toutes les heures
-let cache: { at: number; urls: SitemapUrl[] } | null = null;
+const cache = new Map<string, { at: number; urls: SitemapUrl[] }>();
 
-export const getSitemapCache = () => (cache && Date.now() - cache.at < MAX_AGE_MS ? cache.urls : null);
-export const setSitemapCache = (urls: SitemapUrl[]) => { cache = { at: Date.now(), urls }; };
-export const invalidateSitemapCache = () => { cache = null; };
+export const getSitemapCache = (key: string) => {
+  const entry = cache.get(key);
+  return entry && Date.now() - entry.at < MAX_AGE_MS ? entry.urls : null;
+};
+export const setSitemapCache = (key: string, urls: SitemapUrl[]) => { cache.set(key, { at: Date.now(), urls }); };
+export const invalidateSitemapCache = () => { cache.clear(); };
 
 const MODELS = new Set([
   'api::product.product',

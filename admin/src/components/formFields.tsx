@@ -40,6 +40,21 @@ export function FormField({
   );
 }
 
+export function CheckboxField({ label, name, checked, onChange, hint }: {
+  label: string;
+  name: string;
+  checked: boolean;
+  onChange: (name: string, value: FieldValue) => void;
+  hint?: string;
+}) {
+  return (
+    <label className="checkbox-card">
+      <input type="checkbox" checked={checked} onChange={(event) => onChange(name, event.target.checked)} />
+      <span>{label}{hint && <small>{hint}</small>}</span>
+    </label>
+  );
+}
+
 export function ImageUploadField({ label, name, value, setValue, files, setFiles, multiple = false }: {
   label: string;
   name: string;

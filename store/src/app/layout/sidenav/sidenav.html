@@ -13,6 +13,7 @@
         </div>
       </div>
     </div>
+    @if (site.catalogEnabled()) {
     <div aria-live="polite" [attr.aria-busy]="categoryData.status() === 'loading'">
       @if (categoryData.status() === 'loading') {
         <p class="text-white" role="status">Chargement des catégories...</p>
@@ -38,6 +39,20 @@
       }
       <li><a routerLink="/boutique" (click)="close()"><i class="ti ti-shopping-bag" aria-hidden="true"></i>Tous les produits</a></li>
     </ul>
+    } @else {
+      <ul class="sidenav-nav ps-0" aria-label="Navigation">
+        <li><a routerLink="/" (click)="close()"><i class="ti ti-home" aria-hidden="true"></i>Accueil</a></li>
+        @if (site.blogEnabled()) {
+          <li><a routerLink="/blog" (click)="close()"><i class="ti ti-news" aria-hidden="true"></i>Blog</a></li>
+        }
+        @for (page of pages; track page.slug) {
+          @if (pageLinks.isVisible('/' + page.slug)) {
+            <li><a [routerLink]="'/' + page.slug" (click)="close()"><i class="ti ti-file-text" aria-hidden="true"></i>{{ page.title }}</a></li>
+          }
+        }
+        <li><a routerLink="/contact" (click)="close()"><i class="ti ti-message" aria-hidden="true"></i>Contact</a></li>
+      </ul>
+    }
   </div>
 </div>
 @if (open()) {
