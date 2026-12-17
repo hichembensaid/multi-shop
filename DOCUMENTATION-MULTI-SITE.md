@@ -42,7 +42,7 @@ Les dossiers commençant par `_` ne sont pas des sites.
 1. `generate-sites.mjs` (lancé par les hooks npm `pre*` : start, build, test, watch…) liste `sites/*/index.ts` et écrit `sites.generated.ts`.
 2. `SiteService` résout le site depuis le host, puis charge les CSS dans l'ordre : `tokens.css` du site, CSS partagés (`/sites/_shared/*`), autres CSS du site.
 3. `angular.json` copie les CSS : `sites/<id>/styles/*.css` vers `/sites/<id>/styles/` et `_core/styles/*.css` vers `/sites/_shared/`.
-4. `home` et `footer` sont génériques ; les textes viennent de `site.config` (`footerIntro`, `footerUniverses`). Une surcharge reste possible via `views` (repli sur `DEFAULT_VIEWS`).
+4. `home` et `footer` sont génériques ; les textes viennent de `site.config` (`footerIntro`). Une surcharge reste possible via `views` (repli sur `DEFAULT_VIEWS`).
 
 ## 4. Créer un nouveau site
 

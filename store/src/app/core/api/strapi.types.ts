@@ -104,6 +104,7 @@ export interface StrapiPageEntry extends StrapiEntity {
 export interface StrapiSetting extends StrapiEntity {
   siteName?: string | null;
   tagline?: string | null;
+  footerText?: string | null;
   logo?: string | null;
   favicon?: string | null;
   email?: string | null;

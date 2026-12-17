@@ -12,8 +12,6 @@ export type SiteViewLoader = () => Promise<Type<unknown>>;
 export interface SiteConfig {
   /** Paragraphe de présentation du pied de page. */
   footerIntro?: string;
-  /** Liens « univers » du pied de page ; `cat: null` = lien vers la boutique sans filtre. */
-  footerUniverses?: { label: string; cat: string | null }[];
 }
 
 export interface SiteDefinition {

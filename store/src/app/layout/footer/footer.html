@@ -4,21 +4,11 @@
       <div class="site-footer-intro">
         <a class="site-footer-brand" routerLink="/" [attr.aria-label]="site.data()?.siteName ? site.data()?.siteName + ', accueil' : 'Accueil'"><app-brand-logo /></a>
         @if (site.data()?.tagline) { <p class="site-footer-tagline">{{ site.data()?.tagline }}</p> }
-        <p>{{ intro }}</p>
+        <p>{{ intro() }}</p>
         @if (site.catalogEnabled()) {
         <a class="site-footer-discover" routerLink="/boutique">Explorer la collection <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
         }
       </div>
-      @if (site.catalogEnabled()) {
-      <nav class="site-footer-links" aria-label="Nos univers">
-        <h2>Nos univers</h2>
-        <ul>
-          @for (item of universes; track item.label) {
-            <li><a routerLink="/boutique" [queryParams]="item.cat ? { cat: item.cat } : null">{{ item.label }}</a></li>
-          }
-        </ul>
-      </nav>
-      }
       @if (shopLinks().length) {
       <nav class="site-footer-links" aria-label="Boutique et compte">
         <h2>Boutique</h2>

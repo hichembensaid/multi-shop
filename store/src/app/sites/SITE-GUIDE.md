@@ -20,7 +20,7 @@ npm run site:import -- ../store/src/app/sites/<id>/seed   # importe le seed dans
 
 ```
 sites/<id>/
-  index.ts          export const site: SiteDefinition (id, domains, config.footerIntro/footerUniverses)
+  index.ts          export const site: SiteDefinition (id, domains, config.footerIntro)
   styles/tokens.css jetons de couleurs (seul CSS propre au site ; le reste est partagé dans _core/styles)
   seed/seed.json    données Strapi
   seed/images/      logo, favicon, hero, bannière, images produits/blog
@@ -47,7 +47,6 @@ Définir tous les jetons de `_template/styles/tokens.css` (`--color-*`, `--lart-
   et `flashProducts | popularProducts | bestSellers | featuredProducts` = `"all"` ou liste de slugs produits
 
 Slugs uniques, références résolues, images existantes, aucun marqueur `__XXX__` restant : `site:check` le vérifie.
-Les `footerUniverses[].cat` de `index.ts` doivent être des slugs de `seed.categories`.
 
 ## Checklist
 

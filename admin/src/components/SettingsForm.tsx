@@ -9,6 +9,7 @@ const sections: { title: string; fields: Field[] }[] = [
   { title: 'Identité', fields: [
     { name: 'siteName', label: 'Nom de la boutique', required: true },
     { name: 'tagline', label: 'Slogan' },
+    { name: 'footerText', label: 'Texte du pied de page', multiline: true },
     { name: 'currency', label: 'Devise', placeholder: 'DT' },
     { name: 'copyright', label: 'Mention de copyright' },
     { name: 'siteUrl', label: 'URL publique du site (sitemap, robots.txt, llms.txt)', type: 'url', placeholder: 'http://localhost:4200' },

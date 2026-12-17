@@ -17,18 +17,9 @@ export class Footer {
   protected readonly pageLinks = inject(PageVisibilityService);
   private readonly siteConfig = inject(SiteService).site.config ?? {};
 
-  protected readonly universes = this.siteConfig.footerUniverses ?? [
-    { label: 'Séjours', cat: 'salon' },
-    { label: 'Chambres à coucher', cat: 'chambre' },
-    { label: 'Salles à manger', cat: 'salle-a-manger' },
-    { label: 'Bureautique', cat: 'bureau' },
-    { label: 'Cuisines', cat: null },
-    { label: 'Rangement', cat: null },
-  ];
-
-  protected readonly intro =
-    this.siteConfig.footerIntro ??
-    'Séjours, chambres à coucher, salles à manger, bureautique, cuisines et solutions de rangement en Tunisie.';
+  protected readonly intro = computed(() =>
+    this.site.data()?.footerText ||
+    (this.siteConfig.footerIntro ?? ''));
 
   protected readonly shopLinks = computed(() => {
     const catalog = this.site.catalogEnabled();

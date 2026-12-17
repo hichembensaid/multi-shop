@@ -117,10 +117,6 @@ function checkSite(id) {
     }
   }
 
-  // le footer pointe vers des catégories du seed
-  for (const cat of [...indexSource.matchAll(/cat:\s*'([^']+)'/g)].map((m) => m[1])) {
-    if (!categories.has(cat)) fail(`index.ts : footerUniverses.cat « ${cat} » absent de seed.categories`);
-  }
   return errors;
 }
 

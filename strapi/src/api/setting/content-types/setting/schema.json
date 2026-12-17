@@ -14,6 +14,7 @@
   "attributes": {
     "siteName": { "type": "string", "required": true },
     "tagline": { "type": "string" },
+    "footerText": { "type": "text" },
     "logo": { "type": "string" },
     "favicon": { "type": "string" },
     "email": { "type": "email" },

@@ -1095,6 +1095,7 @@ export interface ApiSettingSetting extends Struct.CollectionTypeSchema {
     email: Schema.Attribute.Email;
     facebookUrl: Schema.Attribute.String;
     favicon: Schema.Attribute.String;
+    footerText: Schema.Attribute.Text;
     instagramUrl: Schema.Attribute.String;
     latitude: Schema.Attribute.Decimal;
     llmsTxt: Schema.Attribute.Text;

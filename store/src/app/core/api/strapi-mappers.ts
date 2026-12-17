@@ -21,6 +21,7 @@ export interface StaticPage {
 export interface SiteSettings {
   siteName: string;
   tagline: string;
+  footerText?: string;
   logo: string;
   favicon: string;
   email: string;
@@ -223,6 +224,7 @@ export function mapSettings(entry: StrapiSetting, origin = ''): SiteSettings {
   return {
     siteName: entry.siteName ?? '',
     tagline: entry.tagline ?? '',
+    footerText: entry.footerText?.trim() ?? '',
     logo: mediaUrl(entry.logo, origin),
     favicon: mediaUrl(entry.favicon, origin),
     email: entry.email ?? '',
