@@ -8,6 +8,7 @@ export default {
     route('GET', '/manage/shops', 'manageList'),
     route('POST', '/manage/shops', 'manageCreateShop'),
     route('PUT', '/manage/shops/:id', 'manageUpdateShop'),
+    route('POST', '/manage/shops/:id/delete', 'manageDeleteShop'),
     route('GET', '/manage/users', 'manageListUsers'),
     route('POST', '/manage/users', 'manageCreateUser'),
     route('PUT', '/manage/users/:id', 'manageUpdateUser'),

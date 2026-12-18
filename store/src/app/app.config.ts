@@ -11,7 +11,7 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideHttpClient(withFetch(), withInterceptors([tenantInterceptor])),
-    provideAppInitializer(() => inject(SiteService).loadStyles()),
+    provideAppInitializer(() => inject(SiteService).init()),
     { provide: TitleStrategy, useClass: SiteTitleStrategy },
     provideRouter(routes, withInMemoryScrolling({ scrollPositionRestoration: 'top', anchorScrolling: 'enabled' }))
   ]

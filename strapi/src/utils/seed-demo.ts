@@ -1,0 +1,173 @@
+import { copyFileSync, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { basename, extname, join } from 'node:path';
+import sharp from 'sharp';
+import type { Core } from '@strapi/strapi';
+import { storeDir } from './site-folder';
+
+type Shop = { documentId: string; tenant?: string | null; name?: string | null; domain?: string | null; slug?: string | null };
+
+const MIME: Record<string, string> = { '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml' };
+const block = (text: string) => String(text).split(/\n{2,}/).map((part) => ({ type: 'paragraph', children: [{ type: 'text', text: part }] }));
+const heading = (level: number, text: string) => ({ type: 'heading', level, children: [{ type: 'text', text }] });
+
+/**
+ * Alimente une nouvelle boutique avec des données fictives (lorem ipsum) issues de store/src/app/sites/_template/seed :
+ * catégories, produits, blog, pages, réglages, logo et page d'accueil complète. Ne fait rien si la boutique a déjà des produits.
+ * Hors développement local (dossier du store absent), les données fictives ne sont pas créées.
+ */
+export async function seedDemoShop(strapi: Core.Strapi, shop: Shop): Promise<void> {
+  const tenant = shop.tenant;
+  const dir = storeDir();
+  if (!tenant || !dir) return;
+  const templateDir = join(dir, 'src', 'app', 'sites', '_template', 'seed');
+  const seedFile = join(templateDir, 'seed.json');
+  if (!existsSync(seedFile)) return;
+
+  const docs = (uid: string) => (strapi as any).documents(uid);
+  if (await docs('api::product.product').findFirst({ filters: { tenant } })) return;
+
+  const name = shop.name || tenant;
+  const values: Record<string, string> = {
+    __ID__: tenant, __NAME__: name, __DOMAIN__: shop.domain || `${shop.slug || tenant}.tn`,
+    __TAGLINE__: `Bienvenue chez ${name}`, __CATEGORY_NAME__: 'Catégorie',
+  };
+  let raw = readFileSync(seedFile, 'utf8');
+  for (const [marker, value] of Object.entries(values)) raw = raw.replaceAll(marker, JSON.stringify(value).slice(1, -1));
+  const seed = JSON.parse(raw);
+
+  const asset = (relative: string) => join(templateDir, relative);
+  const root = process.cwd();
+
+  const folderQuery = strapi.db.query('plugin::upload.folder');
+  const folderService = strapi.plugin('upload').service('folder');
+  const ensureFolder = async (folderName: string, parent: number) =>
+    (await folderQuery.findMany({ populate: { parent: true } })).find((f: any) => f.name === folderName && f.parent?.id === parent)
+      ?? folderService.create({ name: folderName, parent }, { user: { id: 1 } });
+  const tenantFolder = async (folderName: string) => {
+    const rootFolder = await folderQuery.findOne({ where: { path: '/1' } });
+    return ensureFolder(folderName, (await ensureFolder(tenant, rootFolder.id)).id);
+  };
+  const upload = async (relative: string, folderName: string) => {
+    const source = asset(relative);
+    const fileName = basename(source);
+    const tmp = join(tmpdir(), `${tenant}-${fileName}`);
+    copyFileSync(source, tmp);
+    const [file] = await strapi.plugin('upload').service('upload').upload({
+      data: { fileInfo: { name: fileName, folder: (await tenantFolder(folderName)).id } },
+      files: { filepath: tmp, originalFilename: fileName, mimetype: MIME[extname(fileName).toLowerCase()] || 'application/octet-stream', size: statSync(tmp).size },
+    });
+    return file;
+  };
+  // Copie l'image dans public/uploads/<tenant>/<kind>/ avec ses variantes small_/large_ (attendues par la vitrine),
+  // puis l'enregistre dans la médiathèque (dossier <tenant>/<kind>).
+  const copyImage = async (relative: string | undefined, kind: string) => {
+    if (!relative) return null;
+    const source = asset(relative);
+    const fileName = basename(source);
+    const ext = extname(fileName).toLowerCase();
+    const target = join(root, 'public', 'uploads', tenant, kind);
+    mkdirSync(target, { recursive: true });
+    copyFileSync(source, join(target, fileName));
+    const url = `/uploads/${tenant}/${kind}/${fileName}`;
+    try {
+      const hash = basename(fileName, ext);
+      const formats: Record<string, unknown> = {};
+      const original = await sharp(source).metadata();
+      for (const [prefix, width] of Object.entries({ small: 500, large: 1000 })) {
+        const variant = `${prefix}_${fileName}`;
+        const buffer = await sharp(source).rotate().resize({ width, withoutEnlargement: true })
+          .webp({ quality: 80 }).toBuffer();
+        writeFileSync(join(target, variant), buffer);
+        const meta = await sharp(buffer).metadata();
+        formats[prefix] = {
+          name: variant, hash: `${prefix}_${hash}`, ext, mime: MIME[ext], path: null, width: meta.width, height: meta.height,
+          size: Number((buffer.length / 1024).toFixed(2)), sizeInBytes: buffer.length, url: `/uploads/${tenant}/${kind}/${variant}`,
+        };
+      }
+      const query = strapi.db.query('plugin::upload.file');
+      if (!(await query.findOne({ where: { url } }))) {
+        const folder = await tenantFolder(kind);
+        await query.create({
+          data: {
+            name: fileName, hash, ext, mime: MIME[ext], size: Number((statSync(source).size / 1024).toFixed(2)),
+            width: original.width ?? null, height: original.height ?? null, formats,
+            provider: 'local', url, folderPath: folder.path, folder: folder.id,
+          },
+        });
+      }
+    } catch (error) {
+      strapi.log.warn(`Image ${url} : variantes ou médiathèque non générées (${(error as Error).message}).`);
+    }
+    return url;
+  };
+  const upsert = async (uid: string, slug: string, data: Record<string, unknown>) => {
+    const existing = await docs(uid).findFirst({ filters: { slug, tenant } });
+    return existing ?? docs(uid).create({ data: { ...data, slug, tenant }, status: 'published' });
+  };
+
+  const categories: Record<string, any> = {};
+  for (const { slug, ...rest } of seed.categories ?? []) categories[slug] = await upsert('api::category.category', slug, { isActive: true, ...rest });
+  const blogCategories: Record<string, any> = {};
+  for (const { slug, ...rest } of seed.blogCategories ?? []) blogCategories[slug] = await upsert('api::blog-category.blog-category', slug, { isActive: true, ...rest });
+
+  for (const { slug, description, image, categories: cats = [], ...rest } of seed.products ?? []) {
+    const url = await copyImage(image, 'product');
+    await upsert('api::product.product', slug, {
+      stockStatus: 'in_stock', stockQuantity: 10, isActive: true, ...rest,
+      description: block(description || rest.title), image: url, images: url ? [url] : [],
+      categories: cats.map((c: string) => categories[c]?.documentId).filter(Boolean),
+    });
+  }
+  for (const { slug, content, image, category, ...rest } of seed.blogs ?? []) {
+    await upsert('api::blog.blog', slug, {
+      authorName: name, publishedDate: new Date().toISOString(), readingTime: 3, ...rest,
+      content: block(content || rest.excerpt || rest.title), image: await copyImage(image, 'blog'),
+      category: blogCategories[category]?.documentId,
+    });
+  }
+
+  const settingsDocs = docs('api::setting.setting');
+  const settings = await settingsDocs.findFirst({ filters: { shop: { documentId: shop.documentId } } });
+  if (settings) {
+    const { logo, favicon, ...settingsData } = seed.settings ?? {};
+    const patch: Record<string, unknown> = {};
+    for (const [key, value] of Object.entries(settingsData)) if (settings[key] === null || settings[key] === undefined || settings[key] === '') patch[key] = value;
+    if (logo && !settings.logo) patch.logo = (await upload(logo, 'setting')).url;
+    if (favicon && !settings.favicon) patch.favicon = (await upload(favicon, 'setting')).url;
+    if (Object.keys(patch).length) await settingsDocs.update({ documentId: settings.documentId, data: patch });
+  }
+
+  for (const page of seed.pages ?? []) {
+    const sections = page.sections ?? [];
+    const existing = await docs('api::page.page').findFirst({ filters: { slug: page.slug, tenant } });
+    const data = {
+      slug: page.slug, title: page.title, tenant, isActive: true,
+      metaTitle: `${page.title} | ${name}`, metaDescription: sections[0]?.text || page.title,
+      content: [heading(1, page.title), ...sections.flatMap((s: any) => [heading(2, s.heading), ...block(s.text)])],
+    };
+    if (existing) await docs('api::page.page').update({ documentId: existing.documentId, data });
+    else await docs('api::page.page').create({ data });
+  }
+
+  const home = seed.home;
+  if (home && !(await docs('api::home.home').findFirst({ status: 'published', filters: { shop: { documentId: shop.documentId } } }))) {
+    const all = await docs('api::product.product').findMany({ status: 'published', filters: { tenant }, fields: ['documentId', 'slug'] });
+    const ids = all.map((p: any) => p.documentId);
+    const slides = [];
+    for (const { image, ...slide } of home.heroSlides ?? []) {
+      const file = await upload(image, 'home');
+      slides.push({ ...slide, image: file.id, width: file.width || 500, height: file.height || 375 });
+    }
+    const banner = home.banner ? { ...home.banner, image: (await upload(home.banner.image, 'home')).id } : undefined;
+    const created = await docs('api::home.home').create({
+      data: {
+        shop: shop.documentId, popularTerms: home.popularTerms, homeIntro: home.homeIntro, heroSlides: slides,
+        reassuranceItems: home.reassuranceItems, banner,
+        categories: (home.categories ?? Object.keys(categories)).map((c: string) => categories[c]?.documentId).filter(Boolean),
+        flashProducts: ids.slice(0, 6), popularProducts: ids.slice(0, 8), bestSellers: ids.slice(3, 9), featuredProducts: ids.slice(0, 9),
+      },
+    });
+    await docs('api::home.home').publish({ documentId: created.documentId });
+  }
+}

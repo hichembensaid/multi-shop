@@ -16,6 +16,12 @@ export interface SiteConfig {
 
 export interface SiteDefinition {
   id: string;
+  /** Site généré depuis l'admin (boutique Strapi) : id, nom et couleurs viennent de l'API selon l'hôte. */
+  dynamic?: boolean;
+  /** Hôte du visiteur, conservé pour un site dynamique (transmis à Strapi par le SSR). */
+  host?: string;
+  /** Couleurs du site dynamique (hexadécimal `#RRGGBB`), converties en jetons CSS. */
+  theme?: { primary: string; accent?: string | null };
   /** Domaines exacts (sans port). Le sous-domaine `<id>.xxx` est reconnu automatiquement. */
   domains?: string[];
   /** Feuilles de style propres au site (dossier `styles/`), chargées après les CSS partagées sauf `tokens.css` qui passe en premier. Défaut : `['tokens.css']`. */

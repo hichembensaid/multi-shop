@@ -15,6 +15,8 @@
     "siteName": { "type": "string", "required": true },
     "tagline": { "type": "string" },
     "footerText": { "type": "text" },
+    "themeColor": { "type": "string", "maxLength": 7 },
+    "themeAccent": { "type": "string", "maxLength": 7 },
     "logo": { "type": "string" },
     "favicon": { "type": "string" },
     "email": { "type": "email" },

@@ -1,6 +1,10 @@
 import { factories, type Core } from '@strapi/strapi';
 import { requestUserId } from '../../../utils/shop-context';
 import { roleIdFor } from '../../../utils/roles';
+import { provisionShop } from '../../../utils/provision-shop';
+import { deleteShop, type ShopDeletion } from '../../../utils/delete-shop';
+import { createSiteFolder, removeSiteFolder } from '../../../utils/site-folder';
+import { seedDemoShop } from '../../../utils/seed-demo';
 
 const USER_UID = 'plugin::users-permissions.user';
 const SHOP_UID = 'api::shop.shop';
@@ -35,6 +39,24 @@ export default factories.createCoreController('api::shop.shop', ({ strapi }: { s
     return user;
   }
 
+  // Réglages et pages par défaut, créés hors contexte de requête : le middleware de tenant forcerait sinon
+  // la boutique de l'en-tête x-shop-slug. Un échec est journalisé sans annuler la création de la boutique.
+  async function initializeShop(tenant: string) {
+    try {
+      const shop = (await strapi.documents(SHOP_UID).findFirst({ filters: { tenant } })) as any;
+      if (shop) await strapi.requestContext.run(undefined as any, () => provisionShop(strapi, shop));
+      if (shop) {
+        try {
+          await strapi.requestContext.run(undefined as any, () => seedDemoShop(strapi, shop));
+        } catch (error) {
+          strapi.log.error(`Données fictives de la boutique ${tenant} non créées.`, error);
+        }
+      }
+    } catch (error) {
+      strapi.log.error(`Initialisation de la boutique ${tenant} (réglages, pages) échouée.`, error);
+    }
+  }
+
   return {
     // Liste des boutiques (sélecteur et gestion de l'admin, réservé aux utilisateurs admin).
     async manageList(ctx) {
@@ -60,14 +82,34 @@ export default factories.createCoreController('api::shop.shop', ({ strapi }: { s
       if (await shops.findOne({ where: { $or: [{ slug }, { tenant }] } })) {
         return ctx.badRequest('Une boutique avec ce slug ou cet identifiant existe déjà.');
       }
+      let ownerId: number | null = body.ownerId ? Number(body.ownerId) : null;
+      const newOwner = body.newOwner;
+      if (newOwner && !ownerId) {
+        const username = text(newOwner.username);
+        const email = text(newOwner.email)?.toLowerCase();
+        const password = typeof newOwner.password === 'string' ? newOwner.password : '';
+        if (!username || username.length < 3) return ctx.badRequest('Nom d’utilisateur : 3 caractères minimum.');
+        if (!email || !/^\S+@\S+\.\S+$/.test(email)) return ctx.badRequest('Adresse e-mail invalide.');
+        if (password.length < 6) return ctx.badRequest('Mot de passe : 6 caractères minimum.');
+        if (await strapi.db.query(USER_UID).findOne({ where: { $or: [{ username }, { email }] } })) {
+          return ctx.badRequest('Nom d’utilisateur ou e-mail déjà utilisé.');
+        }
+        const user = await strapi.plugin('users-permissions').service('user').add({
+          username, email, password, userType: 'shop', provider: 'local', confirmed: true, blocked: false,
+          role: await roleIdFor(strapi, 'shop'),
+        });
+        ownerId = user.id;
+      }
       const created = await shops.create({
         data: {
           name, slug, tenant, shopStatus, plan,
           domain: optionalText(body.domain) ?? null, subdomain: optionalText(body.subdomain) ?? null,
-          owner: body.ownerId ? Number(body.ownerId) : null,
+          owner: ownerId,
         },
         populate: { owner: true },
       });
+      await initializeShop(tenant);
+      createSiteFolder(strapi, created);
       ctx.body = { data: shopView(created) };
     },
 
@@ -91,7 +133,28 @@ export default factories.createCoreController('api::shop.shop', ({ strapi }: { s
         owner: body.ownerId === undefined ? undefined : body.ownerId ? Number(body.ownerId) : null,
       });
       const updated = await shops.update({ where: { id }, data, populate: { owner: true } });
+      const hasSettings = await strapi.db.query('api::setting.setting').count({ where: { shop: id } });
+      if (!hasSettings) await initializeShop(updated.tenant);
       ctx.body = { data: shopView(updated) };
+    },
+
+    // Suppression définitive : contenus, réglages, fichiers. Exige l'identifiant (tenant) de la boutique en confirmation.
+    async manageDeleteShop(ctx) {
+      if (!(await requireAdmin(ctx))) return;
+      const id = Number(ctx.params.id);
+      const shop = await strapi.db.query(SHOP_UID).findOne({ where: { id }, populate: { owner: true } });
+      if (!shop) return ctx.notFound('Boutique introuvable.');
+      if (shop.isDefault) return ctx.badRequest('La boutique par défaut ne peut pas être supprimée.');
+      const body = ctx.request.body?.data ?? {};
+      if (body.confirm !== shop.tenant) return ctx.badRequest('Confirmation invalide : saisissez l’identifiant de la boutique.');
+      try {
+        const result = await (strapi.requestContext.run(undefined as any, (() => deleteShop(strapi, shop, { deleteOwner: body.deleteOwner === true })) as any) as unknown as Promise<ShopDeletion>);
+        ctx.body = { data: result };
+        removeSiteFolder(strapi, shop);
+      } catch (error) {
+        strapi.log.error(`Suppression de la boutique ${shop.tenant} échouée.`, error);
+        return ctx.internalServerError('La suppression de la boutique a échoué. Consultez les logs Strapi.');
+      }
     },
 
     async manageListUsers(ctx) {

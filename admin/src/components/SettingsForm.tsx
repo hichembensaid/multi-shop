@@ -13,6 +13,8 @@ const sections: { title: string; fields: Field[] }[] = [
     { name: 'currency', label: 'Devise', placeholder: 'DT' },
     { name: 'copyright', label: 'Mention de copyright' },
     { name: 'siteUrl', label: 'URL publique du site (sitemap, robots.txt, llms.txt)', type: 'url', placeholder: 'http://localhost:4200' },
+    { name: 'themeColor', label: 'Couleur principale du site', type: 'color' },
+    { name: 'themeAccent', label: 'Couleur d’accent du site', type: 'color' },
   ] },
   { title: 'Contact', fields: [
     { name: 'email', label: 'E-mail', type: 'email' },

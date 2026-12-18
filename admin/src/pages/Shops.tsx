@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
-import { Pencil, Plus, RefreshCw, X } from 'lucide-react';
+import { Pencil, Plus, RefreshCw, Trash2, X } from 'lucide-react';
 import {
-  createShop, getManagedShops, getManagedUsers, updateShop,
+  createShop, deleteShop, getManagedShops, getManagedUsers, getSelectedShop, setSelectedShop, updateShop,
   type ManagedShop, type ManagedUser, type ShopPlan, type ShopStatus,
 } from '../api';
 import Modal from '../components/Modal';
@@ -10,8 +10,12 @@ import { messageOf } from '../utils';
 type Draft = {
   name: string; tenant: string; domain: string; subdomain: string;
   shopStatus: ShopStatus; plan: ShopPlan; ownerId: string;
+  ownerUsername: string; ownerEmail: string; ownerPassword: string;
 };
-const emptyDraft: Draft = { name: '', tenant: '', domain: '', subdomain: '', shopStatus: 'pending', plan: 'free', ownerId: '' };
+const emptyDraft: Draft = {
+  name: '', tenant: '', domain: '', subdomain: '', shopStatus: 'active', plan: 'free', ownerId: '',
+  ownerUsername: '', ownerEmail: '', ownerPassword: '',
+};
 const statusLabels: Record<ShopStatus, string> = { pending: 'En attente', active: 'Active', suspended: 'Suspendue', archived: 'Archivée' };
 const planLabels: Record<ShopPlan, string> = { free: 'Gratuit', standard: 'Standard', premium: 'Premium' };
 const statusClass: Record<ShopStatus, string> = { pending: 'status-sand', active: 'status-green', suspended: 'status-sand', archived: 'status-muted' };
@@ -25,6 +29,11 @@ export default function Shops() {
   const [draft, setDraft] = useState<Draft>(emptyDraft);
   const [saving, setSaving] = useState(false);
   const [formError, setFormError] = useState('');
+  const [removing, setRemoving] = useState<ManagedShop | null>(null);
+  const [removeConfirm, setRemoveConfirm] = useState('');
+  const [removeOwner, setRemoveOwner] = useState(false);
+  const [removingBusy, setRemovingBusy] = useState(false);
+  const [removeError, setRemoveError] = useState('');
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -43,7 +52,8 @@ export default function Shops() {
     setDraft(shop === 'new' ? emptyDraft : {
       name: shop.name, tenant: shop.tenant, domain: shop.domain ?? '', subdomain: shop.subdomain ?? '',
       shopStatus: shop.shopStatus, plan: shop.plan, ownerId: shop.owner ? String(shop.owner.id) : '',
-    });
+            ownerUsername: '', ownerEmail: '', ownerPassword: '',
+          });
   }
 
   async function save(event: FormEvent) {
@@ -56,11 +66,40 @@ export default function Shops() {
         name: draft.name, domain: draft.domain, subdomain: draft.subdomain,
         shopStatus: draft.shopStatus, plan: draft.plan, ownerId: draft.ownerId || null,
       };
-      if (editing === 'new') await createShop({ ...common, tenant: draft.tenant });
+      if (editing === 'new') {
+        const newOwner = !draft.ownerId && draft.ownerEmail
+          ? { username: draft.ownerUsername, email: draft.ownerEmail, password: draft.ownerPassword } : undefined;
+        await createShop({ ...common, tenant: draft.tenant, newOwner });
+      }
       else await updateShop(editing.id, common);
       setEditing(null);
       await load();
     } catch (e) { setFormError(messageOf(e)); } finally { setSaving(false); }
+  }
+
+  function openRemoval(shop: ManagedShop) {
+    setRemoveError('');
+    setRemoveConfirm('');
+    setRemoveOwner(false);
+    setRemoving(shop);
+  }
+
+  async function remove(event: FormEvent) {
+    event.preventDefault();
+    if (!removing || removeConfirm !== removing.tenant) return;
+    setRemovingBusy(true);
+    setRemoveError('');
+    try {
+      await deleteShop(removing.id, { confirm: removeConfirm, deleteOwner: removeOwner });
+      const wasSelected = getSelectedShop() === removing.slug;
+      setRemoving(null);
+      if (wasSelected) {
+        setSelectedShop(null);
+        window.location.reload();
+        return;
+      }
+      await load();
+    } catch (e) { setRemoveError(messageOf(e)); } finally { setRemovingBusy(false); }
   }
 
   const isNew = editing === 'new';
@@ -96,6 +135,7 @@ export default function Shops() {
                   <td><span className={`status-pill ${statusClass[shop.shopStatus]}`}>{statusLabels[shop.shopStatus] ?? shop.shopStatus}</span></td>
                   <td><div className="row-actions">
                     <button className="row-action" onClick={() => open(shop)} aria-label={`Modifier ${shop.name}`} title="Modifier"><Pencil size={16} /></button>
+                    {!shop.isDefault && <button className="row-action row-action-delete" onClick={() => openRemoval(shop)} aria-label={`Supprimer ${shop.name}`} title="Supprimer"><Trash2 size={16} /></button>}
                   </div></td>
                 </tr>
               ))}</tbody>
@@ -103,6 +143,31 @@ export default function Shops() {
           </div>
         )}
       </section>
+      {removing && (
+        <Modal className="details-dialog" label="Suppression de la boutique" titleId="shop-delete-title" onClose={() => !removingBusy && setRemoving(null)}>
+          <form onSubmit={(event) => void remove(event)}>
+            <div className="message-detail-heading">
+              <h2 id="shop-delete-title">Supprimer {removing.name}</h2>
+              <button type="button" className="icon-button" onClick={() => setRemoving(null)} disabled={removingBusy} aria-label="Fermer"><X size={20} /></button>
+            </div>
+            {removeError && <div className="notice-error" role="alert">{removeError}</div>}
+            <p>Cette action est <strong>définitive</strong> : produits, catégories, commandes, messages, réservations, blog, pages, réglages, page d’accueil, ainsi que tous les fichiers et photos de la boutique seront supprimés.</p>
+            <div className="form-section-fields">
+              <label className="form-field"><span>Pour confirmer, saisissez l’identifiant « {removing.tenant} »</span>
+                <input required autoComplete="off" value={removeConfirm} onChange={(e) => setRemoveConfirm(e.target.value)} /></label>
+              {removing.owner?.id !== undefined && (
+                <label className="form-field"><span>
+                  <input type="checkbox" checked={removeOwner} onChange={(e) => setRemoveOwner(e.target.checked)} /> Supprimer aussi le compte du propriétaire ({removing.owner.username})
+                </span></label>
+              )}
+            </div>
+            <div className="modal-actions">
+              <button type="button" className="secondary-button" onClick={() => setRemoving(null)} disabled={removingBusy}>Annuler</button>
+              <button type="submit" className="primary-button save-button" disabled={removingBusy || removeConfirm !== removing.tenant}>{removingBusy ? 'Suppression…' : 'Supprimer définitivement'}</button>
+            </div>
+          </form>
+        </Modal>
+      )}
       {editing && (
         <Modal className="details-dialog" label="Boutique" titleId="shop-dialog-title" onClose={() => setEditing(null)}>
           <form onSubmit={(event) => void save(event)}>
@@ -133,6 +198,14 @@ export default function Shops() {
                   <option value="">Aucun</option>
                   {owners.map((u) => <option key={u.id} value={u.id}>{u.username} ({u.email})</option>)}
                 </select></label>
+              {isNew && !draft.ownerId && (<>
+                <label className="form-field"><span>Nouveau propriétaire — nom d’utilisateur</span>
+                  <input minLength={3} autoComplete="off" value={draft.ownerUsername} onChange={(e) => setDraft({ ...draft, ownerUsername: e.target.value })} /></label>
+                <label className="form-field"><span>Nouveau propriétaire — e-mail</span>
+                  <input type="email" autoComplete="off" value={draft.ownerEmail} onChange={(e) => setDraft({ ...draft, ownerEmail: e.target.value })} /></label>
+                <label className="form-field"><span>Nouveau propriétaire — mot de passe</span>
+                  <input type="password" minLength={6} autoComplete="new-password" required={!!draft.ownerEmail} value={draft.ownerPassword} onChange={(e) => setDraft({ ...draft, ownerPassword: e.target.value })} /></label>
+              </>)}
             </div>
             <div className="modal-actions">
               <button type="button" className="secondary-button" onClick={() => setEditing(null)}>Annuler</button>

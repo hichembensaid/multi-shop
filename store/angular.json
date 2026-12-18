@@ -114,7 +114,7 @@
           "builder": "@angular/build:dev-server",
           "options": {
             "proxyConfig": "proxy.conf.json",
-            "allowedHosts": ["lartdumeuble.localhost", "secondelife.localhost"]
+            "allowedHosts": [".localhost"]
           },
           "configurations": {
             "production": {

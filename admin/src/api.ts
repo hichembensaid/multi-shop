@@ -38,6 +38,11 @@ export async function createShop(data: Record<string, unknown>) {
 export async function updateShop(id: number, data: Record<string, unknown>) {
   return (await request<{ data: ManagedShop }>(`/manage/shops/${id}`, { method: 'PUT', body: jsonBody(data) })).data;
 }
+export async function deleteShop(id: number, data: { confirm: string; deleteOwner: boolean }) {
+  return (await request<{ data: { documents: number; files: number; folders: number; ownerDeleted: boolean } }>(
+    `/manage/shops/${id}/delete`, { method: 'POST', body: jsonBody(data) },
+  )).data;
+}
 export async function getManagedUsers() {
   return (await request<{ data: ManagedUser[] }>('/manage/users')).data;
 }

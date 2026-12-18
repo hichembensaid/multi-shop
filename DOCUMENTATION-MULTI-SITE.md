@@ -83,7 +83,29 @@ Définir tous les jetons de `_template/styles/tokens.css` : `--color-*` et `--la
 - `tokens.css` présent avec les jetons requis
 - seed : clés requises, slugs uniques, références résolues, images existantes, aucun marqueur `__XXX__`, pages légales présentes
 
-## 9. Points d'attention
+## 9. Boutiques créées depuis l'admin (sites dynamiques, sans déploiement)
+
+Un hôte absent du registre (hors `localhost` et IP) est traité comme une boutique potentielle : au démarrage, la
+vitrine appelle `GET /api/site-theme` ; Strapi retrouve la boutique **active** dont le `domain` correspond, ou dont
+le `subdomain`/`slug` est sous un domaine parent (`<label>.<base>`). Sans boutique, la page reste vide.
+
+Procédure :
+
+1. Admin → Boutiques → Nouvelle boutique (statut « Actif », domaine ou sous-domaine). Strapi crée aussi les
+   réglages par défaut et les 7 pages légales à compléter.
+2. Admin → Utilisateurs → créer l'utilisateur et le définir propriétaire de la boutique.
+3. L'utilisateur se connecte et renseigne Paramètres : nom, logo, **couleur principale / d'accent**, contact, texte du pied de page, produits…
+4. DNS : un enregistrement `*.<domaine-de-base>` (ou le domaine propre de la boutique) vers le serveur de la vitrine.
+
+Configuration serveur : `SHOP_BASE_DOMAINS` (Strapi, domaines parents des sous-domaines) et `SSR_ALLOWED_HOSTS` (vitrine,
+accepte les jokers, ex. `*.monsite.com`). Le thème est généré par `_core/theme-css.ts` (jetons `color-mix` à partir des
+deux couleurs) ; le dossier `sites/<id>/` (tokens.css sur mesure, seed, vues) reste utile pour un site au design spécifique.
+
+### Supprimer une boutique
+
+Admin → Boutiques → icône corbeille (impossible pour la boutique par défaut). Il faut saisir l'identifiant (tenant) pour confirmer. La suppression est **définitive** : produits, catégories, commandes, messages, réservations, blog, pages, réglages, accueil, fichiers/photos (`uploads/<slug>`, médiathèque) et la boutique elle-même ; option : supprimer aussi le compte propriétaire.
+
+## 10. Points d'attention
 
 - `import-site.cjs` n'a pas encore été testé contre un Strapi réel.
 - `lartdumeuble` n'a pas encore de seed (`site:check` échoue dessus).

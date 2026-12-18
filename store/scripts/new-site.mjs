@@ -12,7 +12,7 @@ const option = (name, fallback) => {
   return index >= 0 && rest[index + 1] ? rest[index + 1] : fallback;
 };
 
-if (!id || !/^[a-z][a-z0-9]{1,39}$/.test(id)) {
+if (!id || !/^[a-z][a-z0-9-]{1,39}$/.test(id)) {
   console.error('Usage : npm run site:new -- <id> [--name "Nom"] [--domain domaine.tn] [--tagline "Accroche"] [--category "Catégorie"]');
   console.error('<id> : minuscules et chiffres uniquement (2 à 40 caractères), ex. maboutique.');
   process.exit(1);

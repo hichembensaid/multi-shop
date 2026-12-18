@@ -1,9 +1,11 @@
 import { factories } from '@strapi/strapi';
 import type { Modules } from '@strapi/strapi';
 import { removeImages } from '../../../utils/removed-images';
-import { resolveShop, shopFilter } from '../../../utils/shop-context';
+import { resolveShop, resolveShopByHost, shopFilter } from '../../../utils/shop-context';
 
 const IMAGE_FIELDS = ['logo', 'favicon'] as const;
+const THEME_FIELDS = ['themeColor', 'themeAccent'] as const;
+const HEX_COLOR = /^#[0-9a-fA-F]{6}$/;
 
 function imageUrls(entry: Record<string, unknown> | null | undefined) {
   return new Set(
@@ -20,6 +22,20 @@ export default factories.createCoreController('api::setting.setting', ({ strapi 
     return this.transformResponse(await this.sanitizeOutput(setting, ctx));
   },
 
+  // Identité visuelle de la boutique de l'hôte (vitrine générique) ; 404 si l'hôte ne correspond à aucune boutique.
+  async theme(ctx) {
+    const shop = await resolveShopByHost(strapi, ctx);
+    if (!shop) return ctx.notFound('Boutique introuvable.');
+    const setting = await strapi.documents('api::setting.setting').findFirst({ filters: shopFilter(shop) });
+    const color = (value: unknown) => (typeof value === 'string' && HEX_COLOR.test(value) ? value.toLowerCase() : null);
+    ctx.body = {
+      data: {
+        slug: shop.slug, name: shop.name,
+        themeColor: color(setting?.themeColor), themeAccent: color(setting?.themeAccent),
+      },
+    };
+  },
+
   async update(ctx) {
     const shop = await resolveShop(strapi, ctx);
     if (!shop) return ctx.forbidden('Aucune boutique n\'est associée à cet utilisateur.');
@@ -28,6 +44,12 @@ export default factories.createCoreController('api::setting.setting', ({ strapi 
       return ctx.badRequest('Missing "data" object in the request body.');
     }
     delete input.shop;
+    for (const field of THEME_FIELDS) {
+      if (input[field] === '' || input[field] === undefined) continue;
+      if (input[field] !== null && !HEX_COLOR.test(String(input[field]))) {
+        return ctx.badRequest('Couleur invalide : format attendu #RRGGBB.');
+      }
+    }
     const documents = strapi.documents('api::setting.setting');
     const previous = await documents.findFirst({ filters: shopFilter(shop) });
     await this.validateInput(input, ctx);

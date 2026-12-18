@@ -1129,6 +1129,14 @@ export interface ApiSettingSetting extends Struct.CollectionTypeSchema {
     siteName: Schema.Attribute.String & Schema.Attribute.Required;
     siteUrl: Schema.Attribute.String;
     tagline: Schema.Attribute.String;
+    themeAccent: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 7;
+      }>;
+    themeColor: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 7;
+      }>;
     tiktokUrl: Schema.Attribute.String;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &

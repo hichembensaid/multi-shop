@@ -22,18 +22,30 @@
     "favicon": "images/favicon.svg"
   },
   "categories": [
-    { "slug": "__ID__-categorie", "name": "__CATEGORY_NAME__" }
+    { "slug": "__ID__-categorie", "name": "__CATEGORY_NAME__", "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit." },
+    { "slug": "__ID__-nouveautes", "name": "Nouveautés", "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit." },
+    { "slug": "__ID__-promotions", "name": "Promotions", "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit." }
   ],
   "blogCategories": [
     { "slug": "__ID__-conseils", "name": "Conseils" }
   ],
   "products": [
-    { "slug": "__ID__-produit-1", "title": "Produit 1", "priceCents": 10000, "description": "Description du produit 1.", "categories": ["__ID__-categorie"] }
+    { "slug": "__ID__-produit-1", "title": "Produit exemple 1", "priceCents": 10000, "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.", "categories": ["__ID__-categorie"], "image": "images/banner.webp" },
+    { "slug": "__ID__-produit-2", "title": "Produit exemple 2", "priceCents": 15000, "description": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip.", "categories": ["__ID__-categorie"], "image": "images/banner.webp" },
+    { "slug": "__ID__-produit-3", "title": "Produit exemple 3", "priceCents": 22000, "description": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.", "categories": ["__ID__-categorie"], "image": "images/banner.webp" },
+    { "slug": "__ID__-produit-4", "title": "Produit exemple 4", "priceCents": 8500, "description": "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia.", "categories": ["__ID__-nouveautes"], "image": "images/hero.webp" },
+    { "slug": "__ID__-produit-5", "title": "Produit exemple 5", "priceCents": 31000, "description": "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium.", "categories": ["__ID__-nouveautes"], "image": "images/hero.webp" },
+    { "slug": "__ID__-produit-6", "title": "Produit exemple 6", "priceCents": 12000, "description": "Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit.", "categories": ["__ID__-nouveautes"], "image": "images/hero.webp" },
+    { "slug": "__ID__-produit-7", "title": "Produit exemple 7", "priceCents": 9000, "originalPriceCents": 12000, "discountPercent": 25, "description": "Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet.", "categories": ["__ID__-promotions"], "image": "images/banner.webp" },
+    { "slug": "__ID__-produit-8", "title": "Produit exemple 8", "priceCents": 17500, "originalPriceCents": 25000, "discountPercent": 30, "description": "Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis.", "categories": ["__ID__-promotions"], "image": "images/hero.webp" },
+    { "slug": "__ID__-produit-9", "title": "Produit exemple 9", "priceCents": 6500, "originalPriceCents": 8000, "discountPercent": 20, "description": "Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse.", "categories": ["__ID__-promotions"], "image": "images/banner.webp" }
   ],
   "blogs": [
-    { "slug": "__ID__-article-1", "title": "Article 1", "excerpt": "Résumé de l'article 1.", "category": "__ID__-conseils" }
-  ],
-  "pages": [
+    { "slug": "__ID__-article-1", "title": "Article exemple 1", "excerpt": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.", "content": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.\n\nUt enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.", "image": "images/hero.webp", "category": "__ID__-conseils" },
+    { "slug": "__ID__-article-2", "title": "Article exemple 2", "excerpt": "Duis aute irure dolor in reprehenderit in voluptate.", "content": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.\n\nExcepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.", "image": "images/banner.webp", "category": "__ID__-conseils" },
+    { "slug": "__ID__-article-3", "title": "Article exemple 3", "excerpt": "Sed ut perspiciatis unde omnis iste natus error.", "content": "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.\n\nNemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit.", "image": "images/hero.webp",     "category": "__ID__-conseils" }
+      ],
+      "pages": [
     { "slug": "a-propos", "title": "À propos", "sections": [{ "heading": "Notre histoire", "text": "Présentation de __NAME__." }] },
     { "slug": "aide", "title": "Aide et FAQ", "sections": [{ "heading": "Comment commander ?", "text": "Ajoutez les produits au panier puis validez la commande." }] },
     { "slug": "cgv", "title": "Conditions générales de vente", "sections": [{ "heading": "1. Vendeur", "text": "__NAME__, Tunisie." }] },
@@ -52,8 +64,10 @@
       "secondaryButton": { "label": "Nous contacter", "link": "/contact" }
     },
     "heroSlides": [
-      { "tone": "sand", "eyebrow": "Nouveautés", "title": "Notre sélection", "text": "À découvrir dès maintenant.",
-        "button": { "label": "Découvrir", "link": "/boutique" }, "image": "images/hero.webp", "alt": "__NAME__", "priority": true }
+      { "tone": "sand", "eyebrow": "Nouveautés", "title": "Lorem ipsum dolor sit amet", "text": "Consectetur adipiscing elit, sed do eiusmod tempor.",
+        "button": { "label": "Découvrir", "link": "/boutique" }, "image": "images/hero.webp", "alt": "__NAME__", "priority": true },
+      { "tone": "sand", "eyebrow": "Promotions", "title": "Ut enim ad minim veniam", "text": "Quis nostrud exercitation ullamco laboris.",
+        "button": { "label": "Voir les offres", "link": "/boutique" }, "image": "images/banner.webp", "alt": "__NAME__" }
     ],
     "reassuranceItems": [
       { "icon": "ti-truck-delivery", "title": "Livraison", "text": "Partout en Tunisie." },
@@ -68,7 +82,7 @@
       "image": "images/banner.webp",
       "alt": ""
     },
-    "categories": ["__ID__-categorie"],
+    "categories": ["__ID__-categorie", "__ID__-nouveautes", "__ID__-promotions"],
     "flashProducts": "all",
     "popularProducts": "all",
     "bestSellers": "all",

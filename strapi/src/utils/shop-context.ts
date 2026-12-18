@@ -102,6 +102,24 @@ export async function resolveShop(strapi: Core.Strapi, ctx: any): Promise<ShopEn
   return getDefaultShop(strapi);
 }
 
+// Boutique active correspondant strictement à l'hôte du visiteur (domaine propre, ou slug/sous-domaine sous un
+// domaine parent), sans repli sur la boutique par défaut. L'hôte vient de x-shop-host pour un appel interne
+// (SSR), sinon de l'Origin/Referer du navigateur.
+export async function resolveShopByHost(strapi: Core.Strapi, ctx: any): Promise<(ShopEntry & ShopHost & { name?: string }) | null> {
+  const headers = ctx.request?.headers as Record<string, unknown> | undefined;
+  const raw = isTrustedInternal(headers) && firstHeader(headers?.['x-shop-host'])
+    ? firstHeader(headers?.['x-shop-host'])!
+    : hostnameOf(firstHeader(headers?.origin) ?? firstHeader(headers?.referer));
+  const host = raw.split(',')[0].trim().toLowerCase().replace(/:\d+$/, '');
+  if (!host.includes('.')) return null;
+  const bare = host.replace(/^www\./, '');
+  const label = host.split('.')[0];
+  const candidates = (await strapi.documents(SHOP_UID).findMany({
+    filters: { shopStatus: 'active', $or: [{ domain: host }, { domain: bare }, { subdomain: label }, { slug: label }] },
+  })) as (ShopEntry & ShopHost & { name?: string })[];
+  return candidates.find((shop) => hostBelongsToShop(shop, host)) ?? null;
+}
+
 export const shopFilter = (shop: { documentId: string }) => ({ shop: { documentId: shop.documentId } });
 
 // Utilisateur admin connecté sans boutique ciblée (en-tête x-shop-slug) : accès à toutes les boutiques.
