@@ -54,8 +54,8 @@
         </div>
       }
       <nav aria-label="Informations légales" [attr.aria-busy]="pageLinks.status() === 'loading'">
-        @for (item of legalLinks; track item.path) {
-          @if (pageLinks.isVisible(item.path)) {
+        @for (item of legalLinks(); track item.path) {
+          @if (item.custom || pageLinks.isVisible(item.path)) {
             <a [routerLink]="item.path">{{ item.label }}</a>
           }
         }

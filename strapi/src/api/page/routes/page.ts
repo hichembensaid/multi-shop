@@ -14,6 +14,24 @@ export default {
     },
     {
       method: 'GET',
+      path: '/manage/navigation',
+      handler: 'api::page.page.manageNavigation',
+      config: { auth: { scope: ['api::page.page.update'] } }
+    },
+    {
+      method: 'PUT',
+      path: '/manage/navigation',
+      handler: 'api::page.page.saveNavigation',
+      config: { auth: { scope: ['api::page.page.update'] } }
+    },
+    {
+      method: 'GET',
+      path: '/navigation',
+      handler: 'api::page.page.menu',
+      config: { auth: false }
+    },
+    {
+      method: 'GET',
       path: '/pages',
       handler: 'api::page.page.find',
       config: { auth: false }

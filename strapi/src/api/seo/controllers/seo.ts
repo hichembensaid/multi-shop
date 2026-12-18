@@ -7,8 +7,9 @@ type Entry = Record<string, any>;
 // Adresse par défaut écrite dans les fichiers pré-remplis : remplacée par l'origine réelle à l'envoi.
 const PLACEHOLDER_ORIGIN = 'http://localhost:4000';
 
-// Pages de contenu exposées par le front Angular (store/src/app/core/content-pages.ts).
-const CONTENT_PAGES = ['a-propos', 'aide', 'confidentialite', 'mentions-legales', 'garantie', 'livraison-retours', 'cgv'];
+// Slugs servis par le front Angular comme pages de contenu : tout slug simple qui ne masque pas une route de l'application.
+const RESERVED_SLUGS = ['boutique', 'blog', 'reservation', 'contact', 'panier', 'favoris', 'commande', 'commande-confirmee', 'promotions', 'recherche', 'hors-ligne'];
+const isContentSlug = (slug: unknown): slug is string => typeof slug === 'string' && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug) && !RESERVED_SLUGS.includes(slug);
 
 const DEFAULT_ROBOTS = `User-agent: *
 Allow: /
@@ -113,7 +114,7 @@ async function collect(strapi: Core.Strapi, ctx: any): Promise<SitemapUrl[]> {
   }
 
   for (const page of pages) {
-    if (CONTENT_PAGES.includes(page.slug)) {
+    if (isContentSlug(page.slug)) {
       urls.push({ path: `/${page.slug}`, lastmod: iso(page.updatedAt), changefreq: 'yearly', priority: '0.3' });
     }
   }

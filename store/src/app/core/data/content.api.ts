@@ -4,6 +4,7 @@ import { mapPage, mapSettings, SiteSettings, StaticPage } from '../api/strapi-ma
 import { StrapiClient } from '../api/strapi-client';
 import { StrapiPageEntry, StrapiSetting } from '../api/strapi.types';
 import { API_CONFIG } from '../api/api-config';
+import { NavigationZones } from './navigation.service';
 
 @Injectable({ providedIn: 'root' })
 export class ContentApi {
@@ -16,6 +17,10 @@ export class ContentApi {
 
   pageSlugs(): Observable<string[]> {
     return this.client.one<string[]>('pages/navigation');
+  }
+
+  navigation(): Observable<NavigationZones> {
+    return this.client.one<NavigationZones>('navigation');
   }
 
   settings(): Observable<SiteSettings> {

@@ -3,6 +3,8 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
 import { BrandLogo } from '../../shared/brand-logo/brand-logo';
 import { PageVisibilityService } from '../../core/data/page-visibility.service';
 import { SiteSettingsService } from '../../core/data/site-settings.service';
+import { NavigationService } from '../../core/data/navigation.service';
+import { toNavLinks } from '../nav-links';
 import { SiteService } from '../../sites/_core/site.service';
 
 @Component({
@@ -31,7 +33,9 @@ export class Footer {
     ];
   });
 
-  protected readonly legalLinks = [
+  protected readonly nav = inject(NavigationService);
+
+  private readonly defaultLegalLinks = [
     { label: 'À propos', path: '/a-propos' },
     { label: 'CGV', path: '/cgv' },
     { label: 'Livraison et retours', path: '/livraison-retours' },
@@ -41,7 +45,22 @@ export class Footer {
     { label: 'FAQ', path: '/aide' },
   ];
 
+  protected readonly legalLinks = computed(() => {
+    const configured = this.nav.zone('footer-bottom');
+    return configured
+      ? toNavLinks(configured, this.site).map(l => ({ label: l.label, path: l.path, custom: true }))
+      : this.defaultLegalLinks.map(l => ({ ...l, custom: false }));
+  });
+
   protected readonly quickLinks = computed(() => {
+    const configured = this.nav.zone('footer-nav');
+    if (configured) {
+      return toNavLinks(configured, this.site).flatMap(link => link.path === '/boutique'
+        ? [link,
+          { path: '/panier', icon: 'ti-basket', label: 'Panier', exact: false },
+          { path: '/favoris', icon: 'ti-heart', label: 'Favoris', exact: false }]
+        : [link]);
+    }
     const catalog = this.site.catalogEnabled();
     return [
       { path: '/', icon: 'ti-home', label: 'Accueil', exact: true },

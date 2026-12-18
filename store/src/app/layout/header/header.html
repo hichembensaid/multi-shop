@@ -2,8 +2,8 @@
   <div class="desktop-header container" [class.desktop-header-with-title]="!!config()">
     <a class="desktop-brand" routerLink="/" [attr.aria-label]="site.data()?.siteName ? site.data()?.siteName + ', accueil' : 'Accueil'"><app-brand-logo /></a>
     <nav class="desktop-nav" aria-label="Navigation principale">
-      @for (link of navLinks; track link.path) {
-        @if (pageLinks.isVisible(link.path) && site.isModuleLinkEnabled(link.path)) {
+      @for (link of links(); track link.path) {
+        @if (link.custom || (pageLinks.isVisible(link.path) && site.isModuleLinkEnabled(link.path))) {
         <a [routerLink]="link.path" routerLinkActive ariaCurrentWhenActive="page" [routerLinkActiveOptions]="{ exact: link.exact }">{{ link.label }}</a>
         }
       }

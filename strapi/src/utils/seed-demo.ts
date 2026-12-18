@@ -138,6 +138,7 @@ export async function seedDemoShop(strapi: Core.Strapi, shop: Shop): Promise<voi
     if (Object.keys(patch).length) await settingsDocs.update({ documentId: settings.documentId, data: patch });
   }
 
+  const pageIds: Record<string, string> = {};
   for (const page of seed.pages ?? []) {
     const sections = page.sections ?? [];
     const existing = await docs('api::page.page').findFirst({ filters: { slug: page.slug, tenant } });
@@ -146,8 +147,25 @@ export async function seedDemoShop(strapi: Core.Strapi, shop: Shop): Promise<voi
       metaTitle: `${page.title} | ${name}`, metaDescription: sections[0]?.text || page.title,
       content: [heading(1, page.title), ...sections.flatMap((s: any) => [heading(2, s.heading), ...block(s.text)])],
     };
-    if (existing) await docs('api::page.page').update({ documentId: existing.documentId, data });
-    else await docs('api::page.page').create({ data });
+    const saved = existing
+      ? await docs('api::page.page').update({ documentId: existing.documentId, data })
+      : await docs('api::page.page').create({ data });
+    pageIds[page.slug] = (saved ?? existing).documentId;
+  }
+
+  // Navigation par défaut des nouvelles boutiques ; une configuration déjà saisie dans l'admin n'est jamais écrasée.
+  const navSettings = await settingsDocs.findFirst({ filters: { shop: { documentId: shop.documentId } } });
+  if (navSettings && !navSettings.navigation) {
+    const pageItems = (slugs: string[]) => slugs.filter((s) => pageIds[s]).map((s) => ({ type: 'page', page: pageIds[s] }));
+    const navigation = {
+      'desktop-nav': [{ type: 'system', key: 'home' }, { type: 'system', key: 'catalog' }, { type: 'system', key: 'blog' },
+        { type: 'system', key: 'booking' }, ...pageItems(['a-propos']), { type: 'system', key: 'contact' }],
+      'footer-nav': [{ type: 'system', key: 'home' }, { type: 'system', key: 'catalog' }, { type: 'system', key: 'contact' }],
+      sidenav: [{ type: 'system', key: 'home' }, { type: 'system', key: 'catalog' }, { type: 'system', key: 'blog' },
+        ...pageItems(['a-propos', 'aide']), { type: 'system', key: 'contact' }],
+      'footer-bottom': pageItems(['a-propos', 'cgv', 'livraison-retours', 'garantie', 'mentions-legales', 'confidentialite', 'aide']),
+    };
+    await settingsDocs.update({ documentId: navSettings.documentId, data: { navigation } });
   }
 
   const home = seed.home;

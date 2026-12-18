@@ -20,7 +20,7 @@ describe('Sidenav categories', () => {
   });
 
   afterEach(() => {
-    http.match((req) => req.url === '/api/pages/navigation');
+    http.match((req) => req.url === '/api/pages/navigation' || req.url === '/api/navigation');
     http.verify();
   });
 
@@ -63,6 +63,31 @@ describe('Sidenav categories', () => {
     fixture.componentRef.setInput('open', true);
     fixture.detectChanges();
     http.expectNone(endpoint);
+  });
+
+  it('keeps the category tree for the catalog entry and renders configured pages around it', async () => {
+    const fixture = openMenu();
+    http.match('/api/navigation').forEach((req) => req.flush({ data: { sidenav: [
+      { type: 'page', title: 'Notre histoire', url: '/histoire' },
+      { type: 'system', key: 'catalog' },
+      { type: 'page', title: 'Aide', url: '/aide' },
+    ] } }));
+    fixture.detectChanges();
+    http.expectOne(endpoint).flush({ data: [root] });
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const element: HTMLElement = fixture.nativeElement;
+    const hrefs = Array.from(element.querySelectorAll('.sidenav-nav a'), (link) => link.getAttribute('href'));
+    expect(hrefs).toEqual(['/histoire', '/boutique/bureaux', '/boutique', '/aide']);
+    expect(element.querySelectorAll('ul[aria-label="Catégories"]')).toHaveLength(1);
+  });
+
+  it('shows no catalog tree when the catalog entry is not selected', () => {
+    const fixture = openMenu();
+    http.match('/api/navigation').forEach((req) => req.flush({ data: { sidenav: [{ type: 'page', title: 'Aide', url: '/aide' }] } }));
+    fixture.detectChanges();
+    expect(Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('.sidenav-nav a'), (l) => l.getAttribute('href'))).toEqual(['/aide']);
+    http.match(endpoint);
   });
 
   it('shows an error without looping requests and retries on demand', () => {

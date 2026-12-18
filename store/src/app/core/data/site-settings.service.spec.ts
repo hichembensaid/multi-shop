@@ -53,6 +53,7 @@ describe('Shared site settings', () => {
     site = TestBed.inject(SiteSettingsService);
   });
   afterEach(() => {
+    http.match('/api/navigation');
     http.verify();
     vi.unstubAllGlobals();
   });

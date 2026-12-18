@@ -5,6 +5,7 @@ import { SiteSettingsService } from './core/data/site-settings.service';
 import { CanActivateFn, Router, Routes } from '@angular/router';
 import { storefrontCanMatch, storefrontResolver } from './core/storefront-resolver';
 import { CONTENT_PAGES } from './core/content-pages';
+import { contentPageCanMatch } from './core/dynamic-page';
 import { SiteService } from './sites/_core/site.service';
 
 const crumbs = (...labels: { label: string; link?: string }[]) => [{ label: 'Accueil', link: '/' }, ...labels];
@@ -163,6 +164,14 @@ export const routes: Routes = [
     title: 'Hors ligne',
     data: { status: 'offline', header: { title: 'Hors ligne', back: '/', crumbs: crumbs({ label: 'Hors ligne' }) } },
     loadComponent: () => import('./pages/status/status').then((m) => m.Status),
+  },
+  {
+    // Pages créées depuis l'admin avec un slug libre ; le titre de l'en-tête est fourni par la page.
+    path: ':slug',
+    pathMatch: 'full',
+    canMatch: [contentPageCanMatch],
+    data: { header: { title: '', back: '/', crumbs: [] } },
+    loadComponent: () => import('./pages/content-page/content-page').then((m) => m.ContentPage),
   },
   {
     path: ':parent/:second/:third',

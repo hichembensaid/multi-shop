@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component, computed, effect, inject } from '@a
 import { toSignal } from '@angular/core/rxjs-interop';
 import { SiteSeoService } from '../../core/site-seo.service';
 import { ActivatedRoute } from '@angular/router';
-import { catchError, map, of, startWith, Subject, switchMap } from 'rxjs';
+import { catchError, combineLatest, map, of, startWith, Subject, switchMap } from 'rxjs';
+import { PageHeaderService } from '../../core/page-header.service';
 import { ApiError, toApiError } from '../../core/api/api-error';
 import { StaticPage } from '../../core/api/strapi-mappers';
 import { StrapiBlockNode } from '../../core/api/strapi.types';
@@ -31,10 +32,11 @@ export class ContentPage {
   private readonly route = inject(ActivatedRoute);
   private readonly api = inject(ContentApi);
   private readonly seo = inject(SiteSeoService);
+  private readonly pageHeader = inject(PageHeaderService);
   private readonly refresh = new Subject<void>();
-  protected readonly state = toSignal(this.route.data.pipe(
-    map(data => {
-      const slug: unknown = data['pageSlug'];
+  protected readonly state = toSignal(combineLatest([this.route.data, this.route.params]).pipe(
+    map(([data, params]) => {
+      const slug: unknown = data['pageSlug'] ?? params['slug'];
       if (typeof slug !== 'string' || !slug) throw new Error('La route doit définir le slug de la page Strapi.');
       return slug;
     }),
@@ -71,6 +73,12 @@ export class ContentPage {
   });
 
   constructor() {
+    effect(onCleanup => {
+      const page = this.page();
+      if (page && !this.route.snapshot.data['pageSlug']) {
+        onCleanup(this.pageHeader.set({ title: page.title, back: '/', crumbs: [{ label: 'Accueil', link: '/' }, { label: page.title, link: '' }] }));
+      }
+    });
     effect(onCleanup => {
       const page = this.page();
       if (page) onCleanup(this.seo.setPage({

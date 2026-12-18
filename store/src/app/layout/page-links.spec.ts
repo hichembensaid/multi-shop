@@ -28,7 +28,7 @@ function setup<T>(component: Type<T>, inputs: Record<string, unknown> = {}) {
   const pageSlugs = vi.fn<ContentApi['pageSlugs']>().mockReturnValue(slugs);
   TestBed.configureTestingModule({
     imports: [component],
-    providers: [provideRouter([]), { provide: ContentApi, useValue: { pageSlugs } }],
+    providers: [provideRouter([]), { provide: ContentApi, useValue: { pageSlugs, navigation: () => of({}) } }],
   });
   const fixture = TestBed.createComponent(component);
   for (const [name, value] of Object.entries(inputs)) fixture.componentRef.setInput(name, value);

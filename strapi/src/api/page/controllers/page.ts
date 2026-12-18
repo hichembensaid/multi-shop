@@ -1,5 +1,7 @@
 import { factories, type Core } from '@strapi/strapi';
 import type { Context } from 'koa';
+import { parseNavigation, resolveNavigation, type NavConfig } from '../../../utils/navigation';
+import { resolveShop, shopFilter } from '../../../utils/shop-context';
 
 async function findPages(strapi: Core.Strapi, ctx: Context, visibleOnly: boolean) {
   const pagination = ctx.query.pagination as { page?: number | string; pageSize?: number | string } | undefined;
@@ -54,6 +56,45 @@ async function findPage(strapi: Core.Strapi, ctx: Context, visibleOnly: boolean)
 }
 
 export default factories.createCoreController('api::page.page', ({ strapi }) => ({
+  // Pages référencées par la navigation, limitées à la boutique résolue.
+  async menu(ctx) {
+    const shop = await resolveShop(strapi, ctx);
+    if (!shop) return ctx.notFound('Boutique introuvable.');
+    const setting = await strapi.documents('api::setting.setting').findFirst({ filters: shopFilter(shop) });
+    const pages = await strapi.db.query('api::page.page').findMany({
+      where: { isActive: true, ...(shop.tenant ? { tenant: shop.tenant } : {}) },
+      select: ['documentId', 'title', 'slug', 'isActive'],
+    });
+    return { data: resolveNavigation(setting?.navigation as NavConfig | null, pages) };
+  },
+  async manageNavigation(ctx) {
+    const shop = await resolveShop(strapi, ctx);
+    if (!shop) return ctx.forbidden('Aucune boutique n\'est associée à cet utilisateur.');
+    const setting = await strapi.documents('api::setting.setting').findFirst({ filters: shopFilter(shop) });
+    return { data: (setting?.navigation as NavConfig | null) ?? {} };
+  },
+  async saveNavigation(ctx) {
+    const shop = await resolveShop(strapi, ctx);
+    if (!shop) return ctx.forbidden('Aucune boutique n\'est associée à cet utilisateur.');
+    const parsed = parseNavigation(ctx.request.body?.data);
+    if ('error' in parsed) return ctx.badRequest(parsed.error);
+    const ids = [...new Set(Object.values(parsed.config).flat().flatMap((item) => (item.type === 'page' ? [item.page] : [])))];
+    if (ids.length) {
+      const found = await strapi.db.query('api::page.page').findMany({
+        where: { documentId: { $in: ids }, ...(shop.tenant ? { tenant: shop.tenant } : {}) },
+        select: ['documentId'],
+      });
+      const known = new Set(found.map((page) => page.documentId));
+      const missing = ids.filter((id) => !known.has(id));
+      if (missing.length) return ctx.badRequest('Une page sélectionnée n\'existe plus.');
+    }
+    const documents = strapi.documents('api::setting.setting');
+    const setting = await documents.findFirst({ filters: shopFilter(shop) });
+    if (!setting) return ctx.notFound('Paramètres introuvables.');
+    await documents.update({ documentId: setting.documentId, data: { navigation: parsed.config } as never });
+    return { data: parsed.config };
+  },
+
   async navigation() {
     const pages = await strapi.db.query('api::page.page').findMany({
       where: { isActive: true },

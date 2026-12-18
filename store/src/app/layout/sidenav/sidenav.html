@@ -13,7 +13,8 @@
         </div>
       </div>
     </div>
-    @if (site.catalogEnabled()) {
+    @for (section of sections(); track $index) {
+    @if (section.kind === 'catalog') {
     <div aria-live="polite" [attr.aria-busy]="categoryData.status() === 'loading'">
       @if (categoryData.status() === 'loading') {
         <p class="text-white" role="status">Chargement des catégories...</p>
@@ -41,20 +42,11 @@
     </ul>
     } @else {
       <ul class="sidenav-nav ps-0" aria-label="Navigation">
-        <li><a routerLink="/" (click)="close()"><i class="ti ti-home" aria-hidden="true"></i>Accueil</a></li>
-        @if (site.blogEnabled()) {
-          <li><a routerLink="/blog" (click)="close()"><i class="ti ti-news" aria-hidden="true"></i>Blog</a></li>
+        @for (link of section.links; track link.path) {
+          <li><a [routerLink]="link.path" (click)="close()"><i class="ti" [class]="link.icon" aria-hidden="true"></i>{{ link.label }}</a></li>
         }
-        @if (site.reservationEnabled()) {
-          <li><a routerLink="/reservation" (click)="close()"><i class="ti ti-calendar-event" aria-hidden="true"></i>Réservation</a></li>
-        }
-        @for (page of pages; track page.slug) {
-          @if (pageLinks.isVisible('/' + page.slug)) {
-            <li><a [routerLink]="'/' + page.slug" (click)="close()"><i class="ti ti-file-text" aria-hidden="true"></i>{{ page.title }}</a></li>
-          }
-        }
-        <li><a routerLink="/contact" (click)="close()"><i class="ti ti-message" aria-hidden="true"></i>Contact</a></li>
       </ul>
+    }
     }
   </div>
 </div>

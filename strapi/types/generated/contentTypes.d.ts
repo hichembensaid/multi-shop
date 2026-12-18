@@ -1117,6 +1117,7 @@ export interface ApiSettingSetting extends Struct.CollectionTypeSchema {
       Schema.Attribute.DefaultTo<false>;
     moduleShowcase: Schema.Attribute.Boolean &
       Schema.Attribute.DefaultTo<false>;
+    navigation: Schema.Attribute.JSON;
     openingHours: Schema.Attribute.Text;
     phone: Schema.Attribute.String;
     phoneSecondary: Schema.Attribute.String;

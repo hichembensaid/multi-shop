@@ -49,6 +49,7 @@
     "moduleBlog": { "type": "boolean", "default": true },
     "moduleReservation": { "type": "boolean", "default": false },
     "moduleShowcase": { "type": "boolean", "default": false },
+    "navigation": { "type": "json" },
     "shop": { "type": "relation", "relation": "manyToOne", "target": "api::shop.shop" }
   }
 }

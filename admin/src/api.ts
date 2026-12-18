@@ -264,6 +264,16 @@ export async function getSettings() {
 export async function updateSettings(data: Record<string, unknown>) {
   return (await request<{ data: Settings }>('/setting', { method: 'PUT', body: JSON.stringify({ data }) })).data;
 }
+export type NavZoneKey = 'desktop-nav' | 'footer-nav' | 'sidenav' | 'footer-bottom';
+export type NavSystemKey = 'home' | 'catalog' | 'blog' | 'booking' | 'contact';
+export type NavItem = { type: 'page'; page: string } | { type: 'system'; key: NavSystemKey };
+export type NavConfig = Partial<Record<NavZoneKey, NavItem[]>>;
+export async function getNavigation() {
+  return (await request<{ data: NavConfig }>('/manage/navigation')).data;
+}
+export async function saveNavigation(data: NavConfig) {
+  return (await request<{ data: NavConfig }>('/manage/navigation', { method: 'PUT', body: JSON.stringify({ data }) })).data;
+}
 export type SitemapUrl = { path: string; lastmod?: string; changefreq: string; priority: string };
 export async function getSitemapUrls() {
   return (await request<{ data: SitemapUrl[] }>('/seo/sitemap-urls')).data;

@@ -1,10 +1,12 @@
-import { ChangeDetectionStrategy, Component, inject, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { CartService } from '../../core/cart.service';
 import { BrandLogo } from '../../shared/brand-logo/brand-logo';
 import { Breadcrumb, Crumb } from '../../shared/breadcrumb/breadcrumb';
 import { PageVisibilityService } from '../../core/data/page-visibility.service';
 import { SiteSettingsService } from '../../core/data/site-settings.service';
+import { NavigationService } from '../../core/data/navigation.service';
+import { toNavLinks } from '../nav-links';
 
 export interface HeaderConfig {
   title: string;
@@ -34,6 +36,12 @@ export class Header {
   protected readonly cart = inject(CartService);
   readonly menuToggle = output<void>();
   readonly filterToggle = output<void>();
+
+  protected readonly nav = inject(NavigationService);
+  protected readonly links = computed(() => {
+    const configured = this.nav.zone('desktop-nav');
+    return configured ? toNavLinks(configured, this.site).map(l => ({ ...l, custom: true })) : this.navLinks.map(l => ({ ...l, custom: false }));
+  });
 
   protected readonly navLinks = [
     { path: '/', label: 'Accueil', exact: true },
