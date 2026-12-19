@@ -1,0 +1,9 @@
+{
+  "type": "richtext",
+  "label": "Texte enrichi",
+  "description": "Contenu libre avec mise en forme, liens et images.",
+  "icon": "type",
+  "fields": [
+    { "name": "content", "label": "Contenu", "type": "richtext" }
+  ]
+}

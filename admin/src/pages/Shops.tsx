@@ -19,6 +19,7 @@ const emptyDraft: Draft = {
 const statusLabels: Record<ShopStatus, string> = { pending: 'En attente', active: 'Active', suspended: 'Suspendue', archived: 'Archivée' };
 const planLabels: Record<ShopPlan, string> = { free: 'Gratuit', standard: 'Standard', premium: 'Premium' };
 const statusClass: Record<ShopStatus, string> = { pending: 'status-sand', active: 'status-green', suspended: 'status-sand', archived: 'status-muted' };
+const formatSize = (kb: number) => (kb >= 1024 ? `${(kb / 1024).toFixed(1)} Mo` : `${Math.round(kb)} Ko`);
 
 export default function Shops() {
   const [shops, setShops] = useState<ManagedShop[]>([]);
@@ -125,13 +126,18 @@ export default function Shops() {
         {loading ? <div className="table-state" role="status">Chargement…</div> : !shops.length ? <div className="table-state">Aucune boutique.</div> : (
           <div className="table-scroll" role="region" aria-label="Liste des boutiques" tabIndex={0}>
             <table>
-              <thead><tr><th>Boutique</th><th>Domaine</th><th>Propriétaire</th><th>Plan</th><th>Statut</th><th>Actions</th></tr></thead>
+              <thead><tr><th>Boutique</th><th>Domaine</th><th>Propriétaire</th><th>Plan</th><th>Produits</th><th>Catégories</th><th>Commandes</th><th>Photos</th><th>Création</th><th>Statut</th><th>Actions</th></tr></thead>
               <tbody>{shops.map((shop) => (
                 <tr key={shop.id}>
                   <td><strong>{shop.name}{shop.isDefault ? ' (par défaut)' : ''}</strong><span className="message-email">{shop.slug} · {shop.tenant}</span></td>
                   <td>{shop.domain || shop.subdomain || '—'}</td>
                   <td>{shop.owner ? <>{shop.owner.username}<span className="message-email">{shop.owner.email}</span></> : '—'}</td>
                   <td>{planLabels[shop.plan] ?? shop.plan}</td>
+                  <td>{shop.stats?.products ?? '—'}</td>
+                  <td>{shop.stats?.categories ?? '—'}</td>
+                  <td>{shop.stats?.orders ?? '—'}</td>
+                  <td>{shop.stats ? <>{shop.stats.files}<span className="message-email">{formatSize(shop.stats.filesSizeKb)}</span></> : '—'}</td>
+                  <td>{shop.createdAt ? new Intl.DateTimeFormat('fr-FR', { dateStyle: 'medium' }).format(new Date(shop.createdAt)) : '—'}</td>
                   <td><span className={`status-pill ${statusClass[shop.shopStatus]}`}>{statusLabels[shop.shopStatus] ?? shop.shopStatus}</span></td>
                   <td><div className="row-actions">
                     <button className="row-action" onClick={() => open(shop)} aria-label={`Modifier ${shop.name}`} title="Modifier"><Pencil size={16} /></button>

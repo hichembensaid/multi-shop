@@ -13,6 +13,24 @@ export default {
       config: { auth: false }
     },
     {
+      method: 'GET',
+      path: '/layout',
+      handler: 'api::setting.setting.layout',
+      config: { auth: false }
+    },
+    {
+      method: 'GET',
+      path: '/manage/layout',
+      handler: 'api::setting.setting.manageLayout',
+      config: { auth: { scope: ['api::setting.setting.update'] } }
+    },
+    {
+      method: 'PUT',
+      path: '/manage/layout',
+      handler: 'api::setting.setting.saveLayout',
+      config: { auth: { scope: ['api::setting.setting.update'] } }
+    },
+    {
       method: 'PUT',
       path: '/setting',
       handler: 'api::setting.setting.update',

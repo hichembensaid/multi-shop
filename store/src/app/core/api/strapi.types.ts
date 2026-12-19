@@ -97,6 +97,7 @@ export interface StrapiPageEntry extends StrapiEntity {
   slug: string;
   title: string;
   content?: StrapiBlockNode[] | null;
+  sections?: { id?: unknown; type?: unknown; data?: unknown }[] | null;
   metaTitle?: string | null;
   metaDescription?: string | null;
 }

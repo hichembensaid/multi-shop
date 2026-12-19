@@ -81,6 +81,26 @@ montants et le contrat de commande restent inchanges. Recharger la boutique
 apres modification dans l'admin. Home et les pages CMS restent des contenus
 editoriaux independants.
 
+### Pages en blocs, mise en page et apercu
+
+Les pages (`/pages`) se construisent bloc par bloc. Le champ JSON `sections`
+(`[{id, type, data}]`) est valide cote serveur par `strapi\src\utils\page-sections.ts`
+(50 blocs maximum, liens et images filtres, champs inconnus retires). Les modeles de
+blocs (richtext, hero, slider, card, grid, accordion, tabs, testimonials) sont partages
+par toutes les boutiques : un fichier JSON par type dans `strapi\src\page-blocks\`,
+expose par `GET /api/manage/page-blocks`. L'admin genere les formulaires depuis ce
+catalogue ; Angular affiche chaque type dans `shared\page-sections`. L'ancien champ
+`content` reste en secours et est converti en bloc texte a la premiere edition.
+
+La mise en page globale (bandeau d'annonce) est stockee dans `setting.layout`
+(`GET /api/layout` public, `GET/PUT /api/manage/layout` pour l'admin, page « Mise en page »).
+Le menu lateral reste gere dans « Navigation ».
+
+Le bouton « Aperçu » ouvre la vraie boutique (`/__apercu`) dans une iframe et lui envoie
+les blocs non enregistres par `postMessage`. L'adresse est le champ `siteUrl` des
+parametres, sinon `VITE_STOREFRONT_URL` (`http://localhost:4200` par defaut). La boutique
+n'accepte que les origines de `environment.adminOrigins` : a renseigner pour la production.
+
 ### Messages de contact
 
 La boutique Angular (`http://localhost:4200/contact`) enregistre les demandes dans
@@ -223,6 +243,7 @@ code source. Aucun identifiant de connexion ni secret n'est fourni par ce guide.
 | Variable | Application | Fonction |
 | --- | --- | --- |
 | `VITE_API_URL` | Admin, navigateur | Origine optionnelle des appels API ; vide par defaut |
+| `VITE_STOREFRONT_URL` | Admin, navigateur | Boutique utilisee pour l'apercu des pages si `siteUrl` est vide |
 | `CORS_ORIGIN` | Strapi | Origines autorisees separees par virgule |
 | `HOST`, `PORT` | Strapi | Ecoute HTTP ; valeurs par defaut `127.0.0.1`, `1337` ; fermer le port au public |
 | `APP_KEYS` | Strapi | Cles applicatives |

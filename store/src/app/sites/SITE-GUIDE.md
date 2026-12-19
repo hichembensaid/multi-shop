@@ -22,6 +22,9 @@ npm run site:import -- ../store/src/app/sites/<id>/seed   # importe le seed dans
 sites/<id>/
   index.ts          export const site: SiteDefinition (id, domains, config.footerIntro)
   styles/tokens.css jetons de couleurs (seul CSS propre au site ; le reste est partagé dans _core/styles)
+  styles/<nom>.css    un fichier vide par CSS partagée de _core/styles (base, header, home, product-cards, product,
+                      home-sections, footer, motion), chargé juste après elle pour la surcharger
+  styles/overrides.css surcharges CSS du site (vide à la création, chargé en dernier)
   seed/seed.json    données Strapi
   seed/images/      logo, favicon, hero, bannière, images produits/blog
 ```
@@ -37,11 +40,11 @@ Définir tous les jetons de `_template/styles/tokens.css` (`--color-*`, `--lart-
 ## seed.json
 
 - `tenant` = `<id>` ; `shop {name, subdomain, domain}` ; `owner {username, email}`
-- `settings` : `siteName, tagline, email, phone, addressLine, city, postalCode, country, openingHours, currency, shippingInfo, metaTitle, metaDescription, copyright, siteUrl, logo, favicon` (logo/favicon = chemins relatifs à `seed/`)
+- `settings` : `siteName, tagline, email, phone, addressLine, city, postalCode, country, openingHours, currency, shippingInfo, metaTitle, metaDescription, copyright, siteUrl, logo, favicon, layout` (logo/favicon = chemins relatifs à `seed/` ; `layout.announcement` = bandeau d'annonce `{enabled, message, linkLabel, linkUrl, tone, dismissible}`)
 - `categories[]`, `blogCategories[]` : `{slug, name}` — slugs préfixés par l'id (ex. `<id>-mobilier`)
 - `products[]` : `{slug, title, priceCents (millimes, entier), description, categories[slugs], image?}`
 - `blogs[]` : `{slug, title, excerpt, content?, category, image?}`
-- `pages[]` : `{slug, title, sections[{heading, text}]}` — les 7 pages légales sont obligatoires :
+- `pages[]` : `{slug, title, sections[{heading, text}], blocks?}` — `blocks` (optionnel) = page builder `[{id, type, data}]` (types : `strapi/src/page-blocks/*.json` ; `richtext.data.content` peut être une chaîne), validé à l'import ; `sections` reste le contenu de repli. Les 7 pages légales sont obligatoires :
   `a-propos, aide, cgv, garantie, livraison-retours, mentions-legales, confidentialite`
 - `home` : `popularTerms, homeIntro, heroSlides[{…, image}]` (image obligatoire), `reassuranceItems, banner, categories[slugs]`,
   et `flashProducts | popularProducts | bestSellers | featuredProducts` = `"all"` ou liste de slugs produits

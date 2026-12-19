@@ -2,6 +2,7 @@ import type { Entry, ResourceKey } from '../api';
 import { imageUrls, type FieldValue } from './formFields';
 import { categoryParentId, relationDocumentIds } from './resourceUtils';
 import { blocksToText, htmlToBlocks, looksLikeHtml, textToBlocks } from './blogContent';
+import { newSectionId, parseSections } from './pageBuilder/types';
 
 function descriptionToJson(description: unknown) {
   return JSON.stringify(Array.isArray(description) ? description
@@ -35,12 +36,20 @@ export function initialFormValues(resource: ResourceKey, entry?: Entry): Record<
     metaTitle: value('metaTitle'), metaDescription: value('metaDescription'),
   };
 
-  if (resource === 'pages') return {
-    title: value('title'), slug: value('slug'),
-    content: JSON.stringify(data.content ?? []), contentInitial: JSON.stringify(data.content ?? []),
-    isActive: data.isActive !== false,
-    metaTitle: value('metaTitle'), metaDescription: value('metaDescription'),
-  };
+  if (resource === 'pages') {
+    const stored = parseSections(data.sections);
+    const content = Array.isArray(data.content) ? data.content : [];
+    // Une page ancienne (contenu seul) est convertie en un bloc texte enrichi à sa première édition.
+    const sections = stored.length || !content.length
+      ? stored
+      : [{ id: newSectionId(), type: 'richtext', data: { content } }];
+    return {
+      title: value('title'), slug: value('slug'),
+      sections: JSON.stringify(sections), sectionsInitial: JSON.stringify(stored),
+      isActive: data.isActive !== false,
+      metaTitle: value('metaTitle'), metaDescription: value('metaDescription'),
+    };
+  }
 
   if (resource === 'blog-categories') return {
     name: value('name'), slug: value('slug'), externalId: value('externalId'),
@@ -178,8 +187,8 @@ export function formData(resource: ResourceKey, values: Record<string, FieldValu
 
   if (resource === 'pages') return {
     title: String(values.title ?? '').trim(), slug: optionalString('slug'),
-    ...(String(values.content ?? '') !== values.contentInitial
-      ? { content: JSON.parse(String(values.content ?? '[]')) } : {}),
+    ...(String(values.sections ?? '') !== values.sectionsInitial
+      ? { sections: JSON.parse(String(values.sections ?? '[]')) } : {}),
     isActive: Boolean(values.isActive), metaTitle: optionalString('metaTitle'), metaDescription: optionalString('metaDescription'),
   };
 

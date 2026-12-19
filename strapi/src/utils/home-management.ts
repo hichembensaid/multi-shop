@@ -43,6 +43,7 @@ export async function prepareHomePermissions(strapi: Core.Strapi) {
     'api::home.home.manageFind', 'api::home.home.manageUpdate', 'api::home.home.publish',
     'plugin::upload.content-api.find', 'plugin::upload.content-api.findOne',
     'plugin::upload.content-api.upload',
+    'api::media.media.manageFind', 'api::media.media.manageDelete',
   ];
   // Never retain a public write grant, even if it was configured manually.
   await permissions.deleteMany({ where: { action: { $in: actions }, role: { type: 'public' } } });

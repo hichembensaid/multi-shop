@@ -1,0 +1,19 @@
+{
+  "type": "slider",
+  "label": "Slider",
+  "description": "Diaporama manuel ou automatique (bannières, produits, témoignages).",
+  "icon": "images",
+  "fields": [
+    { "name": "autoplay", "label": "Lecture automatique", "type": "boolean", "default": false },
+    { "name": "interval", "label": "Durée par diapositive (secondes)", "type": "number", "min": 2, "max": 30, "default": 5 },
+    {
+      "name": "slides", "label": "Diapositives", "type": "list", "maxItems": 12,
+      "fields": [
+        { "name": "image", "label": "Image", "type": "image" },
+        { "name": "title", "label": "Titre", "type": "text", "max": 200 },
+        { "name": "text", "label": "Texte", "type": "textarea", "max": 500 },
+        { "name": "link", "label": "Lien", "type": "link" }
+      ]
+    }
+  ]
+}

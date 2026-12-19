@@ -1,0 +1,15 @@
+{
+  "type": "accordion",
+  "label": "Accordéon",
+  "description": "Sections dépliables, par exemple pour une FAQ.",
+  "icon": "chevrons-down-up",
+  "fields": [
+    {
+      "name": "items", "label": "Sections", "type": "list", "maxItems": 50,
+      "fields": [
+        { "name": "question", "label": "Titre", "type": "text", "max": 300 },
+        { "name": "answer", "label": "Contenu", "type": "richtext" }
+      ]
+    }
+  ]
+}

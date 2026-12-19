@@ -13,14 +13,18 @@
             <button class="btn btn-primary" type="button" (click)="retry()">Réessayer</button>
           } @else {
             @if (!hasHeading()) {<h1 class="h5">{{ state.page.title }}</h1>}
-            @for (part of parts(); track $index) {
-              @if (part.answer; as answer) {
-                <details class="cms-question" [attr.name]="'faq-group-' + part.group">
-                  <summary><app-strapi-blocks [nodes]="part.node.children ?? []" /></summary>
-                  <div class="cms-answer"><app-strapi-blocks [nodes]="answer" /></div>
-                </details>
-              } @else {
-                <app-strapi-blocks [nodes]="[part.node]" />
+            @if (state.page.sections.length) {
+              <app-page-sections [sections]="state.page.sections" />
+            } @else {
+              @for (part of parts(); track $index) {
+                @if (part.answer; as answer) {
+                  <details class="cms-question" [attr.name]="'faq-group-' + part.group">
+                    <summary><app-strapi-blocks [nodes]="part.node.children ?? []" /></summary>
+                    <div class="cms-answer"><app-strapi-blocks [nodes]="answer" /></div>
+                  </details>
+                } @else {
+                  <app-strapi-blocks [nodes]="[part.node]" />
+                }
               }
             }
           }

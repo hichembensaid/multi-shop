@@ -1,5 +1,6 @@
 import { ApiError } from './apiError';
 import type { HomeMedia, HomeResponse } from './homeTypes';
+import type { PageBlockDefinition } from './components/pageBuilder/types';
 
 const API_URL = import.meta.env.VITE_API_URL ?? '';
 let accessToken: string | null = null;
@@ -20,9 +21,13 @@ export async function getShops() {
 }
 export type ShopStatus = 'pending' | 'active' | 'suspended' | 'archived';
 export type ShopPlan = 'free' | 'standard' | 'premium';
+export type ShopStats = {
+  products: number; categories: number; orders: number; pages: number; blogs: number; messages: number;
+  bookings: number; files: number; filesSizeKb: number;
+};
 export type ManagedShop = ShopOption & {
   domain: string | null; subdomain: string | null; shopStatus: ShopStatus; plan: ShopPlan; isDefault: boolean;
-  createdAt: string; owner: { id: number; username: string; email: string } | null;
+  createdAt: string; owner: { id: number; username: string; email: string } | null; stats?: ShopStats;
 };
 export type ManagedUser = {
   id: number; username: string; email: string; userType: 'admin' | 'shop'; blocked: boolean; confirmed: boolean;
@@ -221,12 +226,16 @@ export async function getEntriesPaged(resource: ResourceKey, options: { page?: n
   return { data: response.data, pagination: response.meta.pagination };
 }
 
+export async function getPageBlocks() {
+  return (await request<{ data: PageBlockDefinition[] }>('/manage/page-blocks')).data;
+}
+
 export async function getEntries(resource: ResourceKey) {
   const result = await getEntriesPaged(resource, { pageSize: 100 });
   return result.data;
 }
 
-export async function uploadImages(files: File[], folder?: 'category' | 'product' | 'blog' | 'setting' | 'home'): Promise<string[]> {
+export async function uploadImages(files: File[], folder?: 'category' | 'product' | 'blog' | 'setting' | 'home' | 'page'): Promise<string[]> {
   const body = new FormData();
   for (const file of files) body.append('files', file);
   const uploaded = await request<{ url: string }[]>(folder ? `/upload?mediaFolder=${folder}` : '/upload', { method: 'POST', body });
@@ -234,6 +243,24 @@ export async function uploadImages(files: File[], folder?: 'category' | 'product
     throw new ApiError(500, 'Réponse d’upload invalide : vérifiez les fichiers dans la médiathèque Strapi avant de réessayer.');
   }
   return uploaded.map((file) => file.url);
+}
+
+export type MediaItem = {
+  id: number; name: string; url: string; mime: string; size: number;
+  width: number | null; height: number | null; createdAt: string;
+};
+export async function getMedia(page: number, search: string) {
+  const params = new URLSearchParams({ page: String(page), pageSize: '24' });
+  if (search.trim()) params.set('search', search.trim());
+  return request<{ data: MediaItem[]; meta: { pagination: Pagination } }>(`/manage/media?${params}`);
+}
+export async function uploadMedia(files: File[]) {
+  const body = new FormData();
+  for (const file of files) body.append('files', file);
+  await request<unknown>('/upload?mediaFolder=media', { method: 'POST', body });
+}
+export async function deleteMedia(id: number) {
+  await request(`/manage/media/${id}`, { method: 'DELETE' }, 'empty');
 }
 
 export async function createEntry(resource: ResourceKey, data: Record<string, unknown>) {
@@ -274,13 +301,33 @@ export async function getNavigation() {
 export async function saveNavigation(data: NavConfig) {
   return (await request<{ data: NavConfig }>('/manage/navigation', { method: 'PUT', body: JSON.stringify({ data }) })).data;
 }
+export type AnnouncementConfig = { enabled: boolean; message: string; linkLabel: string; linkUrl: string; tone: 'info' | 'promo' | 'alert'; dismissible: boolean };
+export type LayoutConfig = { announcement?: AnnouncementConfig };
+export async function getLayout() {
+  return (await request<{ data: LayoutConfig }>('/manage/layout')).data;
+}
+export async function getShopSlug() {
+  return (await request<{ shop?: { slug?: string } }>('/manage/layout')).shop?.slug ?? null;
+}
+export async function saveLayout(data: LayoutConfig) {
+  return (await request<{ data: LayoutConfig }>('/manage/layout', { method: 'PUT', body: JSON.stringify({ data }) })).data;
+}
 export type SitemapUrl = { path: string; lastmod?: string; changefreq: string; priority: string };
 export async function getSitemapUrls() {
   return (await request<{ data: SitemapUrl[] }>('/seo/sitemap-urls')).data;
 }
 
-export function getOverview() {
-  return Promise.all([getEntries('products'), getEntries('categories'), getEntries('orders')]);
+export async function getOverview() {
+  const [products, categories, firstOrders] = await Promise.all([
+    getEntriesPaged('products', { pageSize: 1 }),
+    getEntriesPaged('categories', { pageSize: 1 }),
+    getEntriesPaged('orders', { pageSize: 100 }),
+  ]);
+  const orders = [...firstOrders.data];
+  for (let page = 2; page <= firstOrders.pagination.pageCount; page += 1) {
+    orders.push(...(await getEntriesPaged('orders', { page, pageSize: 100 })).data);
+  }
+  return { products: products.pagination.total, categories: categories.pagination.total, orders };
 }
 
 export function getHome() {

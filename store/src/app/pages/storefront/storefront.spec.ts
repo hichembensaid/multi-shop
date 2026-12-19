@@ -52,7 +52,7 @@ describe('Hierarchical storefront routes', () => {
       providers: [
         provideRouter(routes), { provide: StorefrontApi, useValue: { resolve, shop } },
         { provide: ContentApi, useValue: {
-          page: () => of({ slug: 'a-propos', title: 'À propos', content: [] }),
+          page: () => of({ slug: 'a-propos', title: 'À propos', content: [], sections: [] }),
           pageSlugs,
           settings: () => of(mapSettings({ id: 1, documentId: 'settings' })),
         } },

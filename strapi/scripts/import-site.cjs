@@ -17,6 +17,15 @@ const MIME = { '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg',
 const block = (text) => String(text).split(/\n{2,}/).map((part) => ({ type: 'paragraph', children: [{ type: 'text', text: part }] }));
 const heading = (level, text) => ({ type: 'heading', level, children: [{ type: 'text', text }] });
 
+// Pages au format page builder : `blocks: [{id, type, data}]` (texte enrichi donné en chaîne), validées comme dans l'admin.
+function pageBlocks(blocks, slug) {
+  const { parseSections } = require(path.join(root, 'dist', 'src', 'utils', 'page-sections'));
+  const input = blocks.map((b) => (b.type === 'richtext' && typeof b.data?.content === 'string' ? { ...b, data: { ...b.data, content: block(b.data.content) } } : b));
+  const parsed = parseSections(input);
+  if (parsed.error) throw new Error(`Page ${slug} : ${parsed.error}`);
+  return parsed.sections;
+}
+
 function readSeed(arg) {
   if (!arg) throw new Error('Usage : node scripts/import-site.cjs <dossier-seed | seed.json>');
   const file = fs.existsSync(arg) && fs.statSync(arg).isDirectory() ? path.join(arg, 'seed.json') : arg;
@@ -137,10 +146,12 @@ async function main() {
 
     for (const page of seed.pages || []) {
       const sections = page.sections || [];
+      const blocks = page.blocks ? pageBlocks(page.blocks, page.slug) : undefined;
       const data = {
         slug: page.slug, title: page.title, tenant: TENANT, isActive: true,
         metaTitle: page.metaTitle || `${page.title} | ${seed.shop.name}`, metaDescription: page.metaDescription || sections[0]?.text || page.title,
         content: [heading(1, page.title), ...sections.flatMap((s) => [heading(2, s.heading), ...block(s.text)])],
+        ...(blocks ? { sections: blocks } : {}),
       };
       const existing = await docs('api::page.page').findFirst({ filters: { slug: page.slug, tenant: TENANT } });
       if (existing) await docs('api::page.page').update({ documentId: existing.documentId, data });

@@ -50,6 +50,7 @@
     "moduleReservation": { "type": "boolean", "default": false },
     "moduleShowcase": { "type": "boolean", "default": false },
     "navigation": { "type": "json" },
+    "layout": { "type": "json" },
     "shop": { "type": "relation", "relation": "manyToOne", "target": "api::shop.shop" }
   }
 }

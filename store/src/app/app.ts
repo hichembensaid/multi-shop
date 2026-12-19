@@ -7,6 +7,7 @@ import { PageHeaderService } from './core/page-header.service';
 import { ThemeService } from './core/theme.service';
 import { StorefrontRouteData } from './core/storefront-resolver';
 import { ConnectionStatus } from './layout/connection-status/connection-status';
+import { AnnouncementBar } from './layout/announcement-bar/announcement-bar';
 import { SiteView } from './sites/_core/site-view';
 import { SiteService } from './sites/_core/site.service';
 import { Header, HeaderConfig } from './layout/header/header';
@@ -17,7 +18,7 @@ import { SiteSeoService } from './core/site-seo.service';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Header, Sidenav, SiteView, ScrollTop, ConnectionStatus],
+  imports: [RouterOutlet, Header, Sidenav, SiteView, ScrollTop, ConnectionStatus, AnnouncementBar],
   templateUrl: './app.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

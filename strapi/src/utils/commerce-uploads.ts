@@ -7,8 +7,8 @@ import { resolveShop } from './shop-context';
 
 type LocalProvider = ReturnType<typeof localProvider.init>;
 type UploadFile = Parameters<LocalProvider['upload']>[0];
-type CommerceFolder = 'category' | 'product' | 'blog' | 'setting' | 'home';
-const COMMERCE_FOLDERS: readonly CommerceFolder[] = ['category', 'product', 'blog', 'setting', 'home'];
+type CommerceFolder = 'category' | 'product' | 'blog' | 'setting' | 'home' | 'media' | 'page';
+const COMMERCE_FOLDERS: readonly CommerceFolder[] = ['category', 'product', 'blog', 'setting', 'home', 'media', 'page'];
 
 // Ajoute l'optimisation d'image et les variantes produit aux uploads, et rattache
 // les fichiers envoyés avec ?mediaFolder=<dossier> au dossier correspondant de la
@@ -108,13 +108,16 @@ export async function configureCommerceUploads(strapi: Core.Strapi) {
     generateResponsiveFormats: (file: any) => Promise<{ file?: any }[] | null>;
   };
   const originalGenerateThumbnail = imageService.generateThumbnail.bind(imageService);
+  // Médiathèque du site : uniquement la photo envoyée, sans miniature ni formats.
   imageService.generateThumbnail = async (file) => {
+    if (requestedFolder() === 'media') return null;
     const thumbnail = await originalGenerateThumbnail(file);
     if (thumbnail && file?.folder !== undefined) thumbnail.folder = file.folder;
     return thumbnail;
   };
   const originalGenerateResponsiveFormats = imageService.generateResponsiveFormats.bind(imageService);
   imageService.generateResponsiveFormats = async (file) => {
+    if (requestedFolder() === 'media') return [];
     const formats = await originalGenerateResponsiveFormats(file);
     if (Array.isArray(formats) && file?.folder !== undefined) {
       for (const format of formats) {
@@ -135,14 +138,16 @@ export async function configureCommerceUploads(strapi: Core.Strapi) {
     delete: provider.delete.bind(provider),
   };
 
+  const isMediaFile = (file: UploadFile) => path.posix.basename(fileFolder(file) ?? '') === 'media';
+
   async function upload(file: UploadFile, method: 'upload' | 'uploadStream') {
-    await optimizeImage(file);
+    if (!isMediaFile(file)) await optimizeImage(file);
     await original[file.buffer ? 'upload' : method](file);
     await ensureVariants(file, fileFolder(file));
   }
 
   async function replace(file: UploadFile, oldFile: UploadFile, method: 'replace' | 'replaceStream') {
-    await optimizeImage(file);
+    if (!isMediaFile(file)) await optimizeImage(file);
     await original[file.buffer ? 'replace' : method](file, oldFile);
     await ensureVariants(file, fileFolder(file) ?? fileFolder(oldFile));
   }

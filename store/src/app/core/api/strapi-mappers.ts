@@ -10,10 +10,17 @@ import {
   StrapiSetting,
 } from './strapi.types';
 
+export interface PageSection {
+  id: string;
+  type: string;
+  data: Record<string, unknown>;
+}
+
 export interface StaticPage {
   slug: string;
   title: string;
   content: StrapiBlockNode[];
+  sections: PageSection[];
   metaTitle?: string;
   metaDescription?: string;
 }
@@ -203,8 +210,11 @@ export function mapBlog(entry: StrapiBlog, origin = ''): BlogArticle & { slug: s
 }
 
 export function mapPage(entry: StrapiPageEntry): StaticPage {
+  const sections = (Array.isArray(entry.sections) ? entry.sections : []).filter((section): section is PageSection =>
+    !!section && typeof section === 'object' && typeof section.id === 'string' && typeof section.type === 'string'
+    && !!section.data && typeof section.data === 'object');
   return {
-    slug: entry.slug, title: entry.title, content: entry.content ?? [],
+    slug: entry.slug, title: entry.title, content: entry.content ?? [], sections,
     metaTitle: entry.metaTitle ?? undefined, metaDescription: entry.metaDescription ?? undefined,
   };
 }

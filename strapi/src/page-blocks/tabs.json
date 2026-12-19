@@ -1,0 +1,15 @@
+{
+  "type": "tabs",
+  "label": "Onglets",
+  "description": "Sections de contenu accessibles sans recharger la page.",
+  "icon": "folder-tabs",
+  "fields": [
+    {
+      "name": "tabs", "label": "Onglets", "type": "list", "maxItems": 12,
+      "fields": [
+        { "name": "label", "label": "Libellé", "type": "text", "max": 80 },
+        { "name": "content", "label": "Contenu", "type": "richtext" }
+      ]
+    }
+  ]
+}

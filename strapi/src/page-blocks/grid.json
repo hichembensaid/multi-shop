@@ -1,0 +1,20 @@
+{
+  "type": "grid",
+  "label": "Grille / Bento",
+  "description": "Grille modulable de cartes ou de fonctionnalités.",
+  "icon": "layout-grid",
+  "fields": [
+    { "name": "variant", "label": "Style", "type": "select", "options": ["grid", "bento"], "default": "grid" },
+    { "name": "columns", "label": "Colonnes", "type": "number", "min": 1, "max": 6, "default": 3 },
+    {
+      "name": "items", "label": "Éléments", "type": "list", "maxItems": 24,
+      "fields": [
+        { "name": "image", "label": "Image", "type": "image" },
+        { "name": "title", "label": "Titre", "type": "text", "max": 200 },
+        { "name": "text", "label": "Texte", "type": "textarea", "max": 500 },
+        { "name": "link", "label": "Lien", "type": "link" },
+        { "name": "span", "label": "Largeur (bento)", "type": "select", "options": ["1", "2"], "default": "1" }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ArrowDownRight, ArrowUpRight, Leaf, PackageOpen, Shapes, ClipboardList } from 'lucide-react';
-import { getOverview, type Entry, type ResourceKey } from '../api';
+import { getOverview, type ResourceKey } from '../api';
 import { messageOf } from '../utils';
 import OrdersTable from './OrdersTable';
 import { compareOrdersNewestFirst, formatPrice } from './resourceUtils';
@@ -8,14 +8,16 @@ import { compareOrdersNewestFirst, formatPrice } from './resourceUtils';
 type ViewKey = 'overview' | ResourceKey;
 
 export default function Overview({ onNavigate }: { onNavigate: (view: ViewKey) => void }) {
-  const [data, setData] = useState<[Entry[], Entry[], Entry[]] | null>(null);
+  const [data, setData] = useState<Awaited<ReturnType<typeof getOverview>> | null>(null);
   const [error, setError] = useState('');
 
   useEffect(() => {
     getOverview().then(setData).catch((loadError) => setError(messageOf(loadError)));
   }, []);
 
-  const [products, categories, orders] = data ?? [[], [], []];
+  const products = data?.products ?? 0;
+  const categories = data?.categories ?? 0;
+  const orders = data?.orders ?? [];
   const totalRevenue = orders.reduce((total, order) => total + (order.totalCents ?? 0), 0);
   const latestOrders = [...orders].sort(compareOrdersNewestFirst).slice(0, 5);
 
@@ -31,8 +33,8 @@ export default function Overview({ onNavigate }: { onNavigate: (view: ViewKey) =
       </div>
       {error && <div className="notice-error" role="alert">{error}</div>}
       <section className="metric-grid" aria-label="Résumé de la boutique">
-        <Metric icon={PackageOpen} label="Produits en catalogue" value={data ? products.length.toString() : '—'} note="Références disponibles" tone="green" />
-        <Metric icon={Shapes} label="Catégories" value={data ? categories.length.toString() : '—'} note="Univers de la boutique" tone="sand" />
+        <Metric icon={PackageOpen} label="Produits en catalogue" value={data ? products.toString() : '—'} note="Références disponibles" tone="green" />
+        <Metric icon={Shapes} label="Catégories" value={data ? categories.toString() : '—'} note="Univers de la boutique" tone="sand" />
         <Metric icon={ClipboardList} label="Commandes" value={data ? orders.length.toString() : '—'} note="Toutes périodes" tone="clay" />
         <Metric icon={ArrowUpRight} label="Chiffre des commandes" value={data ? formatPrice(totalRevenue) : '—'} note="Total enregistré" tone="blue" />
       </section>
@@ -47,8 +49,8 @@ export default function Overview({ onNavigate }: { onNavigate: (view: ViewKey) =
         <div className="panel catalog-panel">
           <div className="panel-heading"><div><h2>Dans la boutique</h2><p>Accès rapide au catalogue</p></div></div>
           <div className="catalog-links">
-            <CatalogLink icon={PackageOpen} label="Produits" count={data ? products.length : null} onClick={() => onNavigate('products')} />
-            <CatalogLink icon={Shapes} label="Catégories" count={data ? categories.length : null} onClick={() => onNavigate('categories')} />
+            <CatalogLink icon={PackageOpen} label="Produits" count={data ? products : null} onClick={() => onNavigate('products')} />
+            <CatalogLink icon={Shapes} label="Catégories" count={data ? categories : null} onClick={() => onNavigate('categories')} />
           </div>
           <div className="catalog-note"><span className="note-mark"><Leaf size={17} /></span><span>Un catalogue clair aide vos clients à trouver la bonne pièce.</span></div>
         </div>

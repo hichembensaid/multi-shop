@@ -5,4 +5,6 @@ export const environment = {
   apiUrl: 'https://api.lart-du-meuble.tn/api',
   /** Origine des médias (/uploads/...). */
   mediaUrl: 'https://api.lart-du-meuble.tn',
+  /** Origines de l'admin autorisées à envoyer un aperçu de page (postMessage). À renseigner avec le domaine de l'admin. */
+  adminOrigins: [] as string[],
 };

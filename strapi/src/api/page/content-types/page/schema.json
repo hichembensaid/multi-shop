@@ -23,6 +23,9 @@
     "content": {
       "type": "blocks"
     },
+    "sections": {
+      "type": "json"
+    },
     "isActive": {
       "type": "boolean",
       "default": true

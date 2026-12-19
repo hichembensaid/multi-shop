@@ -1,0 +1,137 @@
+@for (section of sections(); track section.id) {
+  @switch (section.type) {
+    @case ('richtext') {
+      <section class="page-section">
+        <app-strapi-blocks [nodes]="richText(section.data, 'content')" />
+      </section>
+    }
+    @case ('hero') {
+      <section class="page-section ps-hero" [class.ps-hero-left]="text(section.data, 'align') === 'left'">
+        @if (image(section.data['image']); as src) {
+          <img class="ps-hero-bg" [src]="src" alt="" fetchpriority="high" />
+        }
+        <div class="ps-hero-body">
+          @if (text(section.data, 'title'); as title) {<h2>{{ title }}</h2>}
+          @if (text(section.data, 'subtitle'); as subtitle) {<p>{{ subtitle }}</p>}
+          <ng-container *ngTemplateOutlet="cta; context: { label: text(section.data, 'ctaLabel'), url: section.data['ctaLink'] }" />
+        </div>
+      </section>
+    }
+    @case ('card') {
+      <section class="page-section ps-single-card">
+        <ng-container *ngTemplateOutlet="card; context: { item: section.data, label: text(section.data, 'buttonLabel'), url: section.data['buttonLink'] }" />
+      </section>
+    }
+    @case ('grid') {
+      <section class="page-section ps-grid" [class.ps-bento]="text(section.data, 'variant') === 'bento'"
+        [style.--ps-columns]="number(section.data, 'columns', 3, 1, 6)">
+        @for (item of items(section.data, 'items'); track $index) {
+          <div class="ps-grid-item" [class.ps-span-2]="item['span'] === '2'">
+            <ng-container *ngTemplateOutlet="card; context: { item, label: item['link'] ? 'En savoir plus' : '', url: item['link'] }" />
+          </div>
+        }
+      </section>
+    }
+    @case ('accordion') {
+      <section class="page-section ps-accordion">
+        @for (item of items(section.data, 'items'); track $index) {
+          <details class="ps-accordion-item">
+            <summary>{{ text(item, 'question') }}</summary>
+            <div class="ps-accordion-answer"><app-strapi-blocks [nodes]="richText(item, 'answer')" /></div>
+          </details>
+        }
+      </section>
+    }
+    @case ('tabs') {
+      <section class="page-section ps-tabs">
+        @let tabs = items(section.data, 'tabs');
+        @let active = activeTab(section.id, tabs.length);
+        <div class="ps-tablist" role="tablist" (keydown)="onTabKey($event, section.id, tabs.length)">
+          @for (tab of tabs; track $index) {
+            <button type="button" role="tab" class="ps-tab" [class.ps-tab-active]="$index === active"
+              [id]="'tab-' + section.id + '-' + $index" [attr.aria-selected]="$index === active"
+              [attr.aria-controls]="'panel-' + section.id + '-' + $index" [tabindex]="$index === active ? 0 : -1"
+              (click)="selectTab(section.id, $index)">{{ text(tab, 'label') }}</button>
+          }
+        </div>
+        @for (tab of tabs; track $index) {
+          @if ($index === active) {
+            <div role="tabpanel" class="ps-tabpanel" [id]="'panel-' + section.id + '-' + $index"
+              [attr.aria-labelledby]="'tab-' + section.id + '-' + $index">
+              <app-strapi-blocks [nodes]="richText(tab, 'content')" />
+            </div>
+          }
+        }
+      </section>
+    }
+    @case ('slider') {
+      <section class="page-section ps-slider" aria-roledescription="carrousel" (mouseenter)="pause(true)" (mouseleave)="pause(false)">
+        @let slides = items(section.data, 'slides');
+        @let current = activeSlide(section.id, slides.length);
+        <div class="ps-slider-viewport">
+          <div class="ps-slider-track" [style.transform]="'translateX(-' + current * 100 + '%)'">
+            @for (slide of slides; track $index) {
+              <div class="ps-slide" role="group" aria-roledescription="diapositive" [attr.aria-label]="($index + 1) + ' sur ' + slides.length"
+                [attr.aria-hidden]="$index !== current" [attr.inert]="$index !== current ? '' : null">
+                @if (image(slide['image']); as src) {
+                  <img [src]="src" [alt]="text(slide, 'title')" [loading]="$index === 0 ? 'eager' : 'lazy'" />
+                }
+                <div class="ps-slide-caption">
+                  @if (text(slide, 'title'); as title) {<h3>{{ title }}</h3>}
+                  @if (text(slide, 'text'); as body) {<p>{{ body }}</p>}
+                  <ng-container *ngTemplateOutlet="cta; context: { label: slide['link'] ? 'En savoir plus' : '', url: slide['link'] }" />
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+        @if (slides.length > 1) {
+          <div class="ps-slider-controls">
+            <button type="button" class="ps-slider-btn" aria-label="Diapositive précédente" (click)="moveSlide(section.id, slides.length, -1)">‹</button>
+            <span aria-live="polite">{{ current + 1 }} / {{ slides.length }}</span>
+            <button type="button" class="ps-slider-btn" aria-label="Diapositive suivante" (click)="moveSlide(section.id, slides.length, 1)">›</button>
+          </div>
+        }
+      </section>
+    }
+    @case ('testimonials') {
+      <section class="page-section ps-testimonials">
+        @for (item of items(section.data, 'items'); track $index) {
+          <figure class="ps-testimonial">
+            <div class="ps-stars" role="img" [attr.aria-label]="'Note : ' + rating(item) + ' sur 5'">
+              <span aria-hidden="true">{{ '★'.repeat(rating(item)) }}<span class="ps-star-off">{{ '★'.repeat(5 - rating(item)) }}</span></span>
+            </div>
+            <blockquote>{{ text(item, 'text') }}</blockquote>
+            <figcaption>
+              @if (image(item['photo']); as src) {<img [src]="src" [alt]="text(item, 'name')" loading="lazy" />}
+              <span>{{ text(item, 'name') }}</span>
+            </figcaption>
+          </figure>
+        }
+      </section>
+    }
+  }
+}
+
+<ng-template #cta let-label="label" let-url="url">
+  @if (label) {
+    @if (internalLink(url); as link) {
+      <a class="btn btn-primary" [routerLink]="link">{{ label }}</a>
+    } @else if (externalLink(url); as href) {
+      <a class="btn btn-primary" [href]="href">{{ label }}</a>
+    }
+  }
+</ng-template>
+
+<ng-template #card let-item="item" let-label="label" let-url="url">
+  <article class="ps-card">
+    @if (image(item.image); as src) {
+      <img [src]="src" [alt]="text(item, 'title')" loading="lazy" />
+    }
+    <div class="ps-card-body">
+      @if (text(item, 'title'); as title) {<h3>{{ title }}</h3>}
+      @if (text(item, 'text'); as body) {<p>{{ body }}</p>}
+      <ng-container *ngTemplateOutlet="cta; context: { label, url }" />
+    </div>
+  </article>
+</ng-template>

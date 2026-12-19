@@ -20,4 +20,5 @@
 .page-rich-body blockquote { padding-left: 16px; border-left: 3px solid var(--line-strong); color: var(--muted); }
 .page-rich-body pre { padding: 12px; background: var(--surface-alt); white-space: pre-wrap; }
 .page-rich-body img { display: block; max-width: 100%; height: auto; }
+.page-rich-source { display: block; width: 100%; box-sizing: border-box; min-height: 14rem; padding: .75rem; border: 0; font-family: ui-monospace, Consolas, monospace; font-size: .85rem; line-height: 1.5; resize: vertical; background: #f9fafb; }
 .page-rich-editor.is-disabled { opacity: .65; }

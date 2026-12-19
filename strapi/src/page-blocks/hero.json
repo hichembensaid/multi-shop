@@ -1,0 +1,14 @@
+{
+  "type": "hero",
+  "label": "Hero",
+  "description": "Grande bannière avec titre, sous-titre, image de fond et bouton d'action.",
+  "icon": "panel-top",
+  "fields": [
+    { "name": "title", "label": "Titre", "type": "text", "max": 200 },
+    { "name": "subtitle", "label": "Sous-titre", "type": "textarea", "max": 500 },
+    { "name": "image", "label": "Image de fond", "type": "image" },
+    { "name": "align", "label": "Alignement", "type": "select", "options": ["left", "center"], "default": "center" },
+    { "name": "ctaLabel", "label": "Texte du bouton", "type": "text", "max": 80 },
+    { "name": "ctaLink", "label": "Lien du bouton", "type": "link" }
+  ]
+}

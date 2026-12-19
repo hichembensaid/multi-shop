@@ -989,6 +989,7 @@ export interface ApiPagePage extends Struct.CollectionTypeSchema {
     metaDescription: Schema.Attribute.Text;
     metaTitle: Schema.Attribute.String;
     publishedAt: Schema.Attribute.DateTime;
+    sections: Schema.Attribute.JSON;
     slug: Schema.Attribute.String;
     tenant: Schema.Attribute.String;
     title: Schema.Attribute.String & Schema.Attribute.Required;
@@ -1098,6 +1099,7 @@ export interface ApiSettingSetting extends Struct.CollectionTypeSchema {
     footerText: Schema.Attribute.Text;
     instagramUrl: Schema.Attribute.String;
     latitude: Schema.Attribute.Decimal;
+    layout: Schema.Attribute.JSON;
     llmsTxt: Schema.Attribute.Text;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<

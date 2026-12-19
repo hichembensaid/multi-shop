@@ -94,6 +94,13 @@ describe('mappers', () => {
     expect(mapPage({ id: 1, documentId: 'p', slug: 'a-propos', title: 'A propos', content }).content).toBe(content);
     expect(mapPage({ id: 1, documentId: 'p', slug: 'vide', title: 'Vide' }).content).toEqual([]);
   });
+
+  it('ne garde que les sections de page bien formées', () => {
+    const valid = { id: 'a', type: 'richtext', data: { content: [] } };
+    const page = mapPage({ id: 1, documentId: 'p', slug: 's', title: 'S', sections: [valid, { type: 'hero' }, null as never, { id: 'b', type: 'hero', data: null }] });
+    expect(page.sections).toEqual([valid]);
+    expect(mapPage({ id: 1, documentId: 'p', slug: 'v', title: 'V' }).sections).toEqual([]);
+  });
 });
 
 describe('StrapiClient', () => {
@@ -125,7 +132,7 @@ describe('StrapiClient', () => {
       id: 1, documentId: 'page', slug: 'a-propos', title: 'À propos', content,
       metaTitle: 'Titre SEO', metaDescription: 'Description SEO',
     } });
-    expect(result).toEqual({ slug: 'a-propos', title: 'À propos', content, metaTitle: 'Titre SEO', metaDescription: 'Description SEO' });
+    expect(result).toEqual({ slug: 'a-propos', title: 'À propos', content, sections: [], metaTitle: 'Titre SEO', metaDescription: 'Description SEO' });
   });
 
   it('renvoie une page et n\'envoie ni cookie ni Authorization', () => {

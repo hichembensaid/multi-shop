@@ -1,10 +1,11 @@
-import { useState, type CSSProperties } from 'react';
+import { useId, useRef, useState, type CSSProperties } from 'react';
 import { createEditor, Editor, Element, Range, Transforms, type BaseEditor, type Descendant } from 'slate';
 import { withHistory, type HistoryEditor } from 'slate-history';
 import { Editable, ReactEditor, Slate, useSlate, withReact, type RenderElementProps, type RenderLeafProps } from 'slate-react';
-import { Bold, Italic, Underline, Strikethrough, Link, List, ListOrdered, Undo2, Redo2 } from 'lucide-react';
+import { Bold, Italic, Underline, Strikethrough, Link, List, ListOrdered, Undo2, Redo2, Image as ImageIcon, CodeXml } from 'lucide-react';
+import { uploadImages } from '../api';
 import { resolveImage } from './resourceUtils';
-import { htmlToBlocks, looksLikeHtml, textToBlocks } from './blogContent';
+import { blocksToHtml, htmlToBlocks, looksLikeHtml, textToBlocks } from './blogContent';
 import './pageContentEditor.css';
 
 // Accepte un tableau de blocs, ou une ancienne description sous forme de chaîne (HTML / texte,
@@ -58,14 +59,39 @@ function setBlock(editor: Editor, type: string, level?: number) {
   });
 }
 
-function Toolbar({ disabled }: { disabled: boolean }) {
+function Toolbar({ disabled: locked, sourceMode, onToggleSource }: { disabled: boolean; sourceMode: boolean; onToggleSource: () => void }) {
+  const disabled = locked || sourceMode;
   const editor = useSlate();
+  const fileInput = useRef<HTMLInputElement>(null);
+  const [imageBusy, setImageBusy] = useState(false);
+  const [imageError, setImageError] = useState('');
   const [linkSelection, setLinkSelection] = useState<Range | null>(null);
   const [linkUrl, setLinkUrl] = useState('');
   const [linkError, setLinkError] = useState('');
   const marks = Editor.marks(editor);
   const [block] = Editor.nodes(editor, { match: node => Element.isElement(node) && Editor.isBlock(editor, node) });
   const selected = block && Element.isElement(block[0]) ? block[0] : undefined;
+
+  async function insertImage(file: File | undefined) {
+    if (!file) return;
+    if (!file.type.startsWith('image/') || file.type === 'image/svg+xml') {
+      setImageError('Choisissez une image (les fichiers SVG ne sont pas autorisés).');
+      return;
+    }
+    setImageBusy(true);
+    setImageError('');
+    try {
+      const [url] = await uploadImages([file], 'page');
+      if (!editor.selection) Transforms.select(editor, Editor.end(editor, []));
+      Transforms.insertNodes(editor, {
+        type: 'image', image: { url, alternativeText: file.name.replace(/\.[^.]+$/, '') }, children: [{ type: 'text', text: '' }],
+      });
+    } catch (error) {
+      setImageError(error instanceof Error ? error.message : 'Envoi de l’image impossible.');
+    } finally {
+      setImageBusy(false);
+    }
+  }
 
   function editLink() {
     if (!editor.selection) return;
@@ -125,11 +151,21 @@ function Toolbar({ disabled }: { disabled: boolean }) {
         onMouseDown={event => event.preventDefault()} onClick={() => setBlock(editor, selected?.type === 'list' && selected.format === format ? 'paragraph' : format)}>
         <Icon size={17} />
       </button>)}
+    <button type="button" aria-label="Insérer une image" title="Insérer une image" disabled={disabled || imageBusy}
+      onMouseDown={event => event.preventDefault()} onClick={() => fileInput.current?.click()}><ImageIcon size={17} /></button>
+    <input ref={fileInput} type="file" accept="image/*" hidden onChange={event => {
+      const file = event.target.files?.[0];
+      event.target.value = '';
+      void insertImage(file);
+    }} />
+    <button type="button" aria-label="Code HTML" title="Afficher / modifier le code HTML" aria-pressed={sourceMode} disabled={locked}
+      onMouseDown={event => event.preventDefault()} onClick={onToggleSource}><CodeXml size={17} /></button>
     <button type="button" aria-label="Annuler" title="Annuler" disabled={disabled || !editor.history.undos.length}
       onMouseDown={event => event.preventDefault()} onClick={() => editor.undo()}><Undo2 size={17} /></button>
     <button type="button" aria-label="Rétablir" title="Rétablir" disabled={disabled || !editor.history.redos.length}
       onMouseDown={event => event.preventDefault()} onClick={() => editor.redo()}><Redo2 size={17} /></button>
   </div>
+    {imageError && <p className="form-error" role="alert">{imageError}</p>}
     {linkSelection && <div className="page-rich-link" role="group" aria-label="Insérer un lien">
       <label>Adresse du lien
         <input autoFocus value={linkUrl} disabled={disabled} placeholder="https://..."
@@ -181,6 +217,7 @@ export default function PageContentEditor({ value, onChange, disabled = false, l
   label?: string;
   placeholder?: string;
 }) {
+  const labelId = useId();
   const [editor] = useState(() => {
     const instance = withHistory(withReact(createEditor()));
     const { isInline, isVoid } = instance;
@@ -188,22 +225,48 @@ export default function PageContentEditor({ value, onChange, disabled = false, l
     instance.isVoid = element => element.type === 'image' || isVoid(element);
     return instance;
   });
-  const [initialValue] = useState<Descendant[]>(() => {
+  const [initialValue, setInitialValue] = useState<Descendant[]>(() => {
     const blocks = toBlocks(value);
     return blocks.length ? blocks : emptyContent();
   });
+  const [sourceMode, setSourceMode] = useState(false);
+  const [source, setSource] = useState('');
+  const [version, setVersion] = useState(0);
+
+  function toggleSource() {
+    if (!sourceMode) {
+      setSource(blocksToHtml(editor.children));
+      setSourceMode(true);
+      return;
+    }
+    // Retour à l'éditeur visuel : le HTML saisi est converti en blocs (les balises non prises en charge sont aplaties).
+    setInitialValue(htmlToBlocks(source) as Descendant[]);
+    editor.selection = null;
+    editor.history = { undos: [], redos: [] };
+    setVersion(current => current + 1);
+    setSourceMode(false);
+  }
+
+  function editSource(html: string) {
+    setSource(html);
+    onChange(JSON.stringify(htmlToBlocks(html)));
+  }
+
   return <div className="form-field field-wide">
-    <span id="page-content-label">{label}</span>
+    <span id={labelId}>{label}</span>
     <div className={`page-rich-editor${disabled ? ' is-disabled' : ''}`}>
-      <Slate editor={editor} initialValue={initialValue} onChange={nodes => {
+      <Slate key={version} editor={editor} initialValue={initialValue} onChange={nodes => {
         if (editor.operations.some(operation => operation.type !== 'set_selection')) {
           // Slate inserts untyped text leaves; Strapi requires an explicit text type.
           onChange(JSON.stringify(nodes, (_key, node) =>
             node && typeof node === 'object' && typeof node.text === 'string' ? { ...node, type: 'text' } : node));
         }
       }}>
-        <Toolbar disabled={disabled} />
-        <Editable className="page-rich-body" aria-labelledby="page-content-label" aria-multiline readOnly={disabled}
+        <Toolbar disabled={disabled} sourceMode={sourceMode} onToggleSource={toggleSource} />
+        {sourceMode
+          ? <textarea className="page-rich-source" aria-labelledby={labelId} spellCheck={false} readOnly={disabled}
+            value={source} onChange={event => editSource(event.target.value)} />
+          : <Editable className="page-rich-body" aria-labelledby={labelId} aria-multiline readOnly={disabled}
           placeholder={placeholder} renderElement={Block} renderLeaf={Leaf}
           onKeyDown={event => {
             if (event.key === 'Enter' && !event.shiftKey && editor.selection && Range.isCollapsed(editor.selection)) {
@@ -226,7 +289,7 @@ export default function PageContentEditor({ value, onChange, disabled = false, l
               event.preventDefault();
               toggleMark(editor, ({ b: 'bold', i: 'italic', u: 'underline' } as const)[event.key.toLowerCase() as 'b' | 'i' | 'u']);
             }
-          }} />
+          }} />}
       </Slate>
     </div>
   </div>;

@@ -1,0 +1,17 @@
+{
+  "type": "testimonials",
+  "label": "Avis clients",
+  "description": "Avis avec note en étoiles et photo.",
+  "icon": "message-square-quote",
+  "fields": [
+    {
+      "name": "items", "label": "Avis", "type": "list", "maxItems": 24,
+      "fields": [
+        { "name": "name", "label": "Nom", "type": "text", "max": 120 },
+        { "name": "photo", "label": "Photo", "type": "image" },
+        { "name": "rating", "label": "Note", "type": "number", "min": 1, "max": 5, "default": 5 },
+        { "name": "text", "label": "Avis", "type": "textarea", "max": 1000 }
+      ]
+    }
+  ]
+}

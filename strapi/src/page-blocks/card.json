@@ -1,0 +1,13 @@
+{
+  "type": "card",
+  "label": "Carte",
+  "description": "Image, titre, description courte et bouton.",
+  "icon": "square-user",
+  "fields": [
+    { "name": "image", "label": "Image", "type": "image" },
+    { "name": "title", "label": "Titre", "type": "text", "max": 200 },
+    { "name": "text", "label": "Description", "type": "textarea", "max": 500 },
+    { "name": "buttonLabel", "label": "Texte du bouton", "type": "text", "max": 80 },
+    { "name": "buttonLink", "label": "Lien du bouton", "type": "link" }
+  ]
+}

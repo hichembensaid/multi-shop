@@ -70,6 +70,13 @@ function inlineNodes(parent: Node, marks: Marks = {}): Inline[] {
 const withText = (nodes: Inline[]) => (nodes.length ? nodes : [textNode('')]);
 const isBlank = (nodes: Inline[]) => nodes.every((n) => n.type === 'text' && !String(n.text).trim());
 
+const SAFE_IMAGE = /^(https?:\/\/|\/(?!\/))/i;
+
+function imageBlock(el: HTMLElement) {
+  const url = el.getAttribute('src') ?? '';
+  return SAFE_IMAGE.test(url) ? { type: 'image', image: { url, alternativeText: el.getAttribute('alt') ?? '' }, children: [textNode('')] } : null;
+}
+
 export function htmlToBlocks(html: string): unknown[] {
   const root = new DOMParser().parseFromString(html, 'text/html').body;
   const blocks: unknown[] = [];
@@ -90,17 +97,62 @@ export function htmlToBlocks(html: string): unknown[] {
     }
     const tag = node.tagName;
     if (/^H[1-6]$/.test(tag)) { flush(); blocks.push({ type: 'heading', level: Number(tag[1]), children: withText(inlineNodes(node)) }); }
-    else if (tag === 'P') { flush(); const c = inlineNodes(node); if (!isBlank(c)) blocks.push({ type: 'paragraph', children: c }); }
+    else if (tag === 'P') {
+      flush();
+      const c = inlineNodes(node);
+      if (!isBlank(c)) blocks.push({ type: 'paragraph', children: c });
+      node.querySelectorAll('img').forEach((img) => { const block = imageBlock(img); if (block) blocks.push(block); });
+    }
     else if (tag === 'UL' || tag === 'OL') { flush(); blocks.push(list(node)); }
     else if (tag === 'BLOCKQUOTE') { flush(); blocks.push({ type: 'quote', children: withText(inlineNodes(node)) }); }
     else if (tag === 'PRE') { flush(); blocks.push({ type: 'code', children: [textNode(node.textContent ?? '')] }); }
-    else if (tag === 'DIV' || tag === 'SECTION' || tag === 'ARTICLE') { flush(); walk(node); flush(); }
-    else if (tag === 'IMG' || tag === 'SCRIPT' || tag === 'STYLE') { /* ignoré */ }
+    else if (tag === 'DIV' || tag === 'SECTION' || tag === 'ARTICLE' || tag === 'FIGURE') { flush(); walk(node); flush(); }
+    else if (tag === 'IMG') { flush(); const block = imageBlock(node); if (block) blocks.push(block); }
+    else if (tag === 'SCRIPT' || tag === 'STYLE') { /* ignoré */ }
     else loose.push(...inlineNodes({ childNodes: [node] } as unknown as Node));
   });
   walk(root);
   flush();
   return blocks.length ? blocks : [{ type: 'paragraph', children: [textNode('')] }];
+}
+
+const escapeHtml = (value: string) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const escapeAttribute = (value: string) => escapeHtml(value).replace(/"/g, '&quot;');
+
+function inlineHtml(node: BlockNode & Marks & { url?: string }): string {
+  if (node.type === 'link') {
+    const children = (node.children ?? []).map(inlineHtml).join('');
+    return SAFE_LINK.test(node.url ?? '') ? `<a href="${escapeAttribute(node.url ?? '')}">${children}</a>` : children;
+  }
+  let out = escapeHtml(node.text ?? '').replace(/\n/g, '<br>');
+  if (node.code) out = `<code>${out}</code>`;
+  if (node.bold) out = `<strong>${out}</strong>`;
+  if (node.italic) out = `<em>${out}</em>`;
+  if (node.underline) out = `<u>${out}</u>`;
+  if (node.strikethrough) out = `<s>${out}</s>`;
+  return out;
+}
+
+const SAFE_LINK = /^(https?:\/\/|mailto:|tel:|\/(?!\/)|#)/i;
+
+// Représentation HTML éditable des blocs : un bloc par ligne ; l'inverse est htmlToBlocks.
+export function blocksToHtml(value: unknown): string {
+  if (!Array.isArray(value)) return '';
+  const inner = (node: BlockNode) => (node.children ?? []).map((child) => inlineHtml(child as BlockNode & Marks)).join('');
+  return (value as (BlockNode & { image?: { url?: string; alternativeText?: string } })[]).map((block) => {
+    switch (block.type) {
+      case 'heading': { const level = Math.min(Math.max(block.level ?? 2, 1), 6); return `<h${level}>${inner(block)}</h${level}>`; }
+      case 'quote': return `<blockquote>${inner(block)}</blockquote>`;
+      case 'code': return `<pre>${escapeHtml(plainText(block))}</pre>`;
+      case 'list': {
+        const tag = block.format === 'ordered' ? 'ol' : 'ul';
+        return `<${tag}>\n${(block.children ?? []).map((item) => `  <li>${inner(item)}</li>`).join('\n')}\n</${tag}>`;
+      }
+      case 'image':
+        return block.image?.url ? `<img src="${escapeAttribute(block.image.url)}" alt="${escapeAttribute(block.image.alternativeText ?? '')}">` : '';
+      default: return `<p>${inner(block)}</p>`;
+    }
+  }).filter(Boolean).join('\n');
 }
 
 export function looksLikeHtml(value: string) {

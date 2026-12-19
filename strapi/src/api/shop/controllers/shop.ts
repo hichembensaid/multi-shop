@@ -57,12 +57,34 @@ export default factories.createCoreController('api::shop.shop', ({ strapi }: { s
     }
   }
 
+  // Compteurs par boutique (documents distincts, brouillon/publié confondus) et fichiers téléversés dans /uploads/<slug|tenant>/.
+  async function countDocuments(uid: string, tenant: string) {
+    const rows = await strapi.db.query(uid as any).findMany({ where: { tenant }, select: ['documentId'] });
+    return new Set(rows.map((row: any) => row.documentId)).size;
+  }
+
+  async function shopStats(shop: any) {
+    const tenant = shop.tenant as string | null;
+    const names = [...new Set([shop.slug, tenant])].filter(Boolean) as string[];
+    const [products, categories, orders, pages, blogs, messages, bookings] = tenant
+      ? await Promise.all(['api::product.product', 'api::category.category', 'api::order.order', 'api::page.page',
+        'api::blog.blog', 'api::message.message', 'api::booking.booking'].map((uid) => countDocuments(uid, tenant)))
+      : [0, 0, 0, 0, 0, 0, 0];
+    const files = names.length
+      ? await strapi.db.query('plugin::upload.file').findMany({
+        where: { $or: names.map((name) => ({ url: { $startsWith: `/uploads/${name}/` } })) }, select: ['size'],
+      })
+      : [];
+    const filesSizeKb = files.reduce((total: number, file: any) => total + (Number(file.size) || 0), 0);
+    return { products, categories, orders, pages, blogs, messages, bookings, files: files.length, filesSizeKb: Math.round(filesSizeKb) };
+  }
+
   return {
-    // Liste des boutiques (sélecteur et gestion de l'admin, réservé aux utilisateurs admin).
     async manageList(ctx) {
       if (!(await requireAdmin(ctx))) return;
       const shops = await strapi.db.query(SHOP_UID).findMany({ orderBy: { name: 'asc' }, populate: { owner: true } });
-      ctx.body = { data: shops.map(shopView) };
+      const data = await Promise.all(shops.map(async (shop: any) => ({ ...shopView(shop), stats: await shopStats(shop) })));
+      ctx.body = { data };
     },
 
     async manageCreateShop(ctx) {

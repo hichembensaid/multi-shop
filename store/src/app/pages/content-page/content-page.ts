@@ -9,6 +9,7 @@ import { StaticPage } from '../../core/api/strapi-mappers';
 import { StrapiBlockNode } from '../../core/api/strapi.types';
 import { ContentApi } from '../../core/data/content.api';
 import { StrapiBlocks } from '../../shared/strapi-blocks/strapi-blocks';
+import { PageSections } from '../../shared/page-sections/page-sections';
 import { Status } from '../status/status';
 
 type PageState = { status: 'loading' } | { status: 'success'; page: StaticPage } | { status: 'error'; error: ApiError };
@@ -16,7 +17,7 @@ type PagePart = { node: StrapiBlockNode; answer?: StrapiBlockNode[]; group: numb
 
 @Component({
   selector: 'app-content-page',
-  imports: [StrapiBlocks, Status],
+  imports: [StrapiBlocks, PageSections, Status],
   templateUrl: './content-page.html',
   styles: `
     :host { display: block; }
@@ -54,7 +55,13 @@ export class ContentPage {
     const state = this.state();
     return state.status === 'success' ? state.page : null;
   });
-  protected readonly hasHeading = computed(() => this.page()?.content.some(node => node.type === 'heading' && node.level === 1));
+  protected readonly hasHeading = computed(() => {
+    const page = this.page();
+    const nodes = page?.sections.length
+      ? page.sections.flatMap(section => section.type === 'richtext' && Array.isArray(section.data['content']) ? section.data['content'] as StrapiBlockNode[] : [])
+      : page?.content ?? [];
+    return nodes.some(node => node.type === 'heading' && node.level === 1);
+  });
   protected readonly parts = computed<PagePart[]>(() => {
     const page = this.page();
     const parts: PagePart[] = [];

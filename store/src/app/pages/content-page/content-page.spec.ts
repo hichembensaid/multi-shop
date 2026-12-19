@@ -12,7 +12,7 @@ import { CONTENT_PAGES } from '../../core/content-pages';
 import { ContentPage } from './content-page';
 
 const content = (slug: string): StaticPage => ({
-  slug, title: `Page ${slug}`,
+  slug, title: `Page ${slug}`, sections: [],
   content: [
     { type: 'heading', level: 1, children: [{ type: 'text', text: `Titre API ${slug}` }] },
     { type: 'paragraph', children: [{ type: 'text', text: `Contenu API ${slug}`, bold: true }] },
@@ -47,13 +47,25 @@ describe('ContentPage API routes', () => {
     },
   );
 
+  it('renders page sections instead of the legacy content when present', async () => {
+    page.mockReturnValue(of({
+      ...content('a-propos'),
+      sections: [{ id: 's1', type: 'richtext', data: { content: [{ type: 'paragraph', children: [{ type: 'text', text: 'Bloc un', bold: true }] }] } }],
+    }));
+    await harness.navigateByUrl('/a-propos', ContentPage);
+    const text = harness.routeNativeElement?.textContent ?? '';
+    expect(text).toContain('Bloc un');
+    expect(text).not.toContain('Contenu API a-propos');
+    expect(harness.routeNativeElement?.querySelectorAll('h1')).toHaveLength(1);
+  });
+
   it('shows loading and empty content without falling back to the static texts', async () => {
     const response = new Subject<StaticPage>();
     page.mockReturnValue(response);
     await harness.navigateByUrl('/a-propos', ContentPage);
     expect(harness.routeNativeElement?.querySelector('[role="status"]')?.textContent).toContain('Chargement');
     expect(harness.routeNativeElement?.textContent).not.toContain('Notre boutique');
-    response.next({ slug: 'a-propos', title: 'Page vide', content: [] });
+    response.next({ slug: 'a-propos', title: 'Page vide', content: [], sections: [] });
     harness.detectChanges();
     expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toBe('Page vide');
     expect(harness.routeNativeElement?.querySelector('[role="status"]')).toBeNull();

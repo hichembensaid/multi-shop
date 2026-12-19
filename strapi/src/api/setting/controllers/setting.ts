@@ -1,6 +1,7 @@
 import { factories } from '@strapi/strapi';
 import type { Modules } from '@strapi/strapi';
 import { removeImages } from '../../../utils/removed-images';
+import { parseLayout, publicLayout, type SiteLayout } from '../../../utils/site-layout';
 import { resolveShop, resolveShopByHost, shopFilter } from '../../../utils/shop-context';
 
 const IMAGE_FIELDS = ['logo', 'favicon'] as const;
@@ -19,6 +20,8 @@ export default factories.createCoreController('api::setting.setting', ({ strapi 
     if (!shop) return ctx.notFound('Boutique introuvable.');
     const setting = await strapi.documents('api::setting.setting').findFirst({ filters: shopFilter(shop) });
     if (!setting) return ctx.notFound('Paramètres introuvables.');
+    // Le bandeau désactivé ne doit pas fuiter : il n'est servi que par /layout.
+    delete (setting as Record<string, unknown>).layout;
     return this.transformResponse(await this.sanitizeOutput(setting, ctx));
   },
 
@@ -34,6 +37,33 @@ export default factories.createCoreController('api::setting.setting', ({ strapi 
         themeColor: color(setting?.themeColor), themeAccent: color(setting?.themeAccent),
       },
     };
+  },
+
+  // Mise en page globale publique (bandeau d'annonce) de la boutique de l'hôte.
+  async layout(ctx) {
+    const shop = await resolveShopByHost(strapi, ctx);
+    if (!shop) return ctx.notFound('Boutique introuvable.');
+    const setting = await strapi.documents('api::setting.setting').findFirst({ filters: shopFilter(shop) });
+    ctx.body = { data: publicLayout(setting?.layout as SiteLayout | null) };
+  },
+
+  async manageLayout(ctx) {
+    const shop = await resolveShop(strapi, ctx);
+    if (!shop) return ctx.forbidden('Aucune boutique n\'est associée à cet utilisateur.');
+    const setting = await strapi.documents('api::setting.setting').findFirst({ filters: shopFilter(shop) });
+    return { data: (setting?.layout as SiteLayout | null) ?? {}, shop: { slug: shop.slug } };
+  },
+
+  async saveLayout(ctx) {
+    const shop = await resolveShop(strapi, ctx);
+    if (!shop) return ctx.forbidden('Aucune boutique n\'est associée à cet utilisateur.');
+    const parsed = parseLayout(ctx.request.body?.data);
+    if ('error' in parsed) return ctx.badRequest(parsed.error);
+    const documents = strapi.documents('api::setting.setting');
+    const setting = await documents.findFirst({ filters: shopFilter(shop) });
+    if (!setting) return ctx.notFound('Paramètres introuvables.');
+    await documents.update({ documentId: setting.documentId, data: { layout: parsed.layout } as never });
+    return { data: parsed.layout };
   },
 
   async update(ctx) {

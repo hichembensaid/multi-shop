@@ -142,10 +142,18 @@ export async function seedDemoShop(strapi: Core.Strapi, shop: Shop): Promise<voi
   for (const page of seed.pages ?? []) {
     const sections = page.sections ?? [];
     const existing = await docs('api::page.page').findFirst({ filters: { slug: page.slug, tenant } });
+    const content = [heading(1, page.title), ...sections.flatMap((s: any) => [heading(2, s.heading), ...block(s.text)])];
+    // Un bloc texte reprenant le contenu ; la page « à propos » ajoute un bloc hero d'exemple vers la page contact.
+    const blocks: { id: string; type: string; data: Record<string, unknown> }[] = [{ id: 'texte', type: 'richtext', data: { content } }];
+    if (page.slug === 'a-propos') {
+      blocks.push({ id: 'contact', type: 'hero', data: {
+        title: 'Une question ?', subtitle: 'Notre équipe vous répond avec plaisir.', image: '', align: 'center', ctaLabel: 'Nous contacter', ctaLink: '/contact',
+      } });
+    }
     const data = {
       slug: page.slug, title: page.title, tenant, isActive: true,
       metaTitle: `${page.title} | ${name}`, metaDescription: sections[0]?.text || page.title,
-      content: [heading(1, page.title), ...sections.flatMap((s: any) => [heading(2, s.heading), ...block(s.text)])],
+      content, sections: blocks,
     };
     const saved = existing
       ? await docs('api::page.page').update({ documentId: existing.documentId, data })
@@ -166,6 +174,13 @@ export async function seedDemoShop(strapi: Core.Strapi, shop: Shop): Promise<voi
       'footer-bottom': pageItems(['a-propos', 'cgv', 'livraison-retours', 'garantie', 'mentions-legales', 'confidentialite', 'aide']),
     };
     await settingsDocs.update({ documentId: navSettings.documentId, data: { navigation } });
+  }
+
+  // Bandeau d'annonce d'exemple, désactivé : à activer depuis « Mise en page ».
+  const layoutSettings = await settingsDocs.findFirst({ filters: { shop: { documentId: shop.documentId } } });
+  if (layoutSettings && !layoutSettings.layout) {
+    const announcement = { enabled: false, message: 'Livraison offerte dès 100 DT', linkLabel: 'Découvrir', linkUrl: '/boutique', tone: 'promo', dismissible: true };
+    await settingsDocs.update({ documentId: layoutSettings.documentId, data: { layout: { announcement } } });
   }
 
   const home = seed.home;

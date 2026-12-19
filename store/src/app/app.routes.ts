@@ -138,6 +138,12 @@ export const routes: Routes = [
     data: { header: { title: 'Contact', back: '/', crumbs: crumbs({ label: 'Contact' }) } },
     loadComponent: () => import('./pages/contact/contact').then((m) => m.Contact),
   },
+  {
+    path: '__apercu',
+    title: 'Aperçu',
+    data: { header: { title: '', back: '/', crumbs: [] } },
+    loadComponent: () => import('./pages/page-preview/page-preview').then((m) => m.PagePreview),
+  },
   ...CONTENT_PAGES.map(({ slug, title: label }): Routes[number] => ({
     path: slug,
     title: label,

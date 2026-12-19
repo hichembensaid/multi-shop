@@ -19,7 +19,8 @@
     "copyright": "© __NAME__",
     "siteUrl": "https://__DOMAIN__",
     "logo": "images/logo.svg",
-    "favicon": "images/favicon.svg"
+    "favicon": "images/favicon.svg",
+    "layout": { "announcement": { "enabled": false, "message": "Livraison offerte dès 100 DT", "linkLabel": "Voir la boutique", "linkUrl": "/boutique", "tone": "promo", "dismissible": true } }
   },
   "categories": [
     { "slug": "__ID__-categorie", "name": "__CATEGORY_NAME__", "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit." },
@@ -46,7 +47,14 @@
     { "slug": "__ID__-article-3", "title": "Article exemple 3", "excerpt": "Sed ut perspiciatis unde omnis iste natus error.", "content": "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.\n\nNemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit.", "image": "images/hero.webp",     "category": "__ID__-conseils" }
       ],
       "pages": [
-    { "slug": "a-propos", "title": "À propos", "sections": [{ "heading": "Notre histoire", "text": "Présentation de __NAME__." }] },
+    {
+      "slug": "a-propos", "title": "À propos",
+      "sections": [{ "heading": "Notre histoire", "text": "Présentation de __NAME__." }],
+      "blocks": [
+        { "id": "hero", "type": "hero", "data": { "title": "À propos de __NAME__", "subtitle": "__TAGLINE__", "align": "center" } },
+        { "id": "histoire", "type": "richtext", "data": { "content": "Présentation de __NAME__.\n\nRacontez ici votre histoire." } }
+      ]
+    },
     { "slug": "aide", "title": "Aide et FAQ", "sections": [{ "heading": "Comment commander ?", "text": "Ajoutez les produits au panier puis validez la commande." }] },
     { "slug": "cgv", "title": "Conditions générales de vente", "sections": [{ "heading": "1. Vendeur", "text": "__NAME__, Tunisie." }] },
     { "slug": "garantie", "title": "Garantie", "sections": [{ "heading": "Garantie", "text": "Conditions de garantie de __NAME__." }] },

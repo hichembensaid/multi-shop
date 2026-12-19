@@ -22,6 +22,6 @@ export function resolveSite(host: string | null | undefined): SiteDefinition {
   const name = (host ?? '').split(',')[0].trim().toLowerCase().replace(/:\d+$/, '');
   const subdomain = name.includes('.') ? name.split('.')[0] : '';
   const known = SITES.find((site) => site.domains?.includes(name) || (subdomain && site.id === subdomain));
-  if (known) return known;
+  if (known) return { ...known, host: name };
   return isDynamicHost(name) ? { id: subdomain, dynamic: true, host: name } : BLANK_SITE;
 }

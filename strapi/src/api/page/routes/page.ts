@@ -14,6 +14,12 @@ export default {
     },
     {
       method: 'GET',
+      path: '/manage/page-blocks',
+      handler: 'api::page.page.blocks',
+      config: { auth: { scope: ['api::page.page.update'] } }
+    },
+    {
+      method: 'GET',
       path: '/manage/navigation',
       handler: 'api::page.page.manageNavigation',
       config: { auth: { scope: ['api::page.page.update'] } }
