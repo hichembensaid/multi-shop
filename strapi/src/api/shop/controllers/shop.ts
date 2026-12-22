@@ -5,6 +5,9 @@ import { provisionShop } from '../../../utils/provision-shop';
 import { deleteShop, type ShopDeletion } from '../../../utils/delete-shop';
 import { createSiteFolder, removeSiteFolder } from '../../../utils/site-folder';
 import { seedDemoShop } from '../../../utils/seed-demo';
+import { applyBundle, BundleError, exportSiteBundle, parseBundle } from '../../../utils/site-bundle';
+import { BackupError, listBackups, restoreBackup } from '../../../utils/site-backup';
+import { readFileSync, rmSync } from 'node:fs';
 
 const USER_UID = 'plugin::users-permissions.user';
 const SHOP_UID = 'api::shop.shop';
@@ -176,6 +179,75 @@ export default factories.createCoreController('api::shop.shop', ({ strapi }: { s
       } catch (error) {
         strapi.log.error(`Suppression de la boutique ${shop.tenant} échouée.`, error);
         return ctx.internalServerError('La suppression de la boutique a échoué. Consultez les logs Strapi.');
+      }
+    },
+
+    async manageSiteExport(ctx) {
+      if (!(await requireAdmin(ctx))) return;
+      const shop = await strapi.db.query(SHOP_UID).findOne({ where: { id: Number(ctx.params.id) } });
+      if (!shop) return ctx.notFound('Boutique introuvable.');
+      try {
+        const zip = await exportSiteBundle(strapi, shop);
+        ctx.set('Content-Type', 'application/zip');
+        ctx.set('Content-Disposition', `attachment; filename="${shop.tenant}-refonte.zip"`);
+        ctx.body = zip;
+      } catch (error) {
+        if (error instanceof BundleError) return error.status === 409 ? ctx.conflict(error.message) : ctx.badRequest(error.message);
+        strapi.log.error(`Export du site ${shop.tenant} échoué.`, error);
+        return ctx.internalServerError('L’export a échoué. Consultez les logs Strapi.');
+      }
+    },
+
+    // Valide le ZIP (apply != "true") ou l'applique : le contenu de la boutique est alors remplacé par le seed.
+    // Les CSS validées sont renvoyées pour être déposées dans le dépôt (non écrites sur le serveur).
+    async manageSiteImport(ctx) {
+      if (!(await requireAdmin(ctx))) return;
+      const shop = await strapi.db.query(SHOP_UID).findOne({ where: { id: Number(ctx.params.id) } });
+      if (!shop) return ctx.notFound('Boutique introuvable.');
+      const upload = ctx.request.files?.file;
+      const file = Array.isArray(upload) ? upload[0] : upload;
+      if (!file?.filepath) return ctx.badRequest('Fichier ZIP manquant (champ « file »).');
+      try {
+        const bundle = parseBundle(new Uint8Array(readFileSync(file.filepath)), shop);
+        const apply = String(ctx.request.body?.apply) === 'true';
+        let applied = false;
+        if (apply && !bundle.errors.length) {
+          await applyBundle(strapi, shop, bundle);
+          applied = true;
+        }
+        ctx.body = {
+          data: { applied, errors: bundle.errors, warnings: bundle.warnings, summary: bundle.summary, styles: bundle.styles },
+        };
+      } catch (error) {
+        if (error instanceof BundleError) return error.status === 409 ? ctx.conflict(error.message) : ctx.badRequest(error.message);
+        strapi.log.error(`Import du site ${shop.tenant} échoué.`, error);
+        return ctx.internalServerError('L’import a échoué. Consultez les logs Strapi.');
+      } finally {
+        rmSync(file.filepath, { force: true });
+      }
+    },
+
+    // Sauvegardes automatiques (créées avant chaque import ou restauration) et restauration.
+    async manageSiteBackups(ctx) {
+      if (!(await requireAdmin(ctx))) return;
+      const shop = await strapi.db.query(SHOP_UID).findOne({ where: { id: Number(ctx.params.id) } });
+      if (!shop) return ctx.notFound('Boutique introuvable.');
+      ctx.body = { data: listBackups(shop) };
+    },
+
+    async manageSiteRestore(ctx) {
+      if (!(await requireAdmin(ctx))) return;
+      const shop = await strapi.db.query(SHOP_UID).findOne({ where: { id: Number(ctx.params.id) } });
+      if (!shop) return ctx.notFound('Boutique introuvable.');
+      try {
+        ctx.body = { data: await restoreBackup(strapi, shop, String(ctx.request.body?.name ?? '')) };
+      } catch (error) {
+        if (error instanceof BackupError) {
+          if (error.status === 404) return ctx.notFound(error.message);
+          return error.status === 409 ? ctx.conflict(error.message) : ctx.badRequest(error.message);
+        }
+        strapi.log.error(`Restauration du site ${shop.tenant} échouée.`, error);
+        return ctx.internalServerError('La restauration a échoué. Consultez les logs Strapi.');
       }
     },
 

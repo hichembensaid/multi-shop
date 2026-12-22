@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
-import { Pencil, Plus, RefreshCw, Trash2, X } from 'lucide-react';
+import { Palette, Pencil, Plus, RefreshCw, Trash2, X } from 'lucide-react';
 import {
   createShop, deleteShop, getManagedShops, getManagedUsers, getSelectedShop, setSelectedShop, updateShop,
   type ManagedShop, type ManagedUser, type ShopPlan, type ShopStatus,
 } from '../api';
 import Modal from '../components/Modal';
+import SiteBundleDialog from '../components/SiteBundleDialog';
 import { messageOf } from '../utils';
 
 type Draft = {
@@ -35,6 +36,7 @@ export default function Shops() {
   const [removeOwner, setRemoveOwner] = useState(false);
   const [removingBusy, setRemovingBusy] = useState(false);
   const [removeError, setRemoveError] = useState('');
+  const [bundleShop, setBundleShop] = useState<ManagedShop | null>(null);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -140,6 +142,7 @@ export default function Shops() {
                   <td>{shop.createdAt ? new Intl.DateTimeFormat('fr-FR', { dateStyle: 'medium' }).format(new Date(shop.createdAt)) : '—'}</td>
                   <td><span className={`status-pill ${statusClass[shop.shopStatus]}`}>{statusLabels[shop.shopStatus] ?? shop.shopStatus}</span></td>
                   <td><div className="row-actions">
+                    <button className="row-action" onClick={() => setBundleShop(shop)} aria-label={`Refonte de ${shop.name}`} title="Export / import de refonte"><Palette size={16} /></button>
                     <button className="row-action" onClick={() => open(shop)} aria-label={`Modifier ${shop.name}`} title="Modifier"><Pencil size={16} /></button>
                     {!shop.isDefault && <button className="row-action row-action-delete" onClick={() => openRemoval(shop)} aria-label={`Supprimer ${shop.name}`} title="Supprimer"><Trash2 size={16} /></button>}
                   </div></td>
@@ -149,6 +152,7 @@ export default function Shops() {
           </div>
         )}
       </section>
+      {bundleShop && <SiteBundleDialog shop={bundleShop} onClose={() => setBundleShop(null)} onApplied={() => void load()} />}
       {removing && (
         <Modal className="details-dialog" label="Suppression de la boutique" titleId="shop-delete-title" onClose={() => !removingBusy && setRemoving(null)}>
           <form onSubmit={(event) => void remove(event)}>

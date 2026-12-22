@@ -32,6 +32,18 @@ const ID = /^[A-Za-z0-9_-]{1,64}$/;
 
 class SectionError extends Error {}
 
+/** Image d'un seed référencée par un chemin relatif (ex. « images/hero.webp »), à téléverser avant validation. */
+export const isSeedImage = (value: unknown): value is string => typeof value === 'string' && !!value.trim() && !/^(https?:\/\/|\/)/i.test(value.trim());
+
+/** Copie profonde d'un bloc dont les champs « image » relatifs sont remplacés par `replace(chemin)`. */
+export function mapBlockImages<T>(value: T, replace: (path: string) => string): T {
+  if (Array.isArray(value)) return value.map((v) => mapBlockImages(v, replace)) as unknown as T;
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, k === 'image' && isSeedImage(v) ? replace(v.trim()) : mapBlockImages(v, replace)])) as T;
+  }
+  return value;
+}
+
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   !!value && typeof value === 'object' && !Array.isArray(value);
 
@@ -72,6 +84,10 @@ function cleanField(field: BlockField, raw: unknown, path: string): unknown {
     }
     case 'richtext': {
       if (empty) return [];
+      if (typeof raw === 'string') {
+        const paragraphs = raw.split(/\n{2,}/).map((p) => p.trim()).filter(Boolean);
+        return paragraphs.map((text) => ({ type: 'paragraph', children: [{ type: 'text', text }] }));
+      }
       if (!Array.isArray(raw) || raw.some((node) => !isRecord(node) || typeof node.type !== 'string')) {
         return fail('contenu riche invalide.');
       }

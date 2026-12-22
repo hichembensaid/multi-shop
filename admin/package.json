@@ -12,6 +12,7 @@
   "dependencies": {
     "@tabler/icons-webfont": "^2.47.0",
     "@vitejs/plugin-react": "^4.3.4",
+    "fflate": "^0.8.4",
     "jspdf": "^4.2.1",
     "jspdf-autotable": "^5.0.9",
     "lucide-react": "^0.468.0",

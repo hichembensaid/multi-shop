@@ -47,6 +47,15 @@ export default factories.createCoreController('api::setting.setting', ({ strapi 
     ctx.body = { data: publicLayout(setting?.layout as SiteLayout | null) };
   },
 
+  // CSS de refonte importée depuis l'admin, injectée par la vitrine après les feuilles du dépôt.
+  async styles(ctx) {
+    const shop = await resolveShopByHost(strapi, ctx);
+    if (!shop) return ctx.notFound('Boutique introuvable.');
+    const setting = await strapi.documents('api::setting.setting').findFirst({ filters: shopFilter(shop) });
+    const css = (setting as { customCss?: string | null } | null)?.customCss;
+    ctx.body = { data: { css: typeof css === 'string' ? css : '' } };
+  },
+
   async manageLayout(ctx) {
     const shop = await resolveShop(strapi, ctx);
     if (!shop) return ctx.forbidden('Aucune boutique n\'est associée à cet utilisateur.');
@@ -74,6 +83,7 @@ export default factories.createCoreController('api::setting.setting', ({ strapi 
       return ctx.badRequest('Missing "data" object in the request body.');
     }
     delete input.shop;
+    delete input.customCss;
     for (const field of THEME_FIELDS) {
       if (input[field] === '' || input[field] === undefined) continue;
       if (input[field] !== null && !HEX_COLOR.test(String(input[field]))) {

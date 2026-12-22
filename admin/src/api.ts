@@ -48,6 +48,26 @@ export async function deleteShop(id: number, data: { confirm: string; deleteOwne
     `/manage/shops/${id}/delete`, { method: 'POST', body: jsonBody(data) },
   )).data;
 }
+export type SiteImportReport = {
+  applied: boolean; errors: string[]; warnings: string[]; styles: Record<string, string>;
+  summary: { styles: string[]; products: number; categories: number; blogs: number; pages: number; images: number };
+};
+export type SiteBackup = { name: string; label: string; createdAt: string; counts: { products: number; categories: number; blogs: number; pages: number } };
+export async function downloadSiteBundle(id: number) {
+  return request(`/manage/shops/${id}/site-export`, { headers: { Accept: 'application/zip' } }, 'blob');
+}
+export async function importSiteBundle(id: number, file: File, apply: boolean) {
+  const body = new FormData();
+  body.append('file', file);
+  body.append('apply', String(apply));
+  return (await request<{ data: SiteImportReport }>(`/manage/shops/${id}/site-import`, { method: 'POST', body })).data;
+}
+export async function getSiteBackups(id: number) {
+  return (await request<{ data: SiteBackup[] }>(`/manage/shops/${id}/site-backups`)).data;
+}
+export async function restoreSiteBackup(id: number, name: string) {
+  return (await request<{ data: SiteBackup }>(`/manage/shops/${id}/site-restore`, { method: 'POST', body: JSON.stringify({ name }) })).data;
+}
 export async function getManagedUsers() {
   return (await request<{ data: ManagedUser[] }>('/manage/users')).data;
 }
@@ -159,8 +179,9 @@ async function refreshAccessToken(): Promise<string> {
 }
 
 async function request(path: string, init: RequestInit, responseType: 'empty'): Promise<void>;
+async function request(path: string, init: RequestInit, responseType: 'blob'): Promise<Blob>;
 async function request<T>(path: string, init?: RequestInit): Promise<T>;
-async function request<T>(path: string, init: RequestInit = {}, responseType?: 'empty'): Promise<T | void> {
+async function request<T>(path: string, init: RequestInit = {}, responseType?: 'empty' | 'blob'): Promise<T | Blob | void> {
   async function execute() {
     const token = getToken();
     return fetch(`${API_URL}/api${path}`, {
@@ -183,6 +204,7 @@ async function request<T>(path: string, init: RequestInit = {}, responseType?: '
   }
   if (!response.ok) { if (response.status === 401) clearToken(); throw await readApiError(response); }
   if (responseType === 'empty') return;
+  if (responseType === 'blob') return response.blob();
   return response.json() as Promise<T>;
 }
 

@@ -9,7 +9,7 @@ import { HomeButton, HomeContent } from '../models/home';
 import { mapCategorizedProduct } from './storefront.api';
 import { categoryPath } from '../storefront-paths';
 
-const DESTINATION = /^(?:\/(?!\/)[^\s\\]*|https?:\/\/[a-zA-Z0-9](?:[a-zA-Z0-9.-]*[a-zA-Z0-9])?(?::[0-9]+)?(?:[/?#][^\s\\]*)?)$/;
+const DESTINATION = /^(?:\/(?!\/)[^\s\\]*|https?:\/\/[a-zA-Z0-9](?:[a-zA-Z0-9.-]*[a-zA-Z0-9])?(?::[0-9]+)?(?:[/?#][^\s\\]*)?|tel:\+?[0-9][0-9 ()-]{2,29}|mailto:[^\s\\@]+@[^\s\\@]+)$/;
 
 function button(value: HomeButton): HomeButton {
   if (!value || !value.label?.trim() || !DESTINATION.test(value.link))

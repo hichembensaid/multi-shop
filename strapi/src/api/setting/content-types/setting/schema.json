@@ -51,6 +51,7 @@
     "moduleShowcase": { "type": "boolean", "default": false },
     "navigation": { "type": "json" },
     "layout": { "type": "json" },
+    "customCss": { "type": "text", "private": true },
     "shop": { "type": "relation", "relation": "manyToOne", "target": "api::shop.shop" }
   }
 }

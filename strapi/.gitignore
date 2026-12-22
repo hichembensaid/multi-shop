@@ -126,3 +126,5 @@ dist
 build
 .strapi-updater.json
 .strapi-cloud.json
+# Sauvegardes de contenu des boutiques (site-backup)
+/backups/

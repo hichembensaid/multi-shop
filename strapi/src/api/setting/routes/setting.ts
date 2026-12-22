@@ -14,6 +14,12 @@ export default {
     },
     {
       method: 'GET',
+      path: '/site-styles',
+      handler: 'api::setting.setting.styles',
+      config: { auth: false }
+    },
+    {
+      method: 'GET',
       path: '/layout',
       handler: 'api::setting.setting.layout',
       config: { auth: false }

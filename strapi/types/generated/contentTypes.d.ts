@@ -1093,6 +1093,7 @@ export interface ApiSettingSetting extends Struct.CollectionTypeSchema {
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     currency: Schema.Attribute.String & Schema.Attribute.DefaultTo<'DT'>;
+    customCss: Schema.Attribute.Text & Schema.Attribute.Private;
     email: Schema.Attribute.Email;
     facebookUrl: Schema.Attribute.String;
     favicon: Schema.Attribute.String;

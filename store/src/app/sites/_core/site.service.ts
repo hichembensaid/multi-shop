@@ -29,6 +29,23 @@ export class SiteService {
   async init(): Promise<void> {
     if (this.site.dynamic) await this.resolveDynamicSite();
     this.loadStyles();
+    await this.loadCustomStyles();
+  }
+
+  /** CSS de refonte importée depuis l'admin : injectée en dernier pour surcharger les feuilles du dépôt. */
+  private async loadCustomStyles(): Promise<void> {
+    if (this.site.blank || this.document.head.querySelector('style[data-site-custom]')) return;
+    try {
+      const { apiUrl } = this.injector.get(API_CONFIG);
+      const { data } = await firstValueFrom(this.injector.get(HttpClient).get<{ data?: { css?: string } }>(`${apiUrl}/site-styles`));
+      if (!data?.css) return;
+      const style = this.document.createElement('style');
+      style.setAttribute('data-site-custom', '');
+      style.textContent = data.css;
+      this.document.head.appendChild(style);
+    } catch {
+      // Sans CSS importée, les feuilles du dépôt suffisent.
+    }
   }
 
   /** L'API retrouve la boutique d'après l'hôte ; sans boutique active, le site reste vide. */

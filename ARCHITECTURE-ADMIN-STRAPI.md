@@ -595,6 +595,34 @@ puis l'email, alors que les donnees courantes utilisent aussi `fullName`.
 | POST | `/api/upload?mediaFolder=product` | Upload produit |
 | POST | `/api/upload?mediaFolder=category` | Upload categorie |
 | DELETE | `/api/upload/files/<id>` | Suppression par la mediathèque/API upload |
+| GET | `/api/manage/shops/:id/site-export` | Admin : ZIP de refonte (binaire) |
+| POST | `/api/manage/shops/:id/site-import` | Admin : multipart `file` + `apply` (`true`/`false`) |
+| GET | `/api/manage/shops/:id/site-backups` | Admin : liste des sauvegardes de contenu |
+| POST | `/api/manage/shops/:id/site-restore` | Admin : restaure la sauvegarde `name` |
+
+### Pack de refonte d'une boutique (page « Boutiques », icone palette)
+
+`GET site-export` renvoie un ZIP : `site/` (modifiable : `styles/*.css` — les 10 fichiers du site, `seed/seed.json`,
+`seed/images/*`, `index.ts` en lecture seule), `_reference/` (lecture seule : CSS partagees, templates HTML/CSS des
+composants, HTML rendu par la vitrine `STOREFRONT_URL`, SITE-GUIDE, blocs de pages), `INSTRUCTIONS-IA.md` et
+`manifest.json`. Il exige le dossier du store sur le serveur (`STORE_DIR` en production), sinon 409.
+
+`POST site-import` valide le ZIP (perimetre, tenant, CSS, seed, images, pages legales, blocs) sans rien ecrire si
+`apply` != `true`. Avec `apply=true` et aucune erreur, le contenu de la boutique (catalogue, categories, blog, pages,
+accueil, reglages, navigation) est **remplace** par le seed ; commandes, messages et reservations sont conserves. Les CSS
+validees sont concatenees (ordre tokens → overrides) dans `setting.customCss` (champ prive) ; un pack sans CSS conserve
+celles en place. La vitrine les recupere via `GET /api/site-styles` (public, par hote) et les injecte dans une balise
+`<style data-site-custom>` **apres** les feuilles du depot (`SiteService.loadCustomStyles`). Elles restent aussi
+renvoyees dans la reponse (`styles`) pour archivage ; `PUT /api/setting` ignore `customCss`.
+
+**Sauvegardes** (`utils/site-backup.ts`) : avant chaque import (`applyBundle`) et chaque restauration, le contenu de la
+boutique (categories, categories de blog, produits, articles, pages, accueil, reglages dont `navigation`, `layout`,
+`customCss`) est ecrit dans `backups/<tenant>/<date>-<label>.json` (`BACKUP_DIR` pour changer le dossier, 10 conservees,
+dossier ignore par git ; en production il doit etre persistant et sauvegarde). Si la sauvegarde echoue, l'import est
+annule. Les medias sont conserves par leur identifiant (les fichiers ne sont jamais supprimes) ; seule la version
+brouillon est restituee, publiee si le document l'etait. Routes admin : `GET /api/manage/shops/:id/site-backups` et
+`POST /api/manage/shops/:id/site-restore` (`{ "name": "<fichier>.json" }`), qui remplace le contenu et re-mappe les
+`documentId` des pages dans la navigation. Commandes, messages et reservations ne sont pas touches.
 
 Les ecritures de contenu ont une enveloppe `{ "data": { ... } }`.
 Les reponses de contenu ont normalement `{ "data": ..., "meta": ... }`.

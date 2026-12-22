@@ -4,6 +4,7 @@ import { basename, extname, join } from 'node:path';
 import sharp from 'sharp';
 import type { Core } from '@strapi/strapi';
 import { storeDir } from './site-folder';
+import { mapBlockImages, parseSections } from './page-sections';
 
 type Shop = { documentId: string; tenant?: string | null; name?: string | null; domain?: string | null; slug?: string | null };
 
@@ -36,8 +37,37 @@ export async function seedDemoShop(strapi: Core.Strapi, shop: Shop): Promise<voi
   for (const [marker, value] of Object.entries(values)) raw = raw.replaceAll(marker, JSON.stringify(value).slice(1, -1));
   const seed = JSON.parse(raw);
 
-  const asset = (relative: string) => join(templateDir, relative);
+  await applySeed(strapi, shop, seed, templateDir);
+}
+
+async function removeDocuments(strapi: Core.Strapi, uid: string, where: Record<string, unknown>) {
+  const rows = await strapi.db.query(uid as any).findMany({ where, select: ['documentId'] });
+  for (const documentId of new Set(rows.map((row: any) => row.documentId).filter(Boolean))) {
+    await strapi.documents(uid as any).delete({ documentId: documentId as string });
+  }
+}
+
+export type ApplySeedOptions = { replace?: boolean };
+
+/**
+ * Applique un seed (format SITE-GUIDE.md) à une boutique ; les images sont lues relativement à assetDir.
+ * `replace` : supprime d'abord catalogue, blog, pages et accueil, puis écrase réglages, navigation et bandeau.
+ */
+export async function applySeed(strapi: Core.Strapi, shop: Shop, seed: any, assetDir: string, options: ApplySeedOptions = {}): Promise<void> {
+  const tenant = shop.tenant;
+  if (!tenant) throw new Error('Boutique sans identifiant (tenant).');
+  const replace = options.replace === true;
+  const name = shop.name || tenant;
+  const docs = (uid: string) => (strapi as any).documents(uid);
+  const asset = (relative: string) => join(assetDir, relative);
   const root = process.cwd();
+
+  if (replace) {
+    for (const uid of ['api::product.product', 'api::blog.blog', 'api::category.category', 'api::blog-category.blog-category', 'api::page.page']) {
+      await removeDocuments(strapi, uid, { tenant });
+    }
+    await removeDocuments(strapi, 'api::home.home', { shop: { documentId: shop.documentId } });
+  }
 
   const folderQuery = strapi.db.query('plugin::upload.folder');
   const folderService = strapi.plugin('upload').service('folder');
@@ -132,9 +162,9 @@ export async function seedDemoShop(strapi: Core.Strapi, shop: Shop): Promise<voi
   if (settings) {
     const { logo, favicon, ...settingsData } = seed.settings ?? {};
     const patch: Record<string, unknown> = {};
-    for (const [key, value] of Object.entries(settingsData)) if (settings[key] === null || settings[key] === undefined || settings[key] === '') patch[key] = value;
-    if (logo && !settings.logo) patch.logo = (await upload(logo, 'setting')).url;
-    if (favicon && !settings.favicon) patch.favicon = (await upload(favicon, 'setting')).url;
+    for (const [key, value] of Object.entries(settingsData))     if (replace || settings[key] === null || settings[key] === undefined || settings[key] === '') patch[key] = value;
+        if (logo && (replace || !settings.logo)) patch.logo = (await upload(logo, 'setting')).url;
+        if (favicon && (replace || !settings.favicon)) patch.favicon = (await upload(favicon, 'setting')).url;
     if (Object.keys(patch).length) await settingsDocs.update({ documentId: settings.documentId, data: patch });
   }
 
@@ -145,14 +175,24 @@ export async function seedDemoShop(strapi: Core.Strapi, shop: Shop): Promise<voi
     const content = [heading(1, page.title), ...sections.flatMap((s: any) => [heading(2, s.heading), ...block(s.text)])];
     // Un bloc texte reprenant le contenu ; la page « à propos » ajoute un bloc hero d'exemple vers la page contact.
     const blocks: { id: string; type: string; data: Record<string, unknown> }[] = [{ id: 'texte', type: 'richtext', data: { content } }];
-    if (page.slug === 'a-propos') {
+    if (Array.isArray(page.blocks)) {
+      const paths = new Set<string>();
+      mapBlockImages(page.blocks, (path) => { paths.add(path); return path; });
+      const urls = new Map<string, string>();
+      for (const path of paths) urls.set(path, (await upload(path, 'page')).url);
+      const mapped = mapBlockImages(page.blocks, (path) => urls.get(path) ?? path);
+      const input = mapped.map((b: any) => (b.type === 'richtext' && typeof b.data?.content === 'string' ? { ...b, data: { ...b.data, content: block(b.data.content) } } : b));
+      const parsed = parseSections(input);
+      if ('error' in parsed) throw new Error(`Page ${page.slug} : ${parsed.error}`);
+      blocks.splice(0, blocks.length, ...parsed.sections);
+    } else if (page.slug === 'a-propos') {
       blocks.push({ id: 'contact', type: 'hero', data: {
         title: 'Une question ?', subtitle: 'Notre équipe vous répond avec plaisir.', image: '', align: 'center', ctaLabel: 'Nous contacter', ctaLink: '/contact',
       } });
     }
     const data = {
       slug: page.slug, title: page.title, tenant, isActive: true,
-      metaTitle: `${page.title} | ${name}`, metaDescription: sections[0]?.text || page.title,
+      metaTitle: page.metaTitle || `${page.title} | ${name}`, metaDescription: page.metaDescription || sections[0]?.text || page.title,
       content, sections: blocks,
     };
     const saved = existing
@@ -163,7 +203,7 @@ export async function seedDemoShop(strapi: Core.Strapi, shop: Shop): Promise<voi
 
   // Navigation par défaut des nouvelles boutiques ; une configuration déjà saisie dans l'admin n'est jamais écrasée.
   const navSettings = await settingsDocs.findFirst({ filters: { shop: { documentId: shop.documentId } } });
-  if (navSettings && !navSettings.navigation) {
+  if (navSettings && (replace || !navSettings.navigation)) {
     const pageItems = (slugs: string[]) => slugs.filter((s) => pageIds[s]).map((s) => ({ type: 'page', page: pageIds[s] }));
     const navigation = {
       'desktop-nav': [{ type: 'system', key: 'home' }, { type: 'system', key: 'catalog' }, { type: 'system', key: 'blog' },
@@ -178,7 +218,7 @@ export async function seedDemoShop(strapi: Core.Strapi, shop: Shop): Promise<voi
 
   // Bandeau d'annonce d'exemple, désactivé : à activer depuis « Mise en page ».
   const layoutSettings = await settingsDocs.findFirst({ filters: { shop: { documentId: shop.documentId } } });
-  if (layoutSettings && !layoutSettings.layout) {
+  if (layoutSettings && !layoutSettings.layout && !seed.settings?.layout) {
     const announcement = { enabled: false, message: 'Livraison offerte dès 100 DT', linkLabel: 'Découvrir', linkUrl: '/boutique', tone: 'promo', dismissible: true };
     await settingsDocs.update({ documentId: layoutSettings.documentId, data: { layout: { announcement } } });
   }
@@ -187,6 +227,12 @@ export async function seedDemoShop(strapi: Core.Strapi, shop: Shop): Promise<voi
   if (home && !(await docs('api::home.home').findFirst({ status: 'published', filters: { shop: { documentId: shop.documentId } } }))) {
     const all = await docs('api::product.product').findMany({ status: 'published', filters: { tenant }, fields: ['documentId', 'slug'] });
     const ids = all.map((p: any) => p.documentId);
+    // Import d'un seed fourni : les listes (« all » ou slugs) du seed sont respectées.
+    const refIds = (refs: unknown, fallback: string[]) => {
+      if (!replace) return fallback;
+      if (refs === 'all') return ids;
+      return Array.isArray(refs) ? all.filter((p: any) => refs.includes(p.slug)).map((p: any) => p.documentId) : fallback;
+    };
     const slides = [];
     for (const { image, ...slide } of home.heroSlides ?? []) {
       const file = await upload(image, 'home');
@@ -198,7 +244,8 @@ export async function seedDemoShop(strapi: Core.Strapi, shop: Shop): Promise<voi
         shop: shop.documentId, popularTerms: home.popularTerms, homeIntro: home.homeIntro, heroSlides: slides,
         reassuranceItems: home.reassuranceItems, banner,
         categories: (home.categories ?? Object.keys(categories)).map((c: string) => categories[c]?.documentId).filter(Boolean),
-        flashProducts: ids.slice(0, 6), popularProducts: ids.slice(0, 8), bestSellers: ids.slice(3, 9), featuredProducts: ids.slice(0, 9),
+        flashProducts: refIds(home.flashProducts, ids.slice(0, 6)), popularProducts: refIds(home.popularProducts, ids.slice(0, 8)),
+        bestSellers: refIds(home.bestSellers, ids.slice(3, 9)), featuredProducts: refIds(home.featuredProducts, ids.slice(0, 9)),
       },
     });
     await docs('api::home.home').publish({ documentId: created.documentId });
